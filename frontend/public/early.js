@@ -10,6 +10,19 @@
 (function () {
   'use strict';
   var PHOTO_SIZES = '(min-width: 60rem) 40rem, 100vw';
+  // The home page's largest paint is the photo in the hero window, a file of the site: asked for at once, with the candidates and sizes of the
+  // image in HomePage.tsx (they must stay the same, so the browser fetches it once).
+  if (location.pathname === '/') {
+    var hero = document.createElement('link');
+    hero.rel = 'preload';
+    hero.as = 'image';
+    hero.setAttribute('type', 'image/webp');
+    hero.setAttribute('imagesrcset', '/img/photo-f152917755-500.webp 500w, /img/photo-f152917755-960.webp 960w');
+    hero.setAttribute('imagesizes', '(max-width: 47.99em) 90vw, 40vw');
+    hero.setAttribute('fetchpriority', 'high');
+    document.head.appendChild(hero);
+    return;
+  }
   var m = /^\/listings\/([0-9a-f-]{36})\/?$/i.exec(location.pathname);
   if (!m || typeof fetch !== 'function') return;
   var path = '/listings/' + m[1].toLowerCase();

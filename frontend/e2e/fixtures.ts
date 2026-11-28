@@ -54,7 +54,7 @@ export async function signInMember(page: Page, who: { local: string; password: s
 export async function signInStaff(page: Page, who: { email: string; password: string; totpSecret: string }) {
   await page.goto('/staff/signin');
   await page.getByLabel('Work e-mail').fill(who.email);
-  await page.getByLabel('Password').fill(who.password);
+  await page.getByLabel('Password', { exact: true }).fill(who.password);
   await page.getByRole('button', { name: 'Continue' }).click();
   // a code works once: if this window's code was used by an earlier sign-in, wait for the next one
   for (let attempt = 0; ; attempt++) {
