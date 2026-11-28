@@ -40,7 +40,24 @@ const CATEGORIES = [
   ['bikes', 'Bikes', 'সাইকেল'],
   ['fashion', 'Fashion', 'ফ্যাশন'],
 ] as const;
-const WORDS = ['Samsung', 'Xiaomi', 'Walton', 'Apple', 'Canon', 'Sony', 'Dell', 'Lenovo', 'Hero', 'Singer', 'Philips', 'Nikon', 'Realme', 'Oppo', 'Vivo', 'Asus'];
+const WORDS = [
+  'Samsung',
+  'Xiaomi',
+  'Walton',
+  'Apple',
+  'Canon',
+  'Sony',
+  'Dell',
+  'Lenovo',
+  'Hero',
+  'Singer',
+  'Philips',
+  'Nikon',
+  'Realme',
+  'Oppo',
+  'Vivo',
+  'Asus',
+];
 const NOUNS = ['phone', 'laptop', 'camera', 'fan', 'fridge', 'chair', 'table', 'book', 'bike', 'jacket', 'watch', 'speaker'];
 const DISTRICTS = ['Dhaka', 'Chattogram', 'Sylhet', 'Rajshahi', 'Khulna', 'Barishal', 'Rangpur', 'Mymensingh'];
 
@@ -63,7 +80,9 @@ async function main() {
       [slug, en, bn, i],
     );
   }
-  const categories = await fx.query<{ id: number; slug: string }>(`SELECT id, slug FROM listings.categories WHERE item_kind = 'physical' AND NOT prohibited ORDER BY id`);
+  const categories = await fx.query<{ id: number; slug: string }>(
+    `SELECT id, slug FROM listings.categories WHERE item_kind = 'physical' AND NOT prohibited ORDER BY id`,
+  );
   say(`${categories.length} categories`);
 
   const sellers: string[] = [];
@@ -83,7 +102,20 @@ async function main() {
               ($10::text[])[1 + (g % $11::int)], 23.5 + (g % 200) / 100.0, 90.0 + (g % 150) / 100.0,
               (50000 + (g * 7919) % 49950000)::bigint, 1 + (g % 3), 1 + (g % 3), 'draft'
          FROM generate_series(1, $12::int) AS g`,
-      [sellers, sellers.length, categories.map((c) => c.id), categories.length, WORDS, WORDS.length, NOUNS, NOUNS.length, have, DISTRICTS, DISTRICTS.length, make],
+      [
+        sellers,
+        sellers.length,
+        categories.map((c) => c.id),
+        categories.length,
+        WORDS,
+        WORDS.length,
+        NOUNS,
+        NOUNS.length,
+        have,
+        DISTRICTS,
+        DISTRICTS.length,
+        make,
+      ],
     );
     say(`${make} listings inserted as drafts`);
     await fx.query(
@@ -142,7 +174,9 @@ async function main() {
          SELECT l.id, p.position, md5(l.id::text || p.position), 800, 600 FROM listings.listings l CROSS JOIN (VALUES (1), (2)) AS p(position)
           WHERE l.status = 'draft' AND l.title LIKE '%(history %'`,
       );
-      await fx.query(`UPDATE listings.listings SET status = 'active', published_at = now() - interval '60 days' WHERE status = 'draft' AND title LIKE '%(history %'`);
+      await fx.query(
+        `UPDATE listings.listings SET status = 'active', published_at = now() - interval '60 days' WHERE status = 'draft' AND title LIKE '%(history %'`,
+      );
       await fx.query(
         `INSERT INTO auctions.auctions (listing_id, seller_id, start_price, inc_bps, inc_min, snipe_window, snipe_extension, starts_at, original_end_at, end_at, status,
                                         leader_id, leader_max, current_price, bid_count, version, closed_at)
@@ -174,7 +208,12 @@ async function main() {
              'pickup_only', 'Dhaka', 23.81, 90.41, 500000, 1, 1, 'draft') RETURNING id`,
     [sellers[1], categories[2].id],
   );
-  for (const position of [1, 2]) await fx.query(`INSERT INTO listings.listing_photos (listing_id, position, storage_key, width, height) VALUES ($1, $2, $3, 800, 600)`, [lastUnitId, position, randomUUID().replace(/-/g, '')]);
+  for (const position of [1, 2])
+    await fx.query(`INSERT INTO listings.listing_photos (listing_id, position, storage_key, width, height) VALUES ($1, $2, $3, 800, 600)`, [
+      lastUnitId,
+      position,
+      randomUUID().replace(/-/g, ''),
+    ]);
   await fx.query(`UPDATE listings.listings SET status = 'active', published_at = now() WHERE id = $1`, [lastUnitId]);
   // listings for the payers: one each, so no two payers meet on one unit
   const payerListings: string[] = [];
@@ -186,7 +225,12 @@ async function main() {
                5, 5, 'draft') RETURNING id`,
       [sellers[2], categories[0].id, `Payment listing ${i + 1} (payer ${i + 1})`],
     );
-    for (const position of [1, 2]) await fx.query(`INSERT INTO listings.listing_photos (listing_id, position, storage_key, width, height) VALUES ($1, $2, $3, 800, 600)`, [id, position, randomUUID().replace(/-/g, '')]);
+    for (const position of [1, 2])
+      await fx.query(`INSERT INTO listings.listing_photos (listing_id, position, storage_key, width, height) VALUES ($1, $2, $3, 800, 600)`, [
+        id,
+        position,
+        randomUUID().replace(/-/g, ''),
+      ]);
     await fx.query(`UPDATE listings.listings SET status = 'active', published_at = now() WHERE id = $1`, [id]);
     payerListings.push(id);
   }
@@ -200,12 +244,19 @@ async function main() {
                5, 5, 'draft') RETURNING id`,
       [seller.userId, categories[0].id, `Chat listing (chat ${chatListings.length + 1})`],
     );
-    for (const position of [1, 2]) await fx.query(`INSERT INTO listings.listing_photos (listing_id, position, storage_key, width, height) VALUES ($1, $2, $3, 800, 600)`, [id, position, randomUUID().replace(/-/g, '')]);
+    for (const position of [1, 2])
+      await fx.query(`INSERT INTO listings.listing_photos (listing_id, position, storage_key, width, height) VALUES ($1, $2, $3, 800, 600)`, [
+        id,
+        position,
+        randomUUID().replace(/-/g, ''),
+      ]);
     await fx.query(`UPDATE listings.listings SET status = 'active', published_at = now() WHERE id = $1`, [id]);
     chatListings.push(id);
   }
-  const sample = await fx.query<{ id: string }>(`SELECT id FROM listings.listings WHERE status = 'active' AND title LIKE '%(load %' ORDER BY random() LIMIT 3000`);
-  say('the auction, the last-unit listing and the payers\' listings');
+  const sample = await fx.query<{ id: string }>(
+    `SELECT id FROM listings.listings WHERE status = 'active' AND title LIKE '%(load %' ORDER BY random() LIMIT 3000`,
+  );
+  say("the auction, the last-unit listing and the payers' listings");
 
   writeFileSync(
     process.env.LOAD_OUT ?? 'loadtest/fixtures.json',
