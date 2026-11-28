@@ -38,3 +38,7 @@ prod.env
 # code-health reports (U11-01)
 reports/
 storybook-static/
+
+# the reference load test (U9-03): its seed data holds session tokens, and its raw k6 output is large
+loadtest/fixtures.json
+loadtest/results/
