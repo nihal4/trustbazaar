@@ -535,7 +535,8 @@ lint-and-unit & For backend and frontend: \texttt{npm ci}, ESLint, \texttt{npm a
 database & PostgreSQL 15 service: every schema and test script, the integration checks; the concurrency suites, each on a fresh database; the negative control; backup and restore. & NFR-MNT-02, SEC-SDL-02, NFR-REL-05 \\
 reference-browser & Unit~5's \texttt{sealed.js} and Unit~8's web modules in Chromium; the web container's headers in nginx. & SEC-GEN-03 \\
 documents & \texttt{check\_\allowbreak documents.\allowbreak py} over the SRS and the nine units; the Compose test. & Section~\ref{sec:doccheck} \\
-images & Builds the two images; Trivy fails on a fixable critical or high finding; an SPDX SBOM of the backend. & SEC-SDL-06, SEC-SDL-07 \\
+images & Builds the two images; Trivy fails on a fixable critical or high finding; an SPDX SBOM of each image; the upstream PostgreSQL and Redis images are scanned and reported, not a gate (Dependabot proposes their update). & SEC-SDL-06, SEC-SDL-07 \\
+containers & \texttt{docker compose up --build -d --wait} on the runner, then \texttt{scripts/\allowbreak compose\_\allowbreak smoke.\allowbreak sh}: the four containers healthy and the migration job finished with 0, the health endpoints through the web container, the page's Content-Security-Policy, only the web port published, a second run of the migrations applying nothing; the logs on a failure, the system removed at the end. & NFR-MNT-08, NFR-MNT-01, NFR-OBS-01, SEC-INF-02, NFR-MNT-04 \\
 CodeQL & JavaScript and TypeScript with the security-extended queries, on every pull request and weekly; a new high finding blocks the merge. & SEC-SDL-03, SEC-INP-02 \\
 ZAP baseline & On demand, against the Compose system of the release candidate; findings triaged before the demonstration. & SEC-SDL-08 \\
 \bottomrule
@@ -806,7 +807,7 @@ Accounts (done) & 17 checks: the init script creates the accounts; all migration
 Backup and restore (done) & Five dump-and-restore rounds with identical row counts and passing integration checks; every unit's tests pass on the restored schema. \\
 Compose (done) & 32 checks with Docker Compose's own parser: the containers, start order, health checks, networks, published ports, volumes, hardening, accounts, the development values, and the production override that refuses missing secrets; the two Dockerfiles. actionlint finds no problem in the workflows. \\
 Documents (done) & 11 checks across the SRS and the nine units (Section~\ref{sec:doccheck}). \\
-Images and containers (planned) & Docker Hub was not reachable from the environment where this design was written, so the images were not built and the containers not started. CI builds them, scans them, and runs \texttt{docker compose up --wait} for the ZAP baseline. \\
+Images and containers (done, U9-01) & CI builds the two images, scans them and writes an SBOM of each; it starts the whole Compose system with \texttt{docker compose up --wait} on every pull request and checks it with \texttt{scripts/\allowbreak compose\_\allowbreak smoke.\allowbreak sh}, which was also run on a development machine beside another copy of the system. The ZAP baseline runs on demand against the same system. \\
 End to end (planned) & Unit~8's end-to-end run on the Compose system; the API suite of Section~\ref{sec:sectests}. \\
 Reference load (planned) & NFR-PERF-01 with k6 against the Compose system: 500 users; 200 viewers and 20 bids per second on one auction for 60 seconds; 50 buyers for one last unit; 100{,}000 listings. The latency targets of NFR-PERF-02 to 06 are measured, and the acceptance criteria rechecked afterwards. \\
 \bottomrule
