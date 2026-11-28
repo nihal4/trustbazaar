@@ -116,18 +116,26 @@ export function Component() {
                   {t('home.demo.held_text')}
                 </span>
               </div>
-              <img
-                src="/img/photo-f152917755-960.jpg"
-                srcSet="/img/photo-f152917755-500.jpg 500w, /img/photo-f152917755-960.jpg 960w"
-                sizes="(max-width: 47.99em) 90vw, 40vw"
-                width="960"
-                height="640"
-                alt=""
-                loading="eager"
-                decoding="async"
-                data-source="stand-in"
-                data-subject="smartphone in its box"
-              />
+              <picture>
+                <source
+                  type="image/webp"
+                  srcSet="/img/photo-f152917755-500.webp 500w, /img/photo-f152917755-960.webp 960w"
+                  sizes="(max-width: 47.99em) 90vw, 40vw"
+                />
+                <img
+                  src="/img/photo-f152917755-960.jpg"
+                  srcSet="/img/photo-f152917755-500.jpg 500w, /img/photo-f152917755-960.jpg 960w"
+                  sizes="(max-width: 47.99em) 90vw, 40vw"
+                  width="960"
+                  height="640"
+                  alt=""
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  data-source="stand-in"
+                  data-subject="smartphone in its box"
+                />
+              </picture>
             </div>
             <div className={styles.winBody}>
               <p className={styles.winTitle}>{t('home.demo.title')}</p>
