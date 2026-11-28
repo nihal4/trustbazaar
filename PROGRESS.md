@@ -284,7 +284,7 @@ Design: `docs/design/09_integration.pdf` (source `.tex` beside it).
 |---|---|---|---|---|---|---|---|
 | U9-01 | `docker compose up --wait` in CI; images scanned; SBOM | P0-02, U1-02 | done | S. M. Nihal Ahmed | `feature/u9-01-compose-ci`, #343 | 2026-11-29 | The job `containers` of ci.yml runs `docker compose up --build -d --wait` and `scripts/compose_smoke.sh`; the images job scans backend and web (a gate), writes an SBOM of each, and reports the PostgreSQL and Redis images (not a gate). |
 | U9-02 | API security tests for the 47 SEC requirements still untested (Unit 9, section 7.4) | U7-06 | doing | Sabikun Nahar Sinthia | `feature/u9-02-auth-security`, #271; `feature/u9-02-access-security`, #272; `feature/u9-02-pipeline-security`, #273 | | Three PRs by area (agreed with the user, 2026-11-23): sign-in, sessions and abuse limits (14 files); access control and data (18); input, logs, payments, infrastructure and the pipeline (15). |
-| U9-03 | Reference load test NFR-PERF-01 with k6; acceptance criteria rechecked | U8-11 | todo | | | | |
+| U9-03 | Reference load test NFR-PERF-01 with k6; acceptance criteria rechecked | U8-11 | doing | S. M. Nihal Ahmed | `feature/u9-03-load-test` | 2026-11-29 | |
 | U9-04 | ZAP baseline and triage; ASVS 5.0 checklist (SEC-GEN-01) | U9-01 | todo | | | | |
 | U9-05 | Backup and restore rehearsal; incident procedure in `SECURITY.md` | U9-01 | todo | | | | |
 | U9-06 | Release for the demonstration | U9-02, U9-03, U9-04, U9-05 | todo | | | | |
