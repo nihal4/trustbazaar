@@ -162,3 +162,25 @@ jobs:
         with: { image-ref: "trustbazaar/web:dev", severity: "CRITICAL,HIGH", exit-code: "1", ignore-unfixed: true }
       - uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
         with: { image: "trustbazaar/backend:dev", format: spdx-json, artifact-name: sbom-backend.spdx.json }
+      - uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        with: { image: "trustbazaar/web:dev", format: spdx-json, artifact-name: sbom-web.spdx.json }
+      # the PostgreSQL and Redis images are upstream images that Compose runs as they are: scanned and reported, not a gate (Dependabot proposes their update, .github/dependabot.yml)
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with: { image-ref: "postgres:15-alpine", severity: "CRITICAL,HIGH", exit-code: "0", ignore-unfixed: true }
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with: { image-ref: "redis:7-alpine", severity: "CRITICAL,HIGH", exit-code: "0", ignore-unfixed: true }
+
+  containers:                                               # U9-01, NFR-MNT-08: the whole system starts with its one command, and is as the design says
+    runs-on: ubuntu-24.04
+    needs: [lint-and-unit]
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+      - name: Start the Compose system with --wait and check it (scripts/compose_smoke.sh)
+        run: sh scripts/compose_smoke.sh
+      - name: Logs of the containers, when something failed
+        if: failure()
+        run: docker compose ps --all; docker compose logs --no-color --tail 200
+      - name: Remove the system and its volumes
+        if: always()
+        run: docker compose down -v

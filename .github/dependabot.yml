@@ -1,4 +1,4 @@
-# Dependabot (Unit 9; SEC-SDL-04): weekly updates of npm packages, Actions and base images.
+# Dependabot (Unit 9; SEC-SDL-04): weekly updates of npm packages, Actions, base images and the images of the Compose file.
 version: 2
 updates:
   - { package-ecosystem: npm, directory: /backend, schedule: { interval: weekly } }
@@ -7,3 +7,4 @@ updates:
   - { package-ecosystem: npm, directory: /docs/design/crypto, schedule: { interval: weekly } }
   - { package-ecosystem: github-actions, directory: /, schedule: { interval: weekly } }
   - { package-ecosystem: docker, directory: /docs/design/deploy, schedule: { interval: weekly } }
+  - { package-ecosystem: docker-compose, directory: /, schedule: { interval: weekly } }   # the PostgreSQL and Redis images of docker-compose.yml
