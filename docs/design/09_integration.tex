@@ -646,7 +646,7 @@ After repeated failures or unusual rates on registration, sign-in and OTP reques
 \texttt{check\_\allowbreak documents.\allowbreak py} reads the SRS and the nine design units and checks:
 \begin{itemize}[nosep]
   \item every requirement a unit names exists in the SRS, and every SRS requirement is named by some unit;
-  \item the design values DV-1 to DV-67 are each defined once, in unit order;
+  \item the design values DV-1 to DV-68 are each defined once, in unit order;
   \item the integration notes I-1 to I-66 are numbered without gaps or repeats;
   \item every consumed event has a publisher, every event the database writes is listed, and every event name follows DC-6;
   \item every required port is declared by the unit that provides it;
@@ -794,6 +794,7 @@ DV-64 & Database backups & nightly 02:30 Dhaka; 14 daily, 8 weekly; WAL archivin
 DV-65 & Redis & 256 MB, no persistence, \texttt{noeviction} & Nothing authoritative; fail visibly. \\
 DV-66 & Shutdown grace & 30 s for the backend, 60 s for PostgreSQL & Requests and sockets end cleanly. \\
 DV-67 & Job runner and dispatcher & each unit's interval plus up to 10\% random spread; outbox every 5 s, 10 tries with growing delay & Instances do not run in step. \\
+DV-68 & Saved listings for a member (Unit~3, added by U10-29) & 200 & A private list to come back to, not a store; kept by the service (FR-LST-14). \\
 \bottomrule
 \end{dtable}
 
