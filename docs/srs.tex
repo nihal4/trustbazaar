@@ -1012,7 +1012,7 @@ Each parameter is changed only by an administrator (\rr{FR-OPS-03}), is versione
 \end{longtable}
 
 \section{Design Values}
-Where the SRS leaves a number open, the design fixes it and gives it a design value (DV). Unlike a configurable parameter, a design value is not changed from the staff console: changing one is a change to the design, recorded in the Decisions log of the project. The values are set in the design document of the unit that introduces them; this table collects them in one place so that a reader of the SRS can find every fixed number. DV-1 to DV-67 are listed; the unit documents hold the reasoning.
+Where the SRS leaves a number open, the design fixes it and gives it a design value (DV). Unlike a configurable parameter, a design value is not changed from the staff console: changing one is a change to the design, recorded in the Decisions log of the project. The values are set in the design document of the unit that introduces them; this table collects them in one place so that a reader of the SRS can find every fixed number. DV-1 to DV-68 are listed; the unit documents hold the reasoning.
 
 {\small
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.25cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{5.2cm} >{\raggedright\arraybackslash}p{4.2cm}@{}}
@@ -1094,6 +1094,7 @@ Where the SRS leaves a number open, the design fixes it and gives it a design va
 \leavevmode DV-65\hypertarget{DV-65}{} & Redis & 256 MB, no persistence, \texttt{noeviction} & Nothing authoritative; fail visibly. \\
 \leavevmode DV-66\hypertarget{DV-66}{} & Shutdown grace & 30 s for the backend, 60 s for PostgreSQL & Requests and sockets end cleanly. \\
 \leavevmode DV-67\hypertarget{DV-67}{} & Job runner and dispatcher & each unit's interval plus up to 10\% random spread; outbox every 5 s, 10 tries with growing delay & Instances do not run in step. \\
+\leavevmode DV-68\hypertarget{DV-68}{} & Saved listings for a member (Unit~3, added by U10-29) & 200 & A private list to come back to, not a store; kept by the service (FR-LST-14). \\
 \end{longtable}
 }
 }
