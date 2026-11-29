@@ -16,9 +16,7 @@
   overflow: auto;
 }
 .sheet::backdrop {
-  background: rgb(5 9 8 / 0.55);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: var(--tb-scrim);
 }
 @media (prefers-reduced-motion: no-preference) {
   .sheet[open] {

@@ -23,7 +23,10 @@
 }
 .title {
   margin: 0;
+  padding: var(--tb-space-6) 0 var(--tb-space-5);
+  border-top: 2px solid var(--tb-hot); /* the title rule of Messages, Notifications and the dashboard (U10-33) */
   font-size: var(--tb-text-title);
+  line-height: 1.1;
   letter-spacing: -0.03em;
   font-weight: 600;
   overflow-wrap: anywhere;

@@ -471,6 +471,17 @@
   gap: 0 var(--tb-space-8);
   margin-top: var(--tb-space-2);
 }
+@media (max-width: 47.99rem) {
+  .stageTabs {
+    flex-wrap: nowrap;
+    gap: 0 var(--tb-space-4);
+    overflow-x: auto;
+  }
+  .stageTab,
+  .stageOn {
+    flex: none;
+  }
+}
 .stageTab,
 .stageOn {
   display: inline-flex;
@@ -799,6 +810,15 @@
   border: 1px solid var(--tb-hot);
   border-radius: 0;
 }
+.primary:disabled,
+.rail button.primary:disabled {
+  /* a button that cannot be pressed looks it: no wash, no vermilion line, muted words (U10-33) */
+  opacity: 1;
+  background: transparent;
+  border-color: var(--tb-border);
+  color: var(--tb-muted);
+  cursor: not-allowed;
+}
 .primary:hover:not(:disabled),
 .primaryLink:hover {
   background: color-mix(in srgb, var(--tb-hot) 18%, transparent);
@@ -852,12 +872,18 @@
   padding: var(--tb-space-1) 0;
 }
 .choice > div label {
-  flex: 1 1 auto;
+  flex: 1 1 0; /* a long place name wraps inside its label and the radio stays beside it (U10-33) */
   min-width: 0;
   margin: 0;
   color: var(--tb-text);
   font-size: var(--tb-text-base);
   font-weight: 500;
+}
+.choice > div a {
+  display: inline-flex;
+  flex: 0 0 100%; /* the map link stays on its own line under the place, as before */
+  align-items: center;
+  min-height: 44px;
 }
 .form input,
 .form select,
@@ -1641,7 +1667,9 @@ input[type='file'].fileHidden {
   height: 20px;
 }
 .dcSend:disabled {
-  opacity: 0.4;
+  opacity: 1;
+  color: var(--tb-muted);
+  border-color: var(--tb-border);
   cursor: not-allowed;
 }
 .dcSend:hover:not(:disabled) {

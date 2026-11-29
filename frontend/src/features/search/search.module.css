@@ -119,10 +119,6 @@
 .words input::placeholder {
   color: var(--tb-muted);
 }
-.words input::-webkit-search-cancel-button {
-  filter: invert(1);
-  opacity: 0.6;
-}
 .submit {
   flex: none;
   align-self: center;

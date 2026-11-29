@@ -12,19 +12,32 @@ export interface ConfirmDialogProps {
   confirmLabel: string;
   cancelLabel: string;
   busy?: boolean;
+  /** the action cannot be undone or ends something (closing the account): the confirm button is drawn as the error colour */
+  danger?: boolean;
   hidden?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
 }
 
-export function ConfirmDialog({ id, title, children, confirmLabel, cancelLabel, busy = false, hidden = false, onConfirm, onCancel }: ConfirmDialogProps) {
+export function ConfirmDialog({
+  id,
+  title,
+  children,
+  confirmLabel,
+  cancelLabel,
+  busy = false,
+  danger = false,
+  hidden = false,
+  onConfirm,
+  onCancel,
+}: ConfirmDialogProps) {
   return (
     <Popup id={id} title={title} closeLabel={cancelLabel} decorativeClose describedBy={`${id}-body`} busy={busy} hidden={hidden} onClose={onCancel}>
       <div id={`${id}-body`} className={styles.body}>
         {children}
       </div>
       <PopupActions>
-        <button type="button" onClick={onConfirm} disabled={busy} aria-busy={busy}>
+        <button type="button" className={danger ? styles.danger : undefined} onClick={onConfirm} disabled={busy} aria-busy={busy}>
           {confirmLabel}
         </button>
         <button type="button" onClick={onCancel} disabled={busy} data-autofocus>

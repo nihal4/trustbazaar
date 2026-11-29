@@ -146,6 +146,14 @@
   background: var(--tb-bg);
   border-color: var(--tb-hot);
 }
+/* the last step (the seller is paid) is the one the order is at while the money is still held: a ring, not a green ball; green is for what is held or done (U10-33) */
+.line .isCurrent:last-child {
+  color: var(--tb-text);
+}
+.line .isCurrent:last-child::before {
+  background: var(--tb-bg);
+  border-color: var(--tb-hot);
+}
 @media (forced-colors: active) {
   .line .item::before {
     border-color: CanvasText;

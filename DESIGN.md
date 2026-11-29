@@ -368,7 +368,7 @@ A 16px circle per step: outline for pending, text-colour fill for done, Protect 
 - **Phone tab bar:** fixed bottom, a 1px control-border line on top, equal 58px cells divided by hairlines, 22px icons over a 0.75rem label that never wraps; the current tab has a 2px vermilion line on the bar's top edge; Sell is the one vermilion tab, an outlined 22px square (4px) rather than a filled pill.
 
 ### Confirm dialog
-A modal `dialog` on the sheet colour, width min(28rem, viewport minus 2rem), padding 1.5rem, no outline and no radius: a 2px vermilion rule on top and a 1px control-border line at its foot, over a 60% black backdrop. The heading is Schibsted 600, 1.5rem; paragraphs wrap with no lone last word. The actions sit under a hairline: the confirm is a 48px vermilion button (6px), Cancel is text with a line under it that turns vermilion on hover.
+A modal `dialog` on the sheet colour, width min(28rem, viewport minus 2rem), padding 1.5rem, no outline and no radius: a 2px vermilion rule on top and a 1px control-border line at its foot, over a dimmed backdrop (55% black in light, 78% in dark; never blurred). The heading is Schibsted 600, 1.5rem; paragraphs wrap with no lone last word. The actions sit under a hairline: the confirm is a 48px vermilion button (6px), Cancel is text with a line under it that turns vermilion on hover.
 
 ### Logotype
 Outlined SVG in `public/brand/`: "Trust" in vermilion with a capital T, "bazaar" in ink (light) or white (reversed on dark), a coin in each "a"; the Bangla version carries the coin as its full stop. Never set in a live font.
