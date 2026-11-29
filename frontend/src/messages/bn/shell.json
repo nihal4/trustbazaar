@@ -59,5 +59,6 @@
   "shell.theme.to_dark": "গাঢ় মোডে যান",
   "form.show_password": "পাসওয়ার্ড দেখান",
   "form.hide_password": "পাসওয়ার্ড লুকান",
-  "error.rate_limited_wait": "অনেকবার চেষ্টা করা হয়েছে। {time} পরে আবার চেষ্টা করুন।"
+  "error.rate_limited_wait": "অনেকবার চেষ্টা করা হয়েছে। {time} পরে আবার চেষ্টা করুন।",
+  "shell.account_tabs.saved": "রাখা আইটেম"
 }

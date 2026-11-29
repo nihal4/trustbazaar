@@ -58,6 +58,7 @@ export function useAfterSignIn() {
   const navigate = useNavigate();
   return async (next: string | null) => {
     await queryClient.invalidateQueries({ queryKey: ME_KEY });
+    await queryClient.invalidateQueries({ queryKey: ['listings'] }); // a listing read as a guest does not know what this member saved (FR-LST-14)
     const to = safeNext(next);
     if (inOtherDocument(to)) window.location.assign(to);
     else navigate(to, { replace: true });

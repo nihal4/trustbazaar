@@ -9,6 +9,7 @@ import styles from './tabs.module.css';
 const TABS = [
   { to: '/account', key: 'shell.account_tabs.profile', end: true },
   { to: '/account/security', key: 'shell.account_tabs.security', end: true },
+  { to: '/account/saved', key: 'shell.account_tabs.saved', end: true },
   { to: '/notifications', key: 'shell.notifications', end: true },
   { to: '/messages', key: 'shell.messages', end: false },
   { to: '/account/privacy', key: 'shell.account_tabs.privacy', end: true },

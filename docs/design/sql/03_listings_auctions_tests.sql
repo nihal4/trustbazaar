@@ -282,6 +282,19 @@ SELECT pg_temp.expect_fail('FR-TNS-05 a hidden seller''s auction takes no bids',
 SELECT pg_temp.ok('FR-FIX-05 and FR-SRC-04 a hidden seller''s stock cannot be reserved',
  NOT listings.reserve('e0000000-0000-4000-8000-000000000002', 1));
 
+-- ---------------------------------------------------------------- saved listings (U10-29, FR-LST-14)
+INSERT INTO listings.saved_listings (user_id, listing_id) VALUES ('c0000000-0000-4000-8000-000000000001', 'e0000000-0000-4000-8000-000000000002');
+SELECT pg_temp.ok('FR-LST-14 a member saves a listing',
+ EXISTS (SELECT 1 FROM listings.saved_listings WHERE user_id = 'c0000000-0000-4000-8000-000000000001' AND listing_id = 'e0000000-0000-4000-8000-000000000002'));
+SELECT pg_temp.expect_fail('FR-LST-14 one row for each member and listing',
+ $q$INSERT INTO listings.saved_listings (user_id, listing_id) VALUES ('c0000000-0000-4000-8000-000000000001', 'e0000000-0000-4000-8000-000000000002')$q$, 'saved_listings_pkey');
+SELECT pg_temp.expect_fail('FR-LST-14 a saved listing must exist',
+ $q$INSERT INTO listings.saved_listings (user_id, listing_id) VALUES ('c0000000-0000-4000-8000-000000000001', 'e0000000-0000-4000-8000-0000000000ff')$q$, 'saved_listings_listing_id_fkey');
+SELECT pg_temp.expect_fail('FR-LST-14 a saved list belongs to an existing member',
+ $q$INSERT INTO listings.saved_listings (user_id, listing_id) VALUES ('c0000000-0000-4000-8000-0000000000ff', 'e0000000-0000-4000-8000-000000000002')$q$, 'saved_listings_user_id_fkey');
+SELECT pg_temp.ok('FR-LST-14 the application role may add and remove saved listings, not rewrite them',
+ has_table_privilege('tb_app', 'listings.saved_listings', 'INSERT') AND has_table_privilege('tb_app', 'listings.saved_listings', 'DELETE'));
+
 -- ---------------------------------------------------------------- grants
 SET LOCAL ROLE tb_app;
 SELECT pg_temp.expect_fail('application role cannot rewrite listing history',

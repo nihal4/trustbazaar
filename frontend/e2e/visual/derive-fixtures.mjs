@@ -73,4 +73,36 @@ const orderKey = (f) => Object.keys(f.answers).find((k) => /^GET \/orders\/[^/]+
   if (chat) f.answers[chat].body.status = 'awaiting_return';
   write('dispute-seller-return', f);
 }
-console.log('order-buyer-pay, order-buyer-dispute and dispute-seller-return written');
+// 4. the Saved tab of a member (U10-29): the account fixture's answers, with the saved list a member would have: two items on sale, one that sold (marked, the
+//    title kept), one that is not public any more (only the mark), so the tab shows each of its states
+{
+  const f = read('account-seller');
+  const card = (n, o = {}) => ({
+    id: `7d1c2a3e-1111-4a5b-8c9d-0000000000${String(n).padStart(2, '0')}`,
+    savedAt: new Date(Date.parse(f.recordedAt) - n * 3600_000).toISOString(),
+    available: true,
+    title: ['Google Pixel 7, 128 GB, Snow', 'Samsung Galaxy S21, 256 GB', 'Wooden study table with drawer', 'Dell 24 inch monitor, Full HD'][n - 1],
+    itemKind: 'physical',
+    saleFormat: 'fixed_price',
+    condition: 'used',
+    district: 'Dhaka',
+    price: ['3500000', '2000000', '650000', '950000'][n - 1],
+    thumbUrl: `/api/v1/listing-photos/saved-${n}?size=thumb`,
+    auction: null,
+    ...o,
+  });
+  f.answers['GET /me/saved'] = ok({
+    items: [
+      card(1),
+      card(2, { saleFormat: 'auction', auction: { endAt: new Date(Date.parse(f.recordedAt) + 5 * 3600_000).toISOString(), bidCount: 3 } }),
+      card(3, { available: false }),
+      card(4, { available: false, title: null, itemKind: null, saleFormat: null, condition: null, district: null, price: null, thumbUrl: null }),
+    ],
+    nextCursor: null,
+    count: 4,
+    limit: 200,
+  });
+  f.path = '/account/saved';
+  write('saved-seller', f);
+}
+console.log('order-buyer-pay, order-buyer-dispute, dispute-seller-return and saved-seller written');

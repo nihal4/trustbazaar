@@ -37,6 +37,7 @@ export const PROBLEMS = {
   'listing-locked': { status: 409, title: 'This listing already has a bid or an order; add a clarification instead.' },
   'listing-not-publishable': { status: 422, title: 'This listing is not ready to publish yet.' },
   'listing-limit': { status: 409, title: 'You have reached the number of active listings your account allows.' },
+  'saved-limit': { status: 409, title: 'Your saved list is full. Remove an item to save another.' },
   'photo-rejected': { status: 422, title: 'This photo could not be used. Please upload a JPEG, PNG or WebP image.' },
   'photo-limit': { status: 409, title: 'This listing already has the most photos allowed.' },
   'feature-off': { status: 409, title: 'This is not available right now.' },

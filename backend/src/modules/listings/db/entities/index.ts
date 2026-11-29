@@ -13,6 +13,7 @@ import { Listing } from './listing.entity';
 import { ScreeningTerm } from './screening-term.entity';
 import { ListingStatusChange } from './listing-status-change.entity';
 import { StockMove } from './stock-move.entity';
+import { SavedListing } from './saved-listing.entity';
 
 export { Auction } from './auction.entity';
 export { BidderAlias } from './bidder-alias.entity';
@@ -47,4 +48,5 @@ export const ENTITIES = [
   ScreeningTerm,
   ListingStatusChange,
   StockMove,
+  SavedListing,
 ];

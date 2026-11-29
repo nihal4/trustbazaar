@@ -32,6 +32,8 @@ const OPEN_TO_MEMBERS: Record<string, string> = {
   'DELETE /blocks/:userId': "the caller's own block list (FR-CHT-08)",
   'GET /listings/:id/fulfilment-options': "a buyer's quote for any active listing (FR-DLV-02)",
   'POST /listings/:id/threads': 'a buyer opens a thread on any active listing (FR-CHT-01)',
+  'PUT /me/saved/:listingId': "the caller's own private list; any member may save a listing they can see (FR-LST-14)",
+  'DELETE /me/saved/:listingId': "the caller's own private list (FR-LST-14)",
   'POST /kyc/files/:kind/view': "the caller's own KYC files; the parameter is a file kind, not an object (SEC-DAT-04)",
 };
 

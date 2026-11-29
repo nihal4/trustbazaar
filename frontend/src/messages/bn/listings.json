@@ -159,5 +159,6 @@
   "room.col_time": "সময়",
   "room.feed_caption": "সর্বশেষ ১০টি বিড, নতুনটি আগে",
   "room.back_short": "তালিকায় ফিরুন",
-  "listing.serial": "IMEI / সিরিয়াল নম্বর"
+  "listing.serial": "IMEI / সিরিয়াল নম্বর",
+  "listing.save_full": "আপনার রাখা তালিকা পূর্ণ (২০০টি)। আরেকটি রাখতে একটি সরান।"
 }
