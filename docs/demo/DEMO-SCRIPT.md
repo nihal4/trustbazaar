@@ -1,10 +1,27 @@
 # TrustBazaar: the demonstration script
 
-**{{site}}**  ·  about 20 minutes  ·  nine features that other marketplaces in Bangladesh do not have
+**{{site}}**  ·  about 25 minutes  ·  seven features that fill the gaps of Bikroy, Facebook and Daraz
 
-Other marketplaces (Bikroy, Facebook Marketplace and similar) are notice boards: the buyer and the seller meet, the buyer pays cash, and the site takes no part in the deal. If the item is not as described, or the seller never comes, the site cannot help. TrustBazaar is a marketplace that **holds the money**. Every feature below follows from that.
+Other marketplaces in Bangladesh are notice boards: the buyer and the seller meet, the buyer pays cash, and the site takes no part in the deal. TrustBazaar is a marketplace that **holds the money**. Every feature below follows from that.
 
 Sign-in is not part of the demonstration: sign in before the demonstration, with a normal window for one person and a private window for the other. Each feature says who to use. Passwords are the same for the whole demonstration. **No real money moves; the payment page, the courier and the SMS are simulated, and the screens say so.**
+
+## The features at a glance (what we show, and the gap in the market each one fills)
+
+The market analysis (`docs/supplementary/market_analysis.pdf`) follows a used-goods deal through six stages: identity, listing, contact, payment, handover, dispute. It finds that Bikroy controls the first three weakly and **none of the last three**, that Facebook has no verification and no payment handling, and that Daraz serves businesses selling new stock. The demonstration follows the same stages.
+
+| # | Feature we show | What Bikroy / Jiji, Facebook and Daraz do today | What TrustBazaar does | Documented scam it stops | Time |
+|---|---|---|---|---|---|
+| 1 | **Identity-checked sellers** | Bikroy: phone OTP only (SIM cards cost Tk 350–500). Facebook: a Facebook account; fake national IDs have been used. Daraz: business registration | National ID and selfie check before listing or buying; the document is sealed and staff need a logged reason to open it | Fake seller on a bought SIM (Muktagacha gang) | 3 min |
+| 2 | **Escrow: money held until you have the item** | Bikroy and Facebook: nobody holds the money. Daraz: platform checkout, for businesses and new stock | The buyer pays TrustBazaar; the seller is paid only after the buyer confirms | Advance-payment fraud (Muktagacha; a 2021 Facebook-page gang) | 3 min |
+| 3 | **One-time handover code, no cash at the meeting** | Meet in person and pay cash (Bikroy's own advice) | No cash to rob or swap; the seller can only complete the handover with the code only the buyer sees, plus a photo | Lure and robbery (2014); counterfeit-note swap (2023 iPhone case) | 4 min |
+| 4 | **Dispute while the money is frozen** | Bikroy: none, liability capped at BDT 6,700. Facebook: the group admin at best. Daraz: a returns process | Evidence (photos, video), both sides heard, a staff decision, the payment frozen until then | Fake or replica goods; non-delivery | 3 min |
+| 5 | **Four-eyes approval and an audit log** | Facebook "admin deal": one unverified person holds money and password; a 2026 admin was arrested for demanding Tk 1 lakh | Decisions of ৳20,000 or more need a second operator; every action is in a log that cannot be changed | A dishonest or hacked middleman | 3 min |
+| 6 | **Fair live auctions** | Bikroy: no. Daraz: no. Facebook: informal bidding in comments | Server-timed end, automatic (proxy) bidding, anti-sniping extension, instant outbid notice | Sniping, unclear winners | 3 min |
+| 7 | **Game accounts with a sealed handover** | Facebook "admin deal"; Bikroy shows "inspect before paying" for a password | Ownership claim, money held, login details locked in the seller's browser for a key that only the buyer's browser holds; publisher-risk notice before payment | Fake and double-sold accounts (the publishers name them) | 4 min |
+| – | Also on the site, not unique: ratings (ours only from finished deals), Bangla and English, your data | Others have these | Same, with the differences noted above | – | 1 min |
+
+About 25 minutes for the seven features. Sources for every row: sections 2 to 4 of the market analysis; the features are specified in the SRS (`docs/srs.tex`).
 
 ## Before you start (five minutes, do once)
 
@@ -31,10 +48,23 @@ Sign-in is not part of the demonstration: sign in before the demonstration, with
 Staff sign in at **{{site}}/staff/signin** (e-mail, password, then the code).
 
 ---
+## Feature 1: Every seller is who they say they are: identity checked with a national ID and a selfie
 
-## Feature 1: Your money is held until the item is in your hands (escrow)
+**Others:** a phone number is enough to post (SIM cards for fake accounts cost Tk 350–500), and fake national IDs have been used to open accounts on Facebook pages. **Us:** a seller must pass an identity check; the document images are encrypted, and staff must give a reason to look at one, which is logged.
 
-**Others:** you pay cash or send money first and hope. **Us:** the buyer pays TrustBazaar; the seller cannot touch it yet.
+**Accounts:** Operator (window A), Jahid Hasan (window B).
+
+1. Window A, **Operator**: open **{{site}}/staff/queues/kyc**. Click **Claim** on Jahid Hasan's submission, then **Open**.
+2. Click **Show** next to the front of the document. A box asks **Why you need to see the Front of the document**: type a reason, click **Open with this reason**, then **Open the file**. **Point at:** "Opening this submission is recorded in the audit log."
+3. Choose **Approve: the member is verified**, write a reason, click **Decide**, confirm.
+4. Window B, **Jahid Hasan**: open **{{site}}/account/kyc**. **Point at:** **Your identity is verified.**
+5. Open any listing: the seller shows a green verified tick. The home page says it: "Every seller's identity is checked."
+
+**Say:** "Buyers see who they are dealing with, and a stranger's ID can only be opened for a recorded reason."
+---
+## Feature 2: Your money is held until the item is in your hands (escrow)
+
+**Others:** on Bikroy and Facebook nobody holds the money: you pay first and hope (the Muktagacha gang and a 2021 Facebook-page gang both took advance payments and vanished). Daraz holds payment, but it is built for businesses selling new stock. **Us:** the buyer pays TrustBazaar; the seller cannot touch it yet.
 
 **Account:** Rahim Ahmed, window A.
 
@@ -46,12 +76,10 @@ Staff sign in at **{{site}}/staff/signin** (e-mail, password, then the code).
 6. Now the seller's side. Window B, **Rina Das**: open **{{order|Rina Das|the same order as the seller}}**. **Point at:** "Held by TrustBazaar. You are paid after the handover." (this is the seller's own paid order for a Samsung phone; the Pixel you just bought is the same story)
 
 **Say:** "The seller knows the money exists, so he comes to the meetup. The buyer knows he is not paying for nothing."
-
 ---
+## Feature 3: A handover nobody can fake: the one-time code, and no cash at the meeting
 
-## Feature 2: The one-time handover code (a seller cannot fake a delivery)
-
-**Others:** the seller just says "delivered". **Us:** the item is handed over only when the buyer reads out a code that only he can see.
+**Others:** the buyer and the seller meet and exchange cash; Bikroy's own safety advice is "meet in a public place and pay". That is where robbery and the counterfeit-note swap happen. **Us:** payment is already in escrow, so there is no cash to rob or swap, and the item is handed over only when the buyer reads out a code that only he can see.
 
 **Accounts:** Nadia Islam (window A) and Rina Das (window B), on the same order.
 
@@ -63,12 +91,10 @@ Staff sign in at **{{site}}/staff/signin** (e-mail, password, then the code).
 6. Window A, Nadia: reload, click **Confirm you received the item**, then **Release ৳… to the seller**. **Point at:** **Completed**, "Your payment … was released to the seller".
 
 **Say:** "Without the buyer's code the seller cannot mark it handed over, and the photo is kept as evidence."
-
 ---
+## Feature 4: When something goes wrong there is recourse: a dispute is decided from evidence while the money is frozen
 
-## Feature 3: A dispute is decided from evidence, with the money frozen
-
-**Others:** an argument in a chat. **Us:** the payment freezes, both sides are heard, staff decide from photos and statements.
+**Others:** none. Bikroy says it is not a party to the deal and caps its liability at BDT 6,700; on Facebook the group admin is the only referee. **Us:** the payment freezes, both sides are heard, staff decide from photos and statements.
 
 **Accounts:** Tasnim Akter (window A), Karim Hossain (window B).
 
@@ -79,12 +105,10 @@ Staff sign in at **{{site}}/staff/signin** (e-mail, password, then the code).
 5. A richer case that is already there, with photos, a video and messages from both sides: Rahim **{{order|Rahim Ahmed|a dispute with messages}}**.
 
 **Say:** "The decision is made by staff from the evidence, not by who shouts louder."
-
 ---
+## Feature 5: Nobody holds unchecked power: four-eyes approval and an audit log
 
-## Feature 4: Four eyes: no single staff member can move a large amount of money
-
-**Others:** one admin can refund or release anything. **Us:** a decision of ৳20,000 or more is only *proposed* by one operator and takes effect when a *second* operator approves it. Every step is in an audit log that cannot be changed.
+**Others:** in a Facebook "admin deal" one unverified person holds both the money and the password, and in 2026 the admin of a Facebook group was arrested for demanding Tk 1 lakh to remove fake concert-ticket posts. **Us:** a decision of ৳20,000 or more is only *proposed* by one operator and takes effect when a *second* operator approves it. Every step is in an audit log that cannot be changed.
 
 **Accounts:** Operator (window A), Second operator (window B), Administrator (for the log).
 
@@ -94,28 +118,10 @@ Staff sign in at **{{site}}/staff/signin** (e-mail, password, then the code).
 4. **Administrator**: open **{{site}}/admin/audit**. Show who did what, and when.
 
 **Say:** "A dishonest or hacked staff account alone cannot take the customers' money."
-
 ---
-
-## Feature 5: Every seller is identity-checked, and the documents are sealed
-
-**Others:** anyone can post. **Us:** a seller must pass an identity check; the document images are encrypted, and staff must give a reason to look at one, which is logged.
-
-**Accounts:** Operator (window A), Jahid Hasan (window B).
-
-1. Window A, **Operator**: open **{{site}}/staff/queues/kyc**. Click **Claim** on Jahid Hasan's submission, then **Open**.
-2. Click **Show** next to the front of the document. A box asks **Why you need to see the Front of the document**: type a reason, click **Open with this reason**, then **Open the file**. **Point at:** "Opening this submission is recorded in the audit log."
-3. Choose **Approve: the member is verified**, write a reason, click **Decide**, confirm.
-4. Window B, **Jahid Hasan**: open **{{site}}/account/kyc**. **Point at:** **Your identity is verified.**
-5. Open any listing: the seller shows a green verified tick. The home page says it: "Every seller's identity is checked."
-
-**Say:** "Buyers see who they are dealing with, and a stranger's ID can only be opened for a recorded reason."
-
----
-
 ## Feature 6: Fair live auctions: automatic bidding, anti-sniping, live outbid notice
 
-**Others:** a plain highest-bid listing, no live updates. **Us:** you set a *maximum*; the system bids for you only as far as needed (proxy bidding); a bid in the last minutes extends the end; every watcher sees changes instantly.
+**Others:** Bikroy has no auctions, Daraz has none, and on Facebook bidding is informal comments. **Us:** you set a *maximum*; the system bids for you only as far as needed (proxy bidding); a bid in the last minutes extends the end; every watcher sees changes instantly.
 
 **Accounts:** Rahim Ahmed (window A) and Nadia Islam (window B), on the same auction.
 
@@ -126,37 +132,10 @@ Staff sign in at **{{site}}/staff/signin** (e-mail, password, then the code).
 5. Anti-sniping: on an auction with seconds left, place a bid and watch the countdown jump back up.
 
 **Say:** "Nobody wins by clicking in the last second, and nobody has to sit refreshing."
-
 ---
+## Feature 7: Game accounts sold safely: a sealed handover nobody can read but the buyer
 
-## Feature 7: Ratings only from real, finished deals, and the seller may reply
-
-**Others:** reviews anyone can write, real or fake. **Us:** a rating exists only after the buyer received the item and the money was released, once per side.
-
-**Accounts:** Nadia Islam (window A), Karim Hossain (window B).
-
-1. Window A, Nadia: open **{{order|Nadia Islam|finished}}**. In **Ratings** show the five stars and the written review. In the order you handed over in Feature 2, after **Release**, the **Rate the seller** box appears; an order that is not finished has none.
-2. Window B, Karim: open **{{order|Karim Hossain|the same order as the seller: the rating}}**. **Point at:** "Reply: …", the seller's public reply under the rating. A reply can be written once and cannot be changed.
-
-**Say:** "A rating on TrustBazaar means someone really paid, really received and really finished."
-
----
-
-## Feature 8: Fully in Bangla, with Bangla numbers, made for phones
-
-**Others:** English screens, or Bangla only in part. **Us:** every screen, notification and message is in Bangla and English, with the taka sign and Bangla digits.
-
-**Account:** any, on a phone if you can (or a narrow window).
-
-1. Open **{{order|Nadia Islam|finished}}**. Click **বাংলা** (top right, or in the footer). **Point at:** the whole page, the digits (২৮,০০০), the buttons.
-2. Open **{{site}}/** and show the home page in Bangla. Click **English** to go back.
-3. On a phone: the bottom tab bar (Home, Search, Sell, Messages, Orders) and the same flows work with one thumb.
-
----
-
-## Feature 9: Selling a game account safely (a sealed handover nobody can read but the buyer)
-
-**Others:** game accounts are sold in Facebook groups: the buyer sends money first, the seller sends the password in a chat, and either side can cheat, or the seller can take the account back. **Us:** the money is held, and the login details travel *sealed*: they are locked in the seller's browser with a key that exists only in the buyer's browser, so even TrustBazaar cannot read them.
+**Others:** Facebook groups use an "admin deal": the buyer pays the admin, the seller gives the admin the password, and the admin passes both on, so one unverified person holds everything. Bikroy lists game accounts (a Free Fire account at BDT 9,500) with the same advice as for a phone: "inspect the item before paying", which cannot be done for a password. **Us:** the money is held, and the login details travel *sealed*: they are locked in the seller's browser with a key that exists only in the buyer's browser, so even TrustBazaar cannot read them.
 
 **Accounts:** Rahim Ahmed (window A, normal) and Rina Das (window B, private). Keep window A open all the way: the buyer's key lives in that browser.
 
@@ -171,12 +150,12 @@ Staff sign in at **{{site}}/staff/signin** (e-mail, password, then the code).
 9. Proof it is sealed: in window B sign out Rina and sign in as Rahim, then open **{{site}}/secure/orders/THE-ORDER-ID/credentials** (the order ID is the last part of the order's address). It says **This browser does not have the key for these login details.** The same buyer in another browser cannot read them either.
 
 **Say:** "The seller cannot take the money without delivering, the buyer cannot take the account without paying, and the password is never visible to us or to anyone on the way." A second account is ready for a second run: **{{game|Free Fire account}}** (seller Fatema Begum).
-
 ---
+## Also on the site (other marketplaces have these too, so only a minute)
 
-## Bonus (one minute): your data is yours
-
-Rahim Ahmed: **{{site}}/account/privacy**. Show the plain-language notice (what we keep and for how long), then the two buttons: **Ask for a copy** (your data as a file) and **Close my account** (it asks for a confirmation and cannot be undone: do not click it). **Say:** "Privacy rights are a screen, not a request letter."
+- **Ratings.** Everyone has ratings; ours can only come from a deal that was really paid, received and finished, once per side, and the seller may reply. Nadia Islam: **{{order|Nadia Islam|finished}}** (five stars with the seller's reply); Karim Hossain: **{{order|Karim Hossain|the same order as the seller: the rating}}**. After the release in Feature 3, the **Rate the seller** box appears on that order.
+- **Bangla and English.** Click **বাংলা** on any page: every screen, notification and message, with Bangla digits (২৮,০০০) and a phone layout.
+- **Your data.** Rahim Ahmed: **{{site}}/account/privacy**: the plain-language notice, **Ask for a copy** (your data as a file) and **Close my account** (it asks for a confirmation: do not click it).
 
 ---
 
@@ -189,4 +168,5 @@ Rahim Ahmed: **{{site}}/account/privacy**. Show the plain-language notice (what 
 
 1. `sh scripts/demo/seed.sh --demo-host --force` on the host, so the auctions end in minutes again and the demonstration data is fresh.
 2. Then, on the laptop: `node scripts/demo/make-script.js` to rebuild this file with today's links.
-3. The orders used in Features 2, 3, 4 and 9 are used up when you show them. Show each flow once; reseeding makes new ones.
+3. The orders used in Features 3, 4, 5 and 7 are used up when you show them. Show each flow once; reseeding makes new ones.
+
