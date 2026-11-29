@@ -1,6 +1,6 @@
 # TrustBazaar: the demonstration script
 
-**{{site}}**  ·  about 20 minutes  ·  eight features that other marketplaces in Bangladesh do not have
+**{{site}}**  ·  about 20 minutes  ·  nine features that other marketplaces in Bangladesh do not have
 
 Other marketplaces (Bikroy, Facebook Marketplace and similar) are notice boards: the buyer and the seller meet, the buyer pays cash, and the site takes no part in the deal. If the item is not as described, or the seller never comes, the site cannot help. TrustBazaar is a marketplace that **holds the money**. Every feature below follows from that.
 
@@ -154,6 +154,26 @@ Staff sign in at **{{site}}/staff/signin** (e-mail, password, then the code).
 
 ---
 
+## Feature 9: Selling a game account safely (a sealed handover nobody can read but the buyer)
+
+**Others:** game accounts are sold in Facebook groups: the buyer sends money first, the seller sends the password in a chat, and either side can cheat, or the seller can take the account back. **Us:** the money is held, and the login details travel *sealed*: they are locked in the seller's browser with a key that exists only in the buyer's browser, so even TrustBazaar cannot read them.
+
+**Accounts:** Rahim Ahmed (window A, normal) and Rina Das (window B, private). Keep window A open all the way: the buyer's key lives in that browser.
+
+1. Window A, Rahim: open **{{game|eFootball account}}** (an eFootball account at ৳2,500, seller Rina Das). Click **Buy now**. **Point at:** "Use this same browser on this device to open the credentials."
+2. Click **Continue to payment**. The order says **Waiting for payment**. Tick **I have read this** (the notice says the game publisher may forbid account transfers) and click **Confirm**.
+3. Click **Create the key in this browser**, then **Create the key in this browser** again on the strict page. **Point at:** "Your key is created", and the **fingerprint** (five groups of four letters and digits). Keep it in view.
+4. Click **Back to the order**: "Your key is ready in this browser. You can pay now." Click **Pay ৳2,500**, choose **bKash**, `01712345678` / `1234`, pay, **Continue to your order**.
+5. Copy the order's address from window A's address bar.
+6. Window B, **Rina Das**: open that address. Click **Send the login details**. **Point at:** the box **The buyer's key** shows *the same fingerprint* as window A: the seller is sealing for the right buyer.
+7. Type any login, password and recovery codes, for example `division1.player@example.com`, `Correct-Horse-Battery-9`, `8F2K-11QX`, and a note. Click **Lock and send**. **Point at:** "The login details are sent. Nothing you typed is kept in this page."
+8. Window A, Rahim: reload the order, click **Open the login details**. The login, the password and the codes appear, with a **Done: Change the password** step.
+9. Proof it is sealed: in window B sign out Rina and sign in as Rahim, then open **{{site}}/secure/orders/THE-ORDER-ID/credentials** (the order ID is the last part of the order's address). It says **This browser does not have the key for these login details.** The same buyer in another browser cannot read them either.
+
+**Say:** "The seller cannot take the money without delivering, the buyer cannot take the account without paying, and the password is never visible to us or to anyone on the way." A second account is ready for a second run: **{{game|Free Fire account}}** (seller Fatema Begum).
+
+---
+
 ## Bonus (one minute): your data is yours
 
 Rahim Ahmed: **{{site}}/account/privacy**. Show the plain-language notice (what we keep and for how long), then the two buttons: **Ask for a copy** (your data as a file) and **Close my account** (it asks for a confirmation and cannot be undone: do not click it). **Say:** "Privacy rights are a screen, not a request letter."
@@ -163,10 +183,10 @@ Rahim Ahmed: **{{site}}/account/privacy**. Show the plain-language notice (what 
 ## If asked: what is simulated and what is real
 
 - **Simulated:** the payment provider page (bKash, Nagad, card), the courier, SMS, the identity-check pictures, staff moving a courier consignment.
-- **Real code:** sign-in, listings, auctions, bids, orders, escrow, the handover code, chat, disputes, ratings, the staff console, four-eyes approval, the audit trail, e-mail through a real mail service, encryption of identity documents.
+- **Real code:** the sealed game-account handover (a real key made in the browser), sign-in, listings, auctions, bids, orders, escrow, the handover code, chat, disputes, ratings, the staff console, four-eyes approval, the audit trail, e-mail through a real mail service, encryption of identity documents.
 
 ## Right before you start (the person who runs the host does this)
 
 1. `sh scripts/demo/seed.sh --demo-host --force` on the host, so the auctions end in minutes again and the demonstration data is fresh.
 2. Then, on the laptop: `node scripts/demo/make-script.js` to rebuild this file with today's links.
-3. The orders used in Features 2, 3 and 4 are used up when you show them. Show each flow once; reseeding makes new ones.
+3. The orders used in Features 2, 3, 4 and 9 are used up when you show them. Show each flow once; reseeding makes new ones.

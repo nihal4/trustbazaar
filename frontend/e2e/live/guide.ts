@@ -68,3 +68,9 @@ export const scenario = (who: string, what: string): string => {
   if (!s) throw new Error(`no scenario ${who}: ${what}`);
   return s.path;
 };
+/** The path of a listing of the guide whose title starts with `prefix`. */
+export const listingPath = (prefix: string): string => {
+  const l = guide.listings.find((x) => x.title.startsWith(prefix));
+  if (!l) throw new Error(`no listing ${prefix} in the guide`);
+  return l.path;
+};
