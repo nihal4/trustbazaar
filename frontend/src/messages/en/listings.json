@@ -97,6 +97,7 @@
   "auction.history_empty": "No bids yet.",
   "auction.history_bidder": "Bidder {alias}",
   "auction.history_leading": "took the lead",
+  "auction.history_outbid": "outbid at once: another bidder's maximum is higher",
   "auction.closed.awarded": "Sold for {price}.",
   "auction.closed.unsold": "This auction ended without a sale.",
   "auction.closed.cancelled": "This auction was cancelled.",

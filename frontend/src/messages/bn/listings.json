@@ -97,6 +97,7 @@
   "auction.history_empty": "এখনো কোনো বিড নেই।",
   "auction.history_bidder": "বিডার {alias}",
   "auction.history_leading": "এগিয়ে ছিলেন",
+  "auction.history_outbid": "সঙ্গে সঙ্গে ছাড়িয়ে গেছেন আরেকজন, যাঁর সর্বোচ্চ বেশি",
   "auction.closed.awarded": "{price} দামে বিক্রি হয়েছে।",
   "auction.closed.unsold": "এই নিলাম বিক্রি ছাড়াই শেষ হয়েছে।",
   "auction.closed.cancelled": "এই নিলাম বাতিল করা হয়েছে।",

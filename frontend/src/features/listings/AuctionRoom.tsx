@@ -250,7 +250,7 @@ function Room({ l, auction, own, t, lang }: { l: ListingView; auction: NonNullab
                     </strong>
                     <small>
                       {formatTime(b.at, lang)}
-                      {b.leading ? ` · ${t('auction.history_leading')}` : ''}
+                      {` · ${t(b.leading ? 'auction.history_leading' : 'auction.history_outbid')}`}
                     </small>
                   </span>
                   <span className={styles.bidAmount}>{money(b.amount, lang)}</span>
