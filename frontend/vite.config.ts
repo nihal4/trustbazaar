@@ -25,8 +25,24 @@ const documentRoutes = {
   },
 };
 
+// The two Latin fonts of the first screen are asked for in the head of the home document, beside the scripts: without it the browser finds them only
+// after the script has built the page and read the style sheet, a whole round trip later, and the largest text is drawn again when they arrive
+// (NFR-PERF-07, U10-32). Their names carry a hash, so the links are made from the build's own file list.
+const fontPreload = {
+  name: 'tb-font-preload',
+  transformIndexHtml: {
+    order: 'post' as const,
+    handler(html: string, ctx: { filename: string; bundle?: Record<string, unknown> }) {
+      if (!ctx.bundle || !/[\\/]index\.html$/.test(ctx.filename)) return html;
+      const files = Object.keys(ctx.bundle).filter((f) => /^assets\/(figtree|schibsted-grotesk)-latin-wght-normal-.*\.woff2$/.test(f));
+      const links = files.map((f) => `<link rel="preload" as="font" type="font/woff2" href="/${f}" crossorigin />`).join('\n    ');
+      return html.replace('<script src="/theme-init.js"></script>', `${links}\n    <script src="/theme-init.js"></script>`);
+    },
+  },
+};
+
 export default defineConfig({
-  plugins: [react(), documentRoutes],
+  plugins: [react(), documentRoutes, fontPreload],
   build: {
     target: 'es2020',
     // fonts stay files: the policy allows fonts only from the site (font-src 'self'), never as data: URLs, and the
