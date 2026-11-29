@@ -181,9 +181,10 @@ async function signIn(u) {
     const hash = await argon2.hash(u.password, ARGON2);
     const [row] = await q(
       `INSERT INTO identity.users (display_name, phone_e164, phone_verified_at, email, email_verified_at, password_hash, password_single_factor_ok,
-                                   adult_confirmed_at, kyc_status, account_status, area_district, approx_lat, approx_lng)
-       VALUES ($1, $2, now(), $3, now(), $4, true, now(), $5, 'active', 'Dhaka', $6, $7)
+                                   adult_confirmed_at, kyc_status, account_status, area_district, approx_lat, approx_lng, email_two_step)
+       VALUES ($1, $2, now(), $3, now(), $4, true, now(), $5, 'active', 'Dhaka', $6, $7, false)
        ON CONFLICT DO NOTHING RETURNING id`, [u.name, u.phone, u.email, hash, u.kyc, u.lat, u.lng]);
+    await q(`UPDATE identity.users SET email_two_step = false WHERE phone_e164 = $1`, [u.phone]); // U10-25: the demonstration accounts have no mailbox to read a code from
     const [found] = await q(`SELECT id FROM identity.users WHERE phone_e164 = $1`, [u.phone]);
     u.id = found.id;
     if (row && u.kyc === 'verified') {
@@ -226,12 +227,20 @@ async function signIn(u) {
     const [existing] = await q(`SELECT id, status FROM listings.listings WHERE seller_id = $1 AND title = $2 ORDER BY (status = 'draft') DESC, created_at DESC LIMIT 1`, [seller.id, l.title]);
     if (existing && existing.status !== 'draft') { l.id = existing.id; continue; }
     const s = sessions[l.seller];
-    const created = existing ? { id: existing.id } : await s.call('POST', '/listings', {
+    let created;
+    try {
+      created = existing ? { id: existing.id } : await s.call('POST', '/listings', {
       itemKind: 'physical', saleFormat: l.format, categoryId: cats[l.cat], title: l.title, description: l.desc, condition: l.cond,
       noVisibleDefects: l.ok, fulfilmentOptions: l.ful, weightClass: l.w, sizeClass: l.s, quantity: 1,
       ...(l.format === 'fixed_price' ? { price: String(l.price * 100) } : {}),
       area: { district: 'Dhaka', lat: seller.lat, lng: seller.lng },
-    });
+      });
+    } catch (e) {
+      // CP-35: a seller may create 10 listings a day; the rest wait for another run
+      if (e.status !== 429) throw e;
+      say(`listing not created (the limit of new listings a day): ${l.title}`);
+      continue;
+    }
     l.id = created.id;
     const [{ n: photos }] = await q(`SELECT count(*)::int AS n FROM listings.listing_photos WHERE listing_id = $1`, [l.id]);
     for (let i = photos; i < 2; i++) {
@@ -240,8 +249,14 @@ async function signIn(u) {
       form.append('showsDefects', String(!l.ok && i === 1));
       await s.call('POST', `/listings/${l.id}/photos`, form);
     }
-    await s.call('POST', `/listings/${l.id}/publish`, l.format === 'auction' ? { startPrice: String(l.price * 100), duration: l.duration } : {});
-    posted++;
+    try {
+      await s.call('POST', `/listings/${l.id}/publish`, l.format === 'auction' ? { startPrice: String(l.price * 100), duration: l.duration } : {});
+      posted++;
+    } catch (e) {
+      // CP-28: a standard seller has at most 10 active listings; the draft stays unpublished and the seed goes on
+      if (e.status !== 409) throw e;
+      say(`listing not published (the seller's limit of active listings): ${l.title}`);
+    }
   }
   say(`listings: ${posted} posted now, ${LISTINGS.length} in total`);
 
