@@ -205,6 +205,8 @@ describe('privacy: lawful disclosure and case-file retention', () => {
     ]);
     const view = (await (await buyer.call('GET', `/disputes/${disputeId}`)).json()) as { statements: { text: string | null }[]; evidence: { link: unknown }[] };
     expect(view.statements).toEqual([{ party: 'buyer', text: null, at: expect.any(String) }]);
-    expect(view.evidence).toEqual([{ id: expect.any(String), mime: 'image/jpeg', size: expect.any(Number), at: expect.any(String), link: null }]); // listed, without a link
+    expect(view.evidence).toEqual([
+      { id: expect.any(String), party: 'buyer', mime: 'image/jpeg', size: expect.any(Number), at: expect.any(String), link: null },
+    ]); // listed, without a link
   });
 });
