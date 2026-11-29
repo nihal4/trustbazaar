@@ -186,7 +186,8 @@ export class IdentityFixtures {
 
   /** Lifts the 60-second gap between SMS sends to one number, so a test can ask for a second code. */
   async clearSendGap(phone: string): Promise<void> {
-    await this.redis.del(`otp:gap:${phone}`);
+    const keys = await this.redis.keys(`otp:gap:*:${phone}`);
+    if (keys.length) await this.redis.del(...keys);
   }
 
   /** Stores a step-up grant as StepUpService will (U1-05) and returns the grant for X-Step-Up. */
