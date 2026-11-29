@@ -666,7 +666,7 @@ Out of scope: attacks on the payment providers' own systems, compromise of a use
 \section{General}
 \begin{reqs}
 \req{SEC-GEN-01}{M}{A}{new}{The system shall meet the Level~2 requirements of OWASP ASVS 5.0 [R3]. Before each release, an ASVS checklist shall record, for each requirement, whether it is met, not applicable, or deliberately deviated from, with the reason.}
-\req{SEC-GEN-02}{M}{A}{new}{A threat model of each feature area shall be recorded in the SDD before that area is implemented, and reviewed when the area changes.}
+\req{SEC-GEN-02}{M}{A}{new}{A threat model of each feature area shall be recorded in the SDD before that area is implemented, and reviewed when the area changes. Where a unit has no threat model of its own, the consolidated threat model of the integration unit (which covers the order, listing, chat and web client units) serves.}
 \req{SEC-GEN-03}{M}{T}{new}{Every security requirement marked T shall have at least one automated test in the CI pipeline.}
 \end{reqs}
 
@@ -829,7 +829,7 @@ Performance targets are measured under the reference load in \rr{NFR-PERF-01}, o
 \req{NFR-REL-02}{M}{T}{new}{A bid, purchase reservation, payment confirmation or escrow transition shall be acknowledged only after it has been durably committed.}
 \req{NFR-REL-03}{M}{T}{new}{Scheduled actions (auction close, payment-window expiry, checkout-hold expiry, fulfilment deadlines, auto-release, end of protection period, reconciliation) shall be idempotent and shall catch up after downtime. An action that fell due during an outage shall run once on recovery, based on the recorded times, and never twice.}
 \req{NFR-REL-04}{S}{T}{new}{When a payment or courier provider is unavailable, the system should refuse new checkouts that depend on it, with a clear message, and leave existing orders unaffected. The payment window of an auction that ends during a provider outage should be extended by the length of the outage.}
-\req{NFR-REL-05}{S}{T}{new}{\textbf{(prod)} The database should be backed up daily, with continuous write-ahead-log archiving, for a recovery point objective of 15 minutes and a recovery time objective of 4 hours. A restore should be tested before each release.}
+\req{NFR-REL-05}{S}{T}{new}{\textbf{(prod)} The database should be backed up daily, with continuous write-ahead-log archiving, for a recovery point objective of 15 minutes and a recovery time objective of 4 hours. A restore should be tested before each release: the restore test shall run the integration checks and every unit's test script on the restored database, and the whole system shall be restored from an encrypted backup in a rehearsal.}
 \req{NFR-REL-06}{C}{A}{new}{\textbf{(prod)} Target availability is 99.5\% per calendar month, excluding announced maintenance.}
 \end{reqs}
 
@@ -847,7 +847,7 @@ Performance targets are measured under the reference load in \rr{NFR-PERF-01}, o
 
 \section{Maintainability and Portability (MNT)}
 \begin{reqs}
-\req{NFR-MNT-01}{M}{I}{NFR-14}{The system shall run as four containers orchestrated by Docker Compose: PostgreSQL, Redis, the backend (including its real-time gateway) and the web client. Health checks shall make the backend wait for the database and cache.}
+\req{NFR-MNT-01}{M}{I}{NFR-14}{The system shall run as four long-running containers orchestrated by Docker Compose: PostgreSQL, Redis, the backend (including its real-time gateway) and the web client. A one-shot migration job that runs before the backend and then exits is allowed and is not counted, because the backend must never hold the schema owner's password (\rr{SEC-INF-03}). Containers for operation (for example monitoring) may be added by a separate Compose file; the base system stays at four. Health checks shall make the backend wait for the database and cache.}
 \req{NFR-MNT-02}{M}{T}{NFR-15}{Automated tests shall cover at least: concurrent bidding; anti-sniping; proxy bidding; the last-unit purchase race; webhook idempotency and replay; escrow transitions (permitted and forbidden); fee-split arithmetic; the game-account release rules; and the authorisation tests in \rr{SEC-SDL-09}.}
 \req{NFR-MNT-03}{S}{A}{new}{Line coverage of the auction, order, payment, escrow, delivery and game-account modules should be at least 70\%.}
 \req{NFR-MNT-04}{M}{I}{new}{Database schema changes shall be made only by versioned migrations kept in the repository. Automatic schema synchronisation shall be used only in local development.}
@@ -921,20 +921,22 @@ Restricted & KYC images and selfies, NID numbers, password hashes, OTP and token
 \small
 \caption{Retention schedule. Periods marked ``to be confirmed'' depend on legal review (Appendix~\ref{app:open}).}
 \label{tab:retention}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.4cm} X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{6.4cm} X@{}}
 \toprule
-\textbf{Data} & \textbf{Retention} \\
+\textbf{Data} & \textbf{Retention} & \textbf{Done by (job)} \\
 \midrule
-KYC images and selfie & Until 30 days after account closure or rejection without resubmission, unless held for an open dispute, fraud investigation or legal request. \\
-NID number (encrypted) & As KYC images. \\
-NID blind index on the blacklist & While the blacklist entry exists. \\
-Game-account ciphertext & Deleted when the order reaches a terminal state with no open dispute (\rr{FR-GAM-19}). \\
-Credential-access log & 2 years after the order closes. \\
-Settlement records, refunds, payouts, revenue log & 6 years (to be confirmed against accounting and tax law). \\
-Audit and security logs & At least \cp{CP-40}; entries relating to money as for settlement records. \\
-Chat messages & 1 year after the last message, or longer while part of an open dispute or report. \\
-Dispute case files & 2 years after the decision. \\
-Account data after closure & Deleted or anonymised within \cp{CP-41}, except as above. \\
+KYC images and selfie & Until 30 days after account closure or rejection without resubmission, unless held for an open dispute, fraud investigation or legal request. & \texttt{identity.erasure} \\
+NID number (encrypted) & As KYC images. & \texttt{identity.erasure} \\
+NID blind index on the blacklist & While the blacklist entry exists. & kept with the entry \\
+Game-account ciphertext & Deleted when the order reaches a terminal state with no open dispute (\rr{FR-GAM-19}). & at the terminal state of the order \\
+Credential-access log & 2 years after the order closes. & \texttt{game\_accounts.retention} \\
+Ownership screenshots (game accounts) & As set by DV-39. & \texttt{game\_accounts.retention} \\
+Settlement records, refunds, payouts, revenue log & 6 years (to be confirmed against accounting and tax law). & not built yet: a Unit~2 job is needed before the sixth year \\
+Audit and security logs & At least \cp{CP-40}; entries relating to money as for settlement records. & kept: the hash chain must stay whole \\
+Chat messages & 1 year after the last message, or longer while part of an open dispute or report. & \texttt{chat.threads.retention} \\
+Dispute case files (statements and evidence files) & 2 years after the decision. & \texttt{disputes.retention} \\
+Delivery addresses, provider events, notices & As set by DV-30, CP-32 and DV-42. & \texttt{delivery.address\_erasure}, \texttt{delivery.provider\_events}, \texttt{chat.notifications.retention} \\
+Account data after closure & Deleted or anonymised within \cp{CP-41}, except as above. & \texttt{identity.erasure} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -1007,6 +1009,92 @@ Each parameter is changed only by an administrator (\rr{FR-OPS-03}), is versione
 \leavevmode CP-46\hypertarget{CP-46}{} & Reconciliation interval & 15 minutes & $\le$ 60 min \\
 \leavevmode CP-47\hypertarget{CP-47}{} & Seller strikes before automatic selling suspension & 3 in 90 days & $\ge$ 1 \\
 \end{longtable}
+
+\section{Design Values}
+Where the SRS leaves a number open, the design fixes it and gives it a design value (DV). Unlike a configurable parameter, a design value is not changed from the staff console: changing one is a change to the design, recorded in the Decisions log of the project. The values are set in the design document of the unit that introduces them; this table collects them in one place so that a reader of the SRS can find every fixed number. DV-1 to DV-67 are listed; the unit documents hold the reasoning.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.25cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{5.2cm} >{\raggedright\arraybackslash}p{4.2cm}@{}}
+\caption{Design values.}\label{tab:dv}\\
+\toprule
+\textbf{ID} & \textbf{Value} & \textbf{Setting} & \textbf{Reason} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Value} & \textbf{Setting} & \textbf{Reason} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\leavevmode DV-1\hypertarget{DV-1}{} & MFA ticket lifetime & 5 minutes & Time to open the authenticator app. \\
+\leavevmode DV-2\hypertarget{DV-2}{} & Step-up grant lifetime & 5 minutes & One sensitive action, completed promptly. \\
+\leavevmode DV-3\hypertarget{DV-3}{} & Liveness challenge lifetime & 10 minutes & Capture and upload on a slow connection. \\
+\leavevmode DV-4\hypertarget{DV-4}{} & Refresh reuse grace window & 10 seconds & Parallel tabs; beyond it, reuse means theft. \\
+\leavevmode DV-5\hypertarget{DV-5}{} & Approval proposal expiry & 72 hours & A stale proposal must be re-proposed. \\
+\leavevmode DV-6\hypertarget{DV-6}{} & KYC claim duration & 30 minutes & Released if the operator leaves. \\
+\leavevmode DV-7\hypertarget{DV-7}{} & Recovery codes issued & 10 & Common practice. \\
+\leavevmode DV-8\hypertarget{DV-8}{} & Maximum password length accepted & 256 characters & SRS requires at least 64; bounds Argon2id work. \\
+\leavevmode DV-9\hypertarget{DV-9}{} & Stored KYC image size & 2000 px long side & Legible for review; bounded storage. \\
+\leavevmode DV-10\hypertarget{DV-10}{} & Sign-in delay after CP-04 failures & 1 s doubling to 15 min & Slows guessing without permanent lock-out. \\
+\leavevmode DV-11\hypertarget{DV-11}{} & Payment attempt lifetime (and hold extension) & 15 minutes & Time on the provider's page; extends the hold once. \\
+\leavevmode DV-12\hypertarget{DV-12}{} & Stalled courier delivery review & CP-17 $+$ CP-18 after pickup & Hands the case to a person rather than guessing. \\
+\leavevmode DV-13\hypertarget{DV-13}{} & Refund retries before manual handling & 8 attempts over 24 hours & Rides out provider outages. \\
+\leavevmode DV-14\hypertarget{DV-14}{} & Payout retries before raising an issue & 6 attempts over 12 hours & As above. \\
+\leavevmode DV-15\hypertarget{DV-15}{} & In-flight attempt age before reconciliation queries it & 2 minutes & Most callbacks arrive within seconds. \\
+\leavevmode DV-16\hypertarget{DV-16}{} & Cancellation request lapse & At the delivery event or fulfilment deadline & No request outlives the order's next step. \\
+\leavevmode DV-17\hypertarget{DV-17}{} & Close grace after \texttt{end\_at} & 2 seconds & Must exceed DV-18 (see the time and order of bids in Unit~3). \\
+\leavevmode DV-18\hypertarget{DV-18}{} & Maximum wait for an auction's lock & 1 second & Bounds latency; a timed-out bid is answered ``try again''. \\
+\leavevmode DV-19\hypertarget{DV-19}{} & Guest polling interval for auction state & 5 seconds & Guests have no live channel. \\
+\leavevmode DV-20\hypertarget{DV-20}{} & Listing photo sizes & 1600 px; thumbnail 400 px & Legible on phones; small downloads. \\
+\leavevmode DV-21\hypertarget{DV-21}{} & Featured listings shown above results & 3 & Visible, without crowding organic results. \\
+\leavevmode DV-22\hypertarget{DV-22}{} & Relisting similarity window & 7 days, title trigram similarity $\ge$ 0.6 & FR-TNS-02. \\
+\leavevmode DV-23\hypertarget{DV-23}{} & Quote validity; quote rate limit & 30 minutes; 30 quotes per hour per user & Longer than the CP-13 checkout hold. \\
+\leavevmode DV-24\hypertarget{DV-24}{} & Largest billed weight by courier & 10 kg & Rate cards cap parcel weight; lower it if the provider's limit is lower (Paperfly's is 8~kg). \\
+\leavevmode DV-25\hypertarget{DV-25}{} & Minimum billed weight by size class & small 0, medium 2~kg, large 5~kg; oversize not by courier & Couriers charge bulky parcels by volume. \\
+\leavevmode DV-26\hypertarget{DV-26}{} & Meetup time window & at least 1~h ahead, at least 2~h before the deadline & No meeting the deadline cuts short. \\
+\leavevmode DV-27\hypertarget{DV-27}{} & Meetup suggestions & 3 points; locations snapped to 0.02$^\circ$ & Choice without revealing locations. \\
+\leavevmode DV-28\hypertarget{DV-28}{} & Handover code & 6 digits, HMAC-SHA-256 derivation; entry 10 per minute per seller & As OTPs (SEC-AUTH-09); never stored. \\
+\leavevmode DV-29\hypertarget{DV-29}{} & Booking retries & from 1~min, doubling to 1~h; 8 attempts & Then an operator issue. \\
+\leavevmode DV-30\hypertarget{DV-30}{} & Shipment address retention & 30 days after the order closes, unless a dispute is open & Long enough for a late dispute; then erased. \\
+\leavevmode DV-31\hypertarget{DV-31}{} & Courier status reconciliation & every 30 min, shipments silent for 6~h & Catches lost webhooks. \\
+\leavevmode DV-32\hypertarget{DV-32}{} & Pickup query before a missed-pickup refund & 10-second timeout & A late webhook does not cost the seller the sale. \\
+\leavevmode DV-33\hypertarget{DV-33}{} & Ownership code & \texttt{TB-XXXX-XXXX}, 40 random bits (Crockford base32); valid 7 days & Fresh, easy to type into a profile. \\
+\leavevmode DV-34\hypertarget{DV-34}{} & Sealed payload & length prefix, JSON, zero-padded to 512-byte blocks; at most 4 KB & Hides password length; bounds storage. \\
+\leavevmode DV-35\hypertarget{DV-35}{} & HPKE suite and context & base mode; DHKEM(P-256, HKDF-SHA256), HKDF-SHA256, AES-256-GCM; info \texttt{TrustBazaar/\allowbreak game-credentials/\allowbreak v1}; AAD \texttt{order:<id>|\allowbreak key:<v>} & SEC-DAT-10's ECDH option in its standard form. \\
+\leavevmode DV-36\hypertarget{DV-36}{} & Key fingerprint & first 80 bits of SHA-256 of the raw key; 5 groups of 4 hex digits & Short enough to read out; too long to forge. \\
+\leavevmode DV-37\hypertarget{DV-37}{} & Re-delivery after a re-key & CP-22 after the request; then a dispute & Same time as the first delivery. \\
+\leavevmode DV-38\hypertarget{DV-38}{} & Credential view & hidden after 2 min idle; clipboard cleared after 60 s & Shortens exposure on a shared screen. \\
+\leavevmode DV-39\hypertarget{DV-39}{} & Ownership screenshot retention & 2 years after the last order on the listing closes; 30 days after a rejection or an unsold end & Evidence for FR-GAM-18; not in the SRS schedule (I-35). \\
+\leavevmode DV-40\hypertarget{DV-40}{} & Message size & 2{,}000 characters; image caption 300; one image per message & Chat, not documents. \\
+\leavevmode DV-41\hypertarget{DV-41}{} & Chat e-mail coalescing & at most one per thread per 15 min, only when offline & No inbox flooding. \\
+\leavevmode DV-42\hypertarget{DV-42}{} & Notification retention & in-app history 1 year; delivery and SMS records 90 days & Not in the SRS schedule (I-42). \\
+\leavevmode DV-43\hypertarget{DV-43}{} & E-mail and SMS retries & 1 min doubling to 30 min; 6 attempts & Then failed; security failures to an operator. \\
+\leavevmode DV-44\hypertarget{DV-44}{} & Sync page size & 200 messages; 50 notifications & Fast reconnect on mobile. \\
+\leavevmode DV-45\hypertarget{DV-45}{} & Detection terms & 31 seeded terms, Bangla and English & Maintained by operators. \\
+\leavevmode DV-46\hypertarget{DV-46}{} & Ending-soon recipients & watchers and bidders, once per auction & FR-NTF-02 names both. \\
+\leavevmode DV-47\hypertarget{DV-47}{} & Deadline for the seller's answer to an operator's question & 24 hours & Half of CP-20; the CP-21 clock keeps running. \\
+\leavevmode DV-48\hypertarget{DV-48}{} & Reports & one open per reporter and target; generic reporter feedback & No queue pushing; no sanction details (FR-TNS-09). \\
+\leavevmode DV-49\hypertarget{DV-49}{} & Data export & link valid 7 days; one request per 7 days & The file holds personal data. \\
+\leavevmode DV-50\hypertarget{DV-50}{} & Parameter cache & refresh on the event and at least every 60~s; switches not cached & Items keep their version anyway. \\
+\leavevmode DV-51\hypertarget{DV-51}{} & Chat signals & one per user per day, with the count & One message per signal would flood the queue. \\
+\leavevmode DV-52\hypertarget{DV-52}{} & Dispute queue order & overdue first, then oldest first & FR-DSP-08 shows the age. \\
+\leavevmode DV-53\hypertarget{DV-53}{} & First-load JavaScript, home, listing and checkout & at most 170 KB compressed & NFR-PERF-07 on 4G. \\
+\leavevmode DV-54\hypertarget{DV-54}{} & Countdowns & tick 1 s; urgent in the last 5 min; announced at 5 and 1 min & Readable without flooding screen readers. \\
+\leavevmode DV-55\hypertarget{DV-55}{} & Server clock & last 8 samples; \texttt{/state} again every 60 s on an auction page & Corrects drift and sleeping devices. \\
+\leavevmode DV-56\hypertarget{DV-56}{} & Cache freshness & orders and money 0; search 30 s; reference data 1 h & A stale money view costs trust. \\
+\leavevmode DV-57\hypertarget{DV-57}{} & Live reconnection & 0.5 s doubling to 10 s, with random spread & Many phones reconnecting at once do not arrive together. \\
+\leavevmode DV-58\hypertarget{DV-58}{} & Default language & Bangla if the browser prefers it, otherwise English & Most users are in Bangladesh. \\
+\leavevmode DV-59\hypertarget{DV-59}{} & Money decimals & dropped when zero for single prices; always two in breakdowns & Clean prices; aligned sums. \\
+\leavevmode DV-60\hypertarget{DV-60}{} & After the payment provider & ask every 2 s for up to 30 s & NFR-PERF-06 is 5 s; the rest covers slow callbacks. \\
+\leavevmode DV-61\hypertarget{DV-61}{} & Health checks & live and ready endpoints; every 10 s, 2 s timeouts, 12 retries & Restart a stuck backend within about 2 minutes. \\
+\leavevmode DV-62\hypertarget{DV-62}{} & Logs & JSON lines; 5 files of 50 MB per container & About a week of logs at the reference load. \\
+\leavevmode DV-63\hypertarget{DV-63}{} & Metrics & Prometheus format, internal port 9464 & Not public. \\
+\leavevmode DV-64\hypertarget{DV-64}{} & Database backups & nightly 02:30 Dhaka; 14 daily, 8 weekly; WAL archiving in production & NFR-REL-05. \\
+\leavevmode DV-65\hypertarget{DV-65}{} & Redis & 256 MB, no persistence, \texttt{noeviction} & Nothing authoritative; fail visibly. \\
+\leavevmode DV-66\hypertarget{DV-66}{} & Shutdown grace & 30 s for the backend, 60 s for PostgreSQL & Requests and sockets end cleanly. \\
+\leavevmode DV-67\hypertarget{DV-67}{} & Job runner and dispatcher & each unit's interval plus up to 10\% random spread; outbox every 5 s, 10 tries with growing delay & Instances do not run in step. \\
+\end{longtable}
+}
 }
 
 \section{Settlement Example}
