@@ -47,7 +47,7 @@ Then the member whose check you approve (the case names which one) at **{{site}}
 2. Click **Claim** on the first row (the list is oldest first), then **Open**. Now the case shows what the member typed: **Full name**, date of birth, document number, **18 or over**, and the safety checks. **Point at:** "Opening this submission is recorded in the audit log." **Note the name** (it is one of Jahid Hasan, Mim Akter, Nasir Uddin: you need it in step 5).
 3. Under **Images**, click **Show** next to the front of the document. A box asks **Why you need to see the Front of the document**: type a reason, click **Open with this reason**, then **Open the file**. Each picture needs its own reason, and every view is logged.
 4. Under **Decide the submission** choose **Approve: the member is verified**, write a reason (10 characters or more), click **Decide**, confirm.
-5. Window B: sign in as **that member** (the table above: Jahid Hasan, Mim Akter or Nasir Uddin), open **{{site}}/account/kyc**. **Point at:** **Your identity is verified.**
+5. Window B: sign in as **that member** (the three accounts listed at the top of this feature), open **{{site}}/account/kyc**. **Point at:** **Your identity is verified.**
 6. Open any listing: the seller shows a verified tick. The home page says it: "Every seller's identity is checked."
 
 **Say:** "Buyers see who they are dealing with, and a stranger's ID can only be opened for a recorded reason."
