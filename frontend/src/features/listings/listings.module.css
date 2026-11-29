@@ -816,6 +816,9 @@
   border-color: var(--tb-hot);
   color: var(--tb-hot);
 }
+.saveProblem {
+  grid-column: 1 / -1;
+}
 .saveButton:focus-visible {
   outline: 2px solid var(--tb-text);
   outline-offset: 3px;

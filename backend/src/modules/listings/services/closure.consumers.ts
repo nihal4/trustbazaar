@@ -9,7 +9,7 @@ import { ListingService } from './listing.service';
 //    open ('offer-open'), or sells an auction that has bids ('auction-with-bids'): bidders keep their chance to win.
 //    Outbid bids do not block. Unpaid wins are orders, so Unit 2's check names them.
 //  - identity.account.closed: the user's drafts, listings awaiting review and active listings are cancelled, so buyers
-//    no longer find them (listings.listing.cancelled releases game-account claims as for any cancellation).
+//    no longer find them (listings.listing.cancelled releases game-account claims as for any cancellation). The user's saved listings are deleted (U10-29).
 @Injectable()
 export class ListingsClosure implements AccountClosureCheck, OnModuleInit {
   readonly name = 'listings';
@@ -39,6 +39,7 @@ export class ListingsClosure implements AccountClosureCheck, OnModuleInit {
 
   async onClosed(e: OutboxEvent): Promise<void> {
     const { userId } = e.payload as { userId: string };
+    await this.db.query(`DELETE FROM listings.saved_listings WHERE user_id = $1`, [userId]); // the member's private list goes with the account (U10-29)
     const ids = (await this.db.query(
       `SELECT id FROM listings.listings WHERE seller_id = $1 AND status IN ('draft', 'pending_review', 'active') ORDER BY created_at`,
       [userId],

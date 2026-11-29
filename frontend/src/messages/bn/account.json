@@ -221,5 +221,14 @@
   "mfa.stepper.confirm": "কোড দিন",
   "mfa.stepper.codes": "রিকভারি কোড সংরক্ষণ করুন",
   "mfa.next": "পরবর্তী",
-  "mfa.back": "পিছনে"
+  "mfa.back": "পিছনে",
+  "saved.title": "রাখা আইটেম",
+  "saved.count": "{limit}টির মধ্যে {count}টি রাখা হয়েছে",
+  "saved.empty": "আপনি এখনও কিছু রাখেননি। কোনো বিজ্ঞাপনে \"পরে দেখতে রাখুন\" চাপলে সেটি এখানে থাকবে।",
+  "saved.browse": "বিজ্ঞাপন দেখুন",
+  "saved.unavailable": "আর পাওয়া যাচ্ছে না",
+  "saved.gone": "এই বিজ্ঞাপনটি আর পাওয়া যাচ্ছে না",
+  "saved.remove": "সরান",
+  "saved.remove_named": "{title} রাখা তালিকা থেকে সরান",
+  "saved.more": "আরও দেখুন"
 }

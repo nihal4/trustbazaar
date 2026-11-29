@@ -19,6 +19,7 @@ Part of the user app (`../../entries/app.tsx` registers this area's routes from 
 - `SignInPage.tsx`: the steps of sign-in (login, password, then a code when one is needed). One error text for every failure, so the page never tells which accounts exist.
 - `RegisterPage.tsx` and `registerFlow.tsx`: one question at a time; the flow (state, checks, calls) is the hook, the page draws the steps. The steps are history entries, so Back works.
 - `SecurityPage.tsx` and the `Security*` and `Mfa*` files: each setting is a row that opens its form in a popup; a sensitive change asks for a step-up first (`shared/stepUp`).
+- `SavedPage.tsx` and `saved.module.css`: the Saved tab (FR-LST-14, U10-29), the member's private list of saved listings, read from `GET /me/saved` (`shared/saved.ts` holds the key and the shapes); Remove calls `DELETE /me/saved/{id}`.
 - `AuthSplit.tsx` and `GridCanvas.tsx`: the page behind sign-in: a canvas of grid cells with the ruled form frame on its lines.
 
 ## Talks to

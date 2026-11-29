@@ -59,5 +59,6 @@
   "shell.theme.to_dark": "Switch to dark mode",
   "form.show_password": "Show password",
   "form.hide_password": "Hide password",
-  "error.rate_limited_wait": "Too many attempts. Try again in {time}."
+  "error.rate_limited_wait": "Too many attempts. Try again in {time}.",
+  "shell.account_tabs.saved": "Saved"
 }

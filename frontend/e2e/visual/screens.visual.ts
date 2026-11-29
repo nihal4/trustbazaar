@@ -14,6 +14,7 @@ const SCREENS = [
   { name: 'order-buyer', fixture: 'order-buyer' },
   { name: 'order-seller', fixture: 'order-seller' },
   { name: 'dispute-chat-seller', fixture: 'dispute-seller' },
+  { name: 'saved-seller', fixture: 'saved-seller' },
 ];
 
 for (const screen of SCREENS) {

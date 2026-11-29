@@ -583,6 +583,7 @@ describe('account and security', () => {
     expect(links.map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
       ['Profile', '/account'],
       ['Security', '/account/security'],
+      ['Saved', '/account/saved'],
       ['Notifications', '/notifications'],
       ['Messages', '/messages'],
       ['Your data', '/account/privacy'],

@@ -1,0 +1,86 @@
+/* The Saved tab (U10-29): the member's saved listings as small cards in the grid of the search page, with a Remove button under each. One radius, no shadow;
+   a listing that has ended is quieter, with its badge on the photo. */
+.page {
+  display: grid;
+  gap: var(--tb-space-3);
+}
+.count {
+  margin: 0;
+  color: var(--tb-text-soft);
+  font-variant-numeric: tabular-nums;
+}
+.empty {
+  max-width: 34rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: var(--tb-space-4) var(--tb-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tb-space-2);
+  min-width: 0;
+}
+.link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--tb-text);
+  text-decoration: none;
+  border-radius: var(--tb-radius-panel);
+}
+a.link:hover .title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+a.link:focus-visible {
+  outline: 3px solid var(--tb-focus);
+  outline-offset: 3px;
+}
+.photo {
+  /* stylelint-disable-next-line property-no-unknown -- CSS Modules: the photo frame of the search card, not repeated here */
+  composes: photo from '../search/card.module.css';
+}
+.badge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  padding: 3px 8px;
+  font-size: var(--tb-text-xs);
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--tb-white);
+  background: var(--tb-ink);
+  border-radius: var(--tb-radius-slight);
+}
+.ended .photo img {
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+.ended .title,
+.ended .price {
+  color: var(--tb-text-soft);
+}
+.price {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+:lang(bn) .price {
+  letter-spacing: 0;
+}
+.title {
+  overflow-wrap: anywhere;
+}
+.meta {
+  color: var(--tb-text-soft);
+  font-size: var(--tb-text-sm);
+}
+.more {
+  margin: 0;
+}

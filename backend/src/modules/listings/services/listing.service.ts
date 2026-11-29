@@ -484,16 +484,20 @@ export class ListingService {
     const viewerId = viewer && 'type' in viewer ? userOf(viewer) : viewer?.userId;
     const l = await this.visible(id, viewerId);
     const own = viewerId === l.sellerId;
-    const [category, photos, clarifications, auction, state, seller] = await Promise.all([
+    const [category, photos, clarifications, auction, state, seller, saved] = await Promise.all([
       this.db.getRepository(Category).findOneByOrFail({ id: l.categoryId }),
       this.db.getRepository(ListingPhoto).find({ where: { listingId: id }, order: { position: 'ASC' } }),
       this.db.getRepository(Clarification).find({ where: { listingId: id }, order: { createdAt: 'ASC', id: 'ASC' } }),
       l.saleFormat === 'auction' ? this.db.getRepository(Auction).findOneBy({ listingId: id }) : Promise.resolve(null),
       l.saleFormat === 'auction' ? readAuctionState(this.db, id) : Promise.resolve(null),
       this.identity.getPublicProfile(l.sellerId),
+      viewerId
+        ? this.db.query(`SELECT 1 FROM listings.saved_listings WHERE user_id = $1 AND listing_id = $2`, [viewerId, id]).then((r: unknown[]) => r.length > 0)
+        : Promise.resolve(false),
     ]);
     return {
       id: l.id,
+      saved, // U10-29 (FR-LST-14): whether the signed-in viewer saved it; false for a guest
       itemKind: l.itemKind,
       saleFormat: l.saleFormat,
       status: l.status,

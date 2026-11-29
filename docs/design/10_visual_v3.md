@@ -140,3 +140,11 @@ the code step holds Back and Send again. Every main button in the dark app is ru
 shows, now and then and in random places, only the name TRUST over BAZAAR spelled in cells. The human-check line ("Protected by a short check in your
 browser. No puzzles.", AC-ACC-2 of the first design) is no longer shown on sign-in or registration; the check itself is unchanged and silent.
 
+
+## 12. Update 2026-11-29: saved items
+
+The listing's "Save for later" now keeps its mark on the server (FR-LST-14, U10-29). The Account tabs gain **Saved** (after Security): a page of the member's saved
+listings as the small cards of the search page, newest first, with how many are saved ("4 of 200 saved") and a Remove button under each card. A listing that has
+ended stays, its photo quieter and a dark label "No longer available" on it; one that is not public any more shows only the label and the words "This listing is no
+longer available". An empty list says how to fill it and links to the search. On phones the cards are two across. A guest who presses Save is sent to sign in and comes
+back to the listing; the button changes at once and goes back, with the reason, if the server refuses; a full list (200) says so in words. No new link in the header.
