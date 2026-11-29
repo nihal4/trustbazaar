@@ -73,6 +73,14 @@ describe('home', () => {
     await waitFor(() => expect(doc.router.state.location.pathname + doc.router.state.location.search).toBe('/search?q=camera'));
   });
 
+  it('FR-SRC-01 "See everything new" on the home page opens the search page with its results (the two pages must not share one cache entry)', async () => {
+    const doc = renderHome(backend());
+    fireEvent.click(await screen.findByRole('link', { name: /See everything new/ }));
+    await waitFor(() => expect(doc.router.state.location.pathname + doc.router.state.location.search).toBe('/search?sort=newest'));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Find used goods from verified sellers' })).toBeTruthy();
+    expect(await screen.findByText('Samsung Galaxy A15')).toBeTruthy();
+  });
+
   it('NFR-USE-07 beside the search, the escrow card shows in order how the money moves (docs/design/10_visual_v3.md)', async () => {
     renderHome(backend());
     const promise = (await screen.findByRole('heading', { level: 3, name: 'Your money waits with us' })).closest('article')!;

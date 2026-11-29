@@ -104,6 +104,18 @@ describe('checkout', () => {
     renderApp(`/checkout/${ID}`, backend({ l: { quantity: { total: 1, available: 1 } }, create: problem(403, 'transaction-not-allowed') }));
     fireEvent.click(await screen.findByRole('button', { name: 'Continue to payment' }));
     expect(await screen.findByText('Only members with a verified identity and e-mail can buy.')).toBeTruthy();
+    cleanup();
+    // what the server really sends: a plain 403 from the policy (not yet verified), and a 403 that names the own listing
+    renderApp(`/checkout/${ID}`, backend({ l: { quantity: { total: 1, available: 1 } }, create: problem(403, 'forbidden') }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Continue to payment' }));
+    expect(await screen.findByText('Only members with a verified identity and e-mail can buy.')).toBeTruthy();
+    cleanup();
+    renderApp(
+      `/checkout/${ID}`,
+      backend({ l: { quantity: { total: 1, available: 1 } }, create: problem(403, 'forbidden', { errors: [{ field: 'listingId', reason: 'own-listing' }] }) }),
+    );
+    fireEvent.click(await screen.findByRole('button', { name: 'Continue to payment' }));
+    expect(await screen.findByText('This is your own listing.')).toBeTruthy();
   });
 
   it('FR-DLV-02 courier delivery is chosen here; the order is created without a method and the order page takes the address and the fee', async () => {

@@ -58,7 +58,11 @@ function createFailure(e: unknown, name: string | null | undefined, t: T, lang: 
   if (name === 'order-limit') return t('checkout.limit');
   if (name === 'transaction-not-allowed') return t('checkout.verify');
   if (name === 'feature-off') return t('checkout.not_active');
-  if (isApiError(e, 403)) return t('checkout.own');
+  if (isApiError(e, 403)) {
+    // the server refuses an unverified buyer with a plain 403 before the order is read; only the service names the own listing (U9-10)
+    const own = Array.isArray(e.errors) && e.errors.some((x) => (x as { reason?: string })?.reason === 'own-listing');
+    return t(own ? 'checkout.own' : 'checkout.verify');
+  }
   return errorText(e, t, lang);
 }
 
