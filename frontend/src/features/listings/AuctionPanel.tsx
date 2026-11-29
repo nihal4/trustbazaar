@@ -118,7 +118,7 @@ export function AuctionPanel({
                 <span>{t('auction.history_bidder', { alias: toLocalDigits(String(b.bidderAlias), lang) })}</span>
                 <span>
                   {money(b.amount, lang)}
-                  {b.leading ? ` (${t('auction.history_leading')})` : ''}
+                  {` (${t(b.leading ? 'auction.history_leading' : 'auction.history_outbid')})`}
                 </span>
                 <span className={styles.muted}>{formatDateTime(Date.parse(b.at), lang)}</span>
               </li>

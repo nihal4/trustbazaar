@@ -130,8 +130,8 @@ Then the member whose check you approve (the case names which one) at **{{site}}
 - Window B: **Nadia Islam** · phone `{{phone|Nadia Islam}}` (or e-mail `{{email|Nadia Islam}}`) · password `{{pw|Nadia Islam}}`
 
 1. Open **{{site}}/search?saleFormat=auction&sort=ending_soon** in both windows and open the first auction (one that ends within minutes: see the countdown).
-2. Window A, Rahim: enter a maximum in **Your maximum bid (taka)** (a little above the minimum), click **Place bid**, then **Bid ৳…** in the box. **Point at:** "You are leading at ৳…" (the price is lower than his maximum).
-3. Window B, Nadia: bid clearly higher the same way.
+2. Window A, Rahim: read the current price and enter a maximum **well above it** (about one and a half times) in **Your maximum bid (taka)** (in the live room: **Your maximum (taka)**), click **Place bid**, then **Bid ৳…** in the box. **Point at:** "You are leading at ৳…" (the price is lower than his maximum). *The seeded auctions already hold bids by other buyers whose maximums you cannot see. If you bid only a little above the minimum, the page may say* **You have been outbid** *at once, and the bid list marks your row* **outbid at once: another bidder's maximum is higher**. *That is proxy bidding working (the price rose to just above your maximum, not to theirs); say so, and bid again higher.*
+3. Window B, Nadia: bid clearly higher than Rahim's maximum, the same way.
 4. **Look at window A without touching it:** it says **You have been outbid.** by itself, with the new price.
 5. Anti-sniping: on an auction with seconds left, place a bid and watch the countdown jump back up.
 

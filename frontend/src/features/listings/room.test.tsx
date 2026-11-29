@@ -92,6 +92,14 @@ describe('the auction room', () => {
     expect(screen.getByRole('timer')).toBeTruthy();
   });
 
+  it("FR-AUC-12 a bid that did not take the lead says so in the list: it was outbid at once, because another bidder's maximum is higher", async () => {
+    renderApp(`/listings/${ID}/room`, backend({ l: listing() }));
+    const feed = await screen.findByRole('complementary', { name: 'Live bids' });
+    const rows = await within(feed).findAllByRole('listitem');
+    expect(rows[0].textContent).toContain('took the lead');
+    expect(rows[1].textContent).toContain("outbid at once: another bidder's maximum is higher");
+  });
+
   it('FR-AUC-01 a quick bid fills the field and opens the same confirmation; nothing is sent until it is confirmed', async () => {
     const calls: string[] = [];
     const bid = (c: Call) => {
