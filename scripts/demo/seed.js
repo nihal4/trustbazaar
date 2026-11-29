@@ -425,7 +425,7 @@ async function staffSignIn(st) {
     const ids = [];
     for (const [b, t, stars, text, reply] of rows) ids.push(await released(b, T(t), stars, text, reply));
     scen('Nadia Islam', 'finished: money released to the seller, rated 5 stars with a reply', ids[0]);
-    scen('Mahbub Khan', 'the same order as the seller: the rating and his reply', ids[0]);
+    scen('Karim Hossain', 'the same order as the seller: the rating and his reply', ids[0]);
     return 'money released, ratings written';
   });
   await step('an order cancelled by the seller after payment (full refund)', async () => {
