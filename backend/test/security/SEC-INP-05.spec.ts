@@ -10,9 +10,10 @@ const SRC = join(__dirname, '..', '..', 'src');
 const walk = (d: string): string[] =>
   readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : n.endsWith('.ts') && !n.endsWith('.spec.ts') ? [join(d, n)] : []));
 
-/** The only code that makes outbound requests: the Stripe adapter, to Stripe's fixed address; and the mock courier's
- *  simulator page, whose fetch runs in the browser of the person using it, against this API. */
-const OUTBOUND = new Set(['modules/orders/adapters/stripe-provider.ts', 'modules/delivery/http/mock-courier.controller.ts']);
+/** The only code that makes outbound requests: the Stripe adapter, to Stripe's fixed address; the mock courier's
+ *  simulator page, whose fetch runs in the browser of the person using it, against this API; and the monitor (U9-11), a
+ *  separate process that asks the system's own containers whether they answer, at addresses from its environment. */
+const OUTBOUND = new Set(['modules/orders/adapters/stripe-provider.ts', 'modules/delivery/http/mock-courier.controller.ts', 'monitor/monitor.ts']);
 
 describe('SEC-INP-05 no fetching of user-supplied addresses', () => {
   let trap: Server;
