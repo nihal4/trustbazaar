@@ -16,6 +16,7 @@ import { isApiError } from '../../shared/problems';
 import { FRESHNESS } from '../../shared/query';
 import { formatMoney, toLocalDigits } from '../../lib/money.js';
 import { orderKey, type OrderView } from './model';
+import { Complaint } from './Complaint';
 import { ReturnStep } from './ReturnStep';
 import { disputesKey, MAX_VIDEOS, usableEvidence, useDispute, Withdraw } from './Disputes';
 import en from '../../messages/en/orders.json';
@@ -205,6 +206,7 @@ export function Component() {
             </dd>
           </div>
         </dl>
+        {d.role === 'seller' && <Complaint d={d} t={t} lang={lang} live={live} />}
         {live && d.role === 'buyer' && d.status !== 'awaiting_return' && <Withdraw d={d} o={order.data ?? null} t={t} lang={lang} />}
         {live && d.role === 'seller' && d.status === 'awaiting_return' && <ReturnStep d={d} t={t} lang={lang} />}
         <p className={styles.hint}>{t('dispute.chat_intro')}</p>

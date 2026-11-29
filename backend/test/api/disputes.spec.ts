@@ -164,9 +164,9 @@ describe('disputes: opening, statements, evidence, withdrawal', () => {
     };
     expect(view).toMatchObject({ role: 'seller', status: 'under_review' });
     expect(new Date(view.decisionTargetAt).getTime() - new Date(view.reviewStartedAt).getTime()).toBe(5 * 86_400_000); // CP-21
-    // the parties never see each other's words (U10-23): the seller sees only its own statements, and not the buyer's description
+    // the parties never write to each other (U10-23): the seller sees only its own statements; but it is shown the buyer's complaint, read-only, so that it can answer it (U9-12)
     expect(view.statements.map((s) => s.party)).toEqual(['seller', 'seller']);
-    expect((view as unknown as { description: string | null }).description).toBeNull();
+    expect((view as unknown as { description: string | null }).description).toBe(describeIt);
     const buyerView = (await (await o.buyer.call('GET', `/disputes/${disputeId}`)).json()) as {
       description: string;
       statements: { party: string; text: string }[];
@@ -237,7 +237,10 @@ describe('disputes: opening, statements, evidence, withdrawal', () => {
     const view = (await (await o.buyer.call('GET', `/disputes/${disputeId}`)).json()) as { evidence: { mime: string; link: { url: string } }[] };
     expect(view.evidence).toHaveLength(1);
     expect(view.evidence[0].link.url).toMatch(/^\/api\/v1\/files\/v\//);
-    expect(((await (await o.seller.call('GET', `/disputes/${disputeId}`)).json()) as { evidence: unknown[] }).evidence).toEqual([]); // own evidence only
+    // the seller is shown the buyer's complaint files, read-only, with a link of its own session (U9-12)
+    const sellerView = (await (await o.seller.call('GET', `/disputes/${disputeId}`)).json()) as { evidence: { party: string; link: { url: string } | null }[] };
+    expect(sellerView.evidence.map((e) => e.party)).toEqual(['buyer']);
+    expect(sellerView.evidence[0].link?.url).toMatch(/^\/api\/v1\/files\/v\//);
     for (let i = 0; i < 9; i++) {
       await fx.query(
         `INSERT INTO disputes.evidence (dispute_id, party, storage_key, sha256, mime, byte_size) VALUES ($1, 'seller', $2, decode(repeat('ab', 32), 'hex'), 'image/jpeg', 100)`,
@@ -245,6 +248,9 @@ describe('disputes: opening, statements, evidence, withdrawal', () => {
       );
     }
     expect(await errors(await o.seller.upload(`/disputes/${disputeId}/evidence`, png, 'image/png'))).toEqual([{ field: 'file', reason: 'evidence-limit' }]);
+    // the buyer never sees the seller's files: only its own
+    const buyerAfter = (await (await o.buyer.call('GET', `/disputes/${disputeId}`)).json()) as { evidence: { party: string }[] };
+    expect(buyerAfter.evidence.map((e) => e.party)).toEqual(['buyer']);
   });
 
   it('FR-DSP-10 the buyer withdraws before the decision: the escrow is held again, the chat released, that type cannot be reopened', async () => {

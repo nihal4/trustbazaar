@@ -240,6 +240,34 @@ describe('disputes', () => {
     expect(screen.queryByRole('button', { name: 'Withdraw the dispute' })).toBeNull(); // the buyer's only
   });
 
+  it("FR-DSP-04 the seller's dispute chat shows the buyer's complaint, read-only: its description and its files; the buyer's own chat does not repeat it", async () => {
+    const files = [
+      { id: 'e1', party: 'buyer', mime: 'image/png', size: 10, at: iso(-HOUR), link: { url: '/api/v1/files/v/photo-token', expiresAt: iso(HOUR) } },
+      { id: 'e2', party: 'buyer', mime: 'video/mp4', size: 10, at: iso(-HOUR), link: { url: '/api/v1/files/v/video-token', expiresAt: iso(HOUR) } },
+      { id: 'e3', party: 'buyer', mime: 'image/png', size: 10, at: iso(-HOUR), link: null },
+    ] as never;
+    const seller = backend({
+      'GET /disputes/d-1': json(200, dispute({ role: 'seller', description: 'The shade is cracked and the bulb flickers.', evidence: files })),
+      'GET /disputes/d-1/chat': json(200, { role: 'seller', status: 'open', items: [] }),
+      'POST /disputes/d-1/chat/seen': json(200, { seenAt: iso(0) }),
+    });
+    renderApp('/disputes/d-1', seller);
+    expect(await screen.findByRole('heading', { name: "The buyer's complaint" })).toBeTruthy();
+    expect(screen.getByText('The shade is cracked and the bulb flickers.')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Photo 1' }).getAttribute('href')).toBe('/api/v1/files/v/photo-token');
+    expect(screen.getByRole('link', { name: 'Video 2' }).getAttribute('href')).toBe('/api/v1/files/v/video-token');
+    expect(screen.getByText('File 3 was removed')).toBeTruthy(); // a purged file stays listed, without a link
+    cleanup();
+    const buyer = backend({
+      'GET /disputes/d-1': json(200, dispute({ role: 'buyer', description: 'The shade is cracked and the bulb flickers.' })),
+      'GET /disputes/d-1/chat': json(200, { role: 'buyer', status: 'open', items: [] }),
+      'POST /disputes/d-1/chat/seen': json(200, { seenAt: iso(0) }),
+    });
+    renderApp('/disputes/d-1', buyer);
+    expect(await screen.findByRole('heading', { name: 'Dispute chat' })).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: "The buyer's complaint" })).toBeNull();
+  });
+
   it('FR-TNS-10 the seller records a returned item: the number of the item is checked first, a mismatch is final and goes to TrustBazaar, a match opens the record button', async () => {
     let step = { manual: true, last4: '5678', check: 'none' };
     const be = backend({

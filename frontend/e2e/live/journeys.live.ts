@@ -142,6 +142,12 @@ test('FR-DSP-01 FR-DSP-02 the buyer opens a dispute on a handed-over order with 
     .getByRole('region', { name: 'Dispute' })
     .getByRole('link', { name: /^Open dispute chat/ })
     .click();
+  // the seller is shown what he is accused of: the buyer's description and the buyer's photo, read-only (U9-12)
+  await expect(seller.page.getByRole('heading', { name: "The buyer's complaint" })).toBeVisible();
+  await expect(seller.page.getByText('The screen has a deep scratch that the listing did not show.')).toBeVisible();
+  const photoLink = seller.page.getByRole('link', { name: 'Photo 1' });
+  await expect(photoLink).toBeVisible();
+  expect((await seller.context.request.get((await photoLink.getAttribute('href'))!)).status()).toBe(200);
   await seller.page.getByLabel('Write a message').fill('The item was checked before the sale; the photos show it was in the condition described.');
   await seller.page.getByRole('button', { name: 'Send', exact: true }).click();
   await expect(seller.page.getByText('The item was checked before the sale; the photos show it was in the condition described.')).toBeVisible();
