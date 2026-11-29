@@ -80,7 +80,7 @@ CREATE TABLE listings.listings (
   locked_at            timestamptz,                -- first bid or first order (FR-LST-07)
   seller_visible       boolean NOT NULL DEFAULT true,   -- false while the seller is unverified or suspended
   featured_until       timestamptz,                -- set from payments.featured.* events (FR-MON-05)
-  ai_draft_used        boolean NOT NULL DEFAULT false,  -- FR-LST-13 (seller confirmed the text)
+  ai_draft_used        boolean NOT NULL DEFAULT false,  -- FR-LST-14 (seller confirmed the text)
   published_at         timestamptz,
   created_at           timestamptz NOT NULL DEFAULT now(),
   updated_at           timestamptz NOT NULL DEFAULT now(),
@@ -163,6 +163,18 @@ CREATE TABLE listings.listing_photos (                                       -- 
   created_at     timestamptz NOT NULL DEFAULT now(),
   removed_at     timestamptz
 );
+-- saved listings (U10-29, FR-LST-14): a member's private list of listings to come back to. One row for each pair; never shown to the seller
+-- and never counted publicly; part of the member's data export and deleted when the account is closed. At most DV-68 (200) rows for a
+-- member, kept by the service. Ended or removed listings stay in the list until the member removes them.
+CREATE TABLE listings.saved_listings (
+  user_id     uuid NOT NULL REFERENCES identity.users(id),
+  listing_id  uuid NOT NULL REFERENCES listings.listings(id),
+  saved_at    timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (user_id, listing_id)
+);
+-- the list is read newest first, a page at a time (DC-15: the primary key serves the lookup by member and listing)
+CREATE INDEX saved_listings_newest ON listings.saved_listings (user_id, saved_at DESC, listing_id DESC);
+
 -- positions are unique among the photos shown, so a removed photo's position can be used again
 CREATE UNIQUE INDEX listing_photos_live_position ON listings.listing_photos (listing_id, position) WHERE removed_at IS NULL;
 
@@ -635,7 +647,7 @@ CREATE VIEW listings.searchable AS
 -- =====================================================================
 GRANT USAGE ON SCHEMA listings, auctions TO tb_app;
 GRANT SELECT, INSERT, UPDATE ON ALL TABLES IN SCHEMA listings, auctions TO tb_app;
-GRANT DELETE ON listings.screening_terms TO tb_app;   -- operators delete terms (FR-LST-11; U3-08), each deletion audited
+GRANT DELETE ON listings.screening_terms, listings.saved_listings TO tb_app;   -- operators delete terms (FR-LST-11; U3-08), each deletion audited
 REVOKE UPDATE ON listings.clarifications, listings.status_history, listings.stock_moves FROM tb_app;
 GRANT SELECT ON listings.searchable TO tb_app;
 GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA listings, auctions TO tb_app;

@@ -10,6 +10,7 @@ import { ForwardedProStatus, LISTING_PRO_STATUS } from './adapters/pro-status';
 import { AUCTION_ORDERS, ForwardedAuctionOrders } from './adapters/orders';
 import { ENTITIES } from './db/entities';
 import { AuctionsController } from './http/auctions.controller';
+import { SavedController } from './http/saved.controller';
 import { SearchController } from './http/search.controller';
 import { CategoriesController, ListingPhotosController, ListingsController, MyListingsController } from './http/listings.controller';
 import { AuctionsJobs } from './jobs/auctions.jobs';
@@ -23,6 +24,7 @@ import { BidService } from './services/bid.service';
 import { ListingService } from './services/listing.service';
 import { MediaPipeline } from './services/media';
 import { ScreeningService } from './services/screening.service';
+import { SavedService } from './services/saved.service';
 import { SearchService } from './services/search.service';
 import { SecondChanceService } from './services/second-chance.service';
 import { StockService } from './services/stock.service';
@@ -44,6 +46,7 @@ import { ListingsDataExport } from './services/data-export';
     ListingPhotosController,
     AuctionsController,
     SearchController,
+    SavedController,
     ListingsStaffController,
   ],
   providers: [
@@ -60,6 +63,7 @@ import { ListingsDataExport } from './services/data-export';
     ListingReviewService,
     ListingsQueriesService,
     MediaPipeline,
+    SavedService,
     ScreeningService,
     SearchService,
     SecondChanceService,

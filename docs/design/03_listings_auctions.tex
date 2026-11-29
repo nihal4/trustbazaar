@@ -92,7 +92,7 @@ The unit follows conventions DC-1 to DC-13 (Unit~1 Section~2; Unit~2 Section~2.3
 
 \subsection{Requirements covered}
 \begin{itemize}[nosep]
-  \item \textbf{Functional:} FR-LST-01 to FR-LST-13; FR-SRC-01 to FR-SRC-06; FR-AUC-01 to FR-AUC-18; FR-FIX-02, FR-FIX-04 and FR-FIX-05 (stock side); FR-MON-05 (featured label); FR-KYC-10 and FR-TNS-05 (hiding listings); FR-TNS-02 and FR-TNS-08 (flags).
+  \item \textbf{Functional:} FR-LST-01 to FR-LST-14; FR-SRC-01 to FR-SRC-06; FR-AUC-01 to FR-AUC-18; FR-FIX-02, FR-FIX-04 and FR-FIX-05 (stock side); FR-MON-05 (featured label); FR-KYC-10 and FR-TNS-05 (hiding listings); FR-TNS-02 and FR-TNS-08 (flags).
   \item \textbf{Security:} SEC-ABU-01 (bid and listing limits), SEC-WEB-05 (hidden fields), SEC-DAT-08 and SEC-INP-04 (listing photos), SEC-SES-07 (live channel).
   \item \textbf{Other:} IF-UI-03, IF-COM-02; NFR-PERF-01 to NFR-PERF-03, NFR-PERF-05, NFR-PERF-08; NFR-REL-01, NFR-REL-03; NFR-SCL-01 to NFR-SCL-03; NFR-USE-01; DR-03, DR-04, DR-10.
 \end{itemize}
@@ -200,6 +200,8 @@ POST & /\allowbreak listings/\allowbreak \{id\}/\allowbreak cancel & Seller & Ca
 POST & /\allowbreak listings/\allowbreak \{id\}/\allowbreak ai-\allowbreak draft & Seller & Draft text from photos, returned for editing only (FR-LST-13, Could) \\
 GET & /\allowbreak listings/\allowbreak \{id\} & Public & Listing page with rounded distance, clarifications, auction state \\
 GET & /\allowbreak me/\allowbreak listings & Verified & My listings and their states \\
+GET & /\allowbreak me/\allowbreak saved & SignedIn & My saved listings, newest first, a page at a time (FR-LST-14, U10-29) \\
+PUT, DELETE & /\allowbreak me/\allowbreak saved/\allowbreak \{id\} & SignedIn & Save a listing, or remove it from the list; both answer 204 also when nothing changes (FR-LST-14) \\
 \multicolumn{4}{@{}l}{\textbf{Search}} \\
 GET & /\allowbreak search & Public & Text, filters, sort, cursor (FR-SRC-01 to 05) \\
 GET & /\allowbreak recommendations & SignedIn & Labelled recommendations (FR-SRC-06, Could) \\
@@ -534,6 +536,10 @@ Listing photos are public, so unlike KYC images they are not encrypted, but they
 \end{enumerate}
 Removing EXIF matters here: a phone photo of an item taken at home would otherwise publish the seller's home coordinates.
 
+\subsection{Saved listings}
+\label{sec:saved}
+A signed-in member may save a listing to come back to it (FR-LST-14, U10-29). The table \texttt{listings.saved\_listings} has one row for each member and listing and the time it was saved; a member has at most 200 (DV-68), counted by the service under an advisory lock so that two requests of one member count one after the other. Only a listing the member could open (the visibility rule of the listing page) can be saved. The list is private: no seller sees it, nothing counts how many people saved a listing, the member's data export carries it, and closing the account deletes it. A saved listing that has ended or been removed stays in the list marked \emph{no longer available}, until the member removes it; of a listing that is not public any more the list returns only its identifier. The listing page says whether the viewer saved it.
+
 \subsection{AI-drafted text}
 \label{sec:ai}
 If the seller asks (FR-LST-13, Could), the photos are sent to the vision model behind \texttt{VisionDraftPort}, and the returned title and description are placed in the editor as a suggestion. Nothing is saved until the seller edits or accepts it and saves the draft. The listing records that a draft was used. The feature is switchable off and its failure never blocks listing creation.
@@ -647,6 +653,7 @@ FR-LST-10 & Prohibited categories refused by trigger & \ref{sec:data} \\
 FR-LST-11 & ScreeningService; \texttt{pending\_review} & \ref{sec:lifecycle} \\
 FR-LST-12 & Status machine trigger; \texttt{status\_history} & \ref{sec:lifecycle} \\
 FR-LST-13 & \texttt{VisionDraftPort}; never saved without the seller & \ref{sec:ai} \\
+FR-LST-14 & \texttt{saved\_listings}; \texttt{SavedService}; export and closure & \ref{sec:saved} \\
 FR-SRC-01 & \texttt{simple} text search plus trigrams; Bangla and English tested & \ref{sec:search} \\
 FR-SRC-02 & Filters; bounding box and haversine distance & \ref{sec:search} \\
 FR-SRC-03 & Sorts; cursor pagination & \ref{sec:search} \\

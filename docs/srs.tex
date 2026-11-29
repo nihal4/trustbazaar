@@ -388,6 +388,7 @@ The areas follow the transaction lifecycle: account and identity, listing and di
 \req{FR-LST-11}{S}{T}{new}{The system should screen listing text against a maintained list of prohibited and high-risk keywords (in Bangla and English) and should hold a matching listing in \texttt{pending\_review} for an operator, rather than publishing it.}
 \req{FR-LST-12}{M}{T}{new}{The system shall give each listing exactly one status out of \texttt{draft}, \texttt{pending\_review}, \texttt{active}, \texttt{sold}, \texttt{ended\_unsold}, \texttt{cancelled} or \texttt{removed}. It shall record every status change with time, actor and reason.}
 \req{FR-LST-13}{C}{D}{proposal AI}{The system may offer to draft a title and description from the uploaded photos using an existing vision-language model or API. The draft shall be shown to the seller for editing and shall never be published without the seller's explicit confirmation.}
+\req{FR-LST-14}{S}{T}{new}{A signed-in member should be able to save a listing to a private list and remove it again, up to 200 listings. The list shall be shown newest first. It shall not be shown to a seller or counted publicly, shall be included in the member's data export and shall be deleted when the account is closed. A saved listing that has ended or been removed shall stay in the list, marked as no longer available, until the member removes it.}
 \end{reqs}
 
 \section{Search and Discovery (SRC)}

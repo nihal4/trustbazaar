@@ -108,6 +108,9 @@
       "name": "Registration"
     },
     {
+      "name": "Saved"
+    },
+    {
       "name": "Search"
     },
     {
@@ -4434,6 +4437,133 @@
             }
           }
         },
+        "responses": {
+          "204": {
+            "description": "Success. The shape of the answer is not described yet."
+          },
+          "default": {
+            "description": "A problem document (RFC 9457): type, title, status, correlationId and field errors.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/saved": {
+      "get": {
+        "operationId": "SavedController_list",
+        "tags": [
+          "Saved"
+        ],
+        "summary": "The list, newest first, 20 a page, with how many are saved and the limit.",
+        "description": "The list, newest first, 20 a page, with how many are saved and the limit.",
+        "x-access": "signed in: a member with an active or suspended account",
+        "security": [
+          {
+            "userSession": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success. The shape of the answer is not described yet."
+          },
+          "default": {
+            "description": "A problem document (RFC 9457): type, title, status, correlationId and field errors.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/saved/{listingId}": {
+      "delete": {
+        "operationId": "SavedController_remove",
+        "tags": [
+          "Saved"
+        ],
+        "summary": "Removes a listing from the list; 204 also when it was not there.",
+        "description": "Removes a listing from the list; 204 also when it was not there.",
+        "x-access": "signed in: a member with an active or suspended account",
+        "x-rate-limit": "saved",
+        "security": [
+          {
+            "userSession": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "listingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Success. The shape of the answer is not described yet."
+          },
+          "default": {
+            "description": "A problem document (RFC 9457): type, title, status, correlationId and field errors.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "SavedController_save",
+        "tags": [
+          "Saved"
+        ],
+        "summary": "Saves a listing; 204 also when it was saved already.",
+        "description": "Saves a listing; 204 also when it was saved already. 409 `saved-limit` when the list is full, 404 for a listing the member cannot see.",
+        "x-access": "signed in: a member with an active or suspended account",
+        "x-rate-limit": "saved",
+        "security": [
+          {
+            "userSession": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "listingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "204": {
             "description": "Success. The shape of the answer is not described yet."

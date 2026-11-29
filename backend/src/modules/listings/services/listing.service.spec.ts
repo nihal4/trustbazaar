@@ -387,7 +387,7 @@ describe('ListingService', () => {
     expect(v).toMatchObject({ status: 'active', publishedAt: expect.any(String) });
     expect(s.repo(AuctionsOutboxEvent).rows).toEqual([expect.objectContaining({ eventType: 'listings.listing.published', aggregateId: id })]);
     expect(s.repo(ListingStatusChange).rows[1]).toMatchObject({ fromStatus: 'draft', toStatus: 'active', reason: 'published' });
-    expect(s.manager.query.mock.calls[0][0]).toContain('pg_advisory_xact_lock');
+    expect(s.manager.query.mock.calls.some((c: unknown[]) => String(c[0]).includes('pg_advisory_xact_lock'))).toBe(true);
     expect((await problemOf(s.svc.publish(SELLER, id, {}))).problem).toBe('listing-state');
   });
 

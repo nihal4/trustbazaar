@@ -33,6 +33,8 @@ export const RATE_RULES: Record<string, Limit[]> = {
   // per user per hour (Decisions log, U3-02: CP-33 bounds photos per listing, this bounds the work per user).
   'listing-create': [{ per: 'principal', limit: 10, windowSeconds: 24 * 60 * 60, cp: { code: 'CP-35', field: 'listings_per_day' } }],
   'listing-photo': [{ per: 'principal', limit: 100, windowSeconds: 60 * 60 }],
+  // Unit 3 (U10-29): saving and removing saved listings per member per hour, so a script cannot fill and empty the list endlessly.
+  saved: [{ per: 'principal', limit: 300, windowSeconds: 60 * 60 }],
   // Unit 2 (section 7.4, SEC-ABU-01): checkout and payment start per user per hour (Decisions log, U2-03).
   checkout: [{ per: 'principal', limit: 30, windowSeconds: 60 * 60 }],
   'payment-start': [{ per: 'principal', limit: 30, windowSeconds: 60 * 60 }],
