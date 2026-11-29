@@ -275,15 +275,16 @@ export class DisputeService implements DisputeCommands {
   async view(viewer: Principal & { type: 'user' }, disputeId: string) {
     const d = await this.forParty(viewer.userId, disputeId);
     const role = d.buyer_id === viewer.userId ? 'buyer' : 'seller';
-    // the parties never see each other's words (U10-23, Decisions log): a party sees its own statements only; TrustBazaar's messages are in the chat
+    // the parties never write to each other (U10-23, Decisions log): a party sees its own statements only, and TrustBazaar's messages are in the chat. The seller is
+    // shown the buyer's COMPLAINT, read-only (its description and its files), because a defence needs the allegation (U9-12, Decisions log); the buyer does not see the defence
     const statements = (await this.db.query(`SELECT party, text, at FROM disputes.statements WHERE dispute_id = $1 AND party = $2 ORDER BY id`, [
       disputeId,
       role,
     ])) as { party: string; text: string | null; at: Date }[];
     const evidence = (await this.db.query(
-      `SELECT id, storage_key, mime, byte_size, at FROM disputes.evidence WHERE dispute_id = $1 AND party = $2 ORDER BY at`,
+      `SELECT id, party, storage_key, mime, byte_size, at FROM disputes.evidence WHERE dispute_id = $1 AND (party = $2 OR ($2 = 'seller' AND party = 'buyer')) ORDER BY at`,
       [disputeId, role],
-    )) as { id: string; storage_key: string | null; mime: string; byte_size: number; at: Date }[];
+    )) as { id: string; party: 'buyer' | 'seller'; storage_key: string | null; mime: string; byte_size: number; at: Date }[];
     const iso = (x: Date | null) => (x ? x.toISOString() : null);
     // U10-23 (FR-TNS-10): the seller's step while the item is on its way back: a meetup return is recorded by the seller, after the identifier check if the item has one
     let returnStep: { manual: boolean; last4: string | null; check: 'none' | 'matched' | 'mismatch' } | null = null;
@@ -304,7 +305,7 @@ export class DisputeService implements DisputeCommands {
       role,
       type: d.type,
       status: d.status,
-      description: role === 'buyer' ? d.description : null,
+      description: d.description,
       openedAt: d.opened_at.toISOString(),
       sellerDueAt: d.seller_due_at.toISOString(),
       infoDueAt: iso(d.info_due_at),
@@ -317,6 +318,7 @@ export class DisputeService implements DisputeCommands {
         evidence.map(async (e) => ({
           // a purged file (I-63) stays listed, without a link
           id: e.id,
+          party: e.party,
           mime: e.mime,
           size: e.byte_size,
           at: e.at.toISOString(),

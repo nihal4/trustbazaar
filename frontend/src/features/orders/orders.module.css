@@ -1488,6 +1488,34 @@ input[type='file'].fileHidden {
   font-size: var(--tb-text-3xl);
   letter-spacing: -0.02em;
 }
+.dcComplaint {
+  display: grid;
+  gap: var(--tb-space-2);
+  padding-block: var(--tb-space-4);
+  border-top: 1px solid var(--tb-line);
+}
+.dcComplaint h2 {
+  margin: 0;
+  font-size: var(--tb-text-md);
+}
+.dcComplaint p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.dcComplaint ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tb-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dcComplaint a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 .dcFacts {
   display: grid;
   margin: 0;

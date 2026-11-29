@@ -98,7 +98,7 @@ Then the member whose check you approve (the case names which one) at **{{site}}
 1. Window A, Tasnim: open **{{order|Tasnim Akter|handed over by hand}}** (a camera bought and handed over in person). In the **Dispute** panel click **Open a dispute**.
 2. Choose **The item is not as described**. Write at least 20 characters, for example *The lens has a deep scratch and fungus that the listing did not show.* Click **Choose files** and add `docs/demo/sample-photo.png`. Click **Continue**.
 3. Tick the box and click **Open the dispute**. **Point at:** "Your payment … is frozen while TrustBazaar reviews your dispute. Nobody is paid until it is decided."
-4. Window B, Karim: open **{{order|Karim Hossain|the same order as the seller: answer in the dispute chat}}**. In **Dispute** click **Open dispute chat**, write an answer, click **Send**.
+4. Window B, Karim: open **{{order|Karim Hossain|the same order as the seller: answer in the dispute chat}}**. In **Dispute** click **Open dispute chat**. **Point at:** **The buyer's complaint** in the left column: Tasnim's description and her photo (**Photo 1**, which opens), read-only. The seller knows exactly what he is accused of before he answers. Write an answer, click **Send**.
 5. A richer case that is already there, with photos, a video and messages from both sides: Rahim **{{order|Rahim Ahmed|a dispute with messages}}**.
 
 **Say:** "The decision is made by staff from the evidence, not by who shouts louder."

@@ -34,7 +34,8 @@ export interface DisputeView {
   /** the seller's step while the item comes back (U10-23) */
   returnStep?: { manual: boolean; last4: string | null; check: 'none' | 'matched' | 'mismatch' } | null;
   statements: { party: 'buyer' | 'seller'; text: string | null; at: string }[];
-  evidence: { id: string; mime: string; size: number; at: string; link: { url: string; expiresAt: string } | null }[];
+  /** the viewer's own files; for the seller also the buyer's (the complaint), read-only (U9-12) */
+  evidence: { id: string; party?: 'buyer' | 'seller'; mime: string; size: number; at: string; link: { url: string; expiresAt: string } | null }[];
 }
 
 /** CP-33: at most 10 evidence images per dispute, 10 MB each. */
