@@ -38,6 +38,8 @@ About 25 minutes for the seven features. Sources for every row: sections 2 to 4 
 | Karim Hossain | seller | {{phone|Karim Hossain}} | `{{pw|Karim Hossain}}` |
 | Rina Das | seller | {{phone|Rina Das}} | `{{pw|Rina Das}}` |
 | Jahid Hasan | new member, identity check waiting | {{phone|Jahid Hasan}} | `{{pw|Jahid Hasan}}` |
+| Mim Akter | new member, identity check waiting | {{phone|Mim Akter}} | `{{pw|Mim Akter}}` |
+| Nasir Uddin | new member, identity check waiting | {{phone|Nasir Uddin}} | `{{pw|Nasir Uddin}}` |
 
 | Staff | E-mail | Password | Authenticator setup key |
 |---|---|---|---|
@@ -52,15 +54,17 @@ Staff sign in at **{{site}}/staff/signin** (e-mail, password, then the code).
 
 **Others:** a phone number is enough to post (SIM cards for fake accounts cost Tk 350–500), and fake national IDs have been used to open accounts on Facebook pages. **Us:** a seller must pass an identity check; the document images are encrypted, and staff must give a reason to look at one, which is logged.
 
-**Accounts:** Operator (window A), Jahid Hasan (window B).
+**Accounts:** Operator (window A), and the member whose check you approve (window B).
 
-1. Window A, **Operator**: open **{{site}}/staff/queues/kyc**. Click **Claim** on Jahid Hasan's submission, then **Open**.
-2. Click **Show** next to the front of the document. A box asks **Why you need to see the Front of the document**: type a reason, click **Open with this reason**, then **Open the file**. **Point at:** "Opening this submission is recorded in the audit log."
-3. Choose **Approve: the member is verified**, write a reason, click **Decide**, confirm.
-4. Window B, **Jahid Hasan**: open **{{site}}/account/kyc**. **Point at:** **Your identity is verified.**
-5. Open any listing: the seller shows a green verified tick. The home page says it: "Every seller's identity is checked."
+1. Window A, **Operator**: open **{{site}}/staff/queues/kyc**. **Point at:** the list shows only a **reference** and the **document type** (*Ref. f49dc5cd, Document: nid*): no name, no number. Staff see nobody's personal data until they take the case.
+2. Click **Claim** on the first row (the list is oldest first), then **Open**. Now the case shows what the member typed: **Full name**, date of birth, document number, **18 or over**, and the safety checks. **Point at:** "Opening this submission is recorded in the audit log." **Note the name** (it is one of Jahid Hasan, Mim Akter, Nasir Uddin: you need it in step 5).
+3. Under **Images**, click **Show** next to the front of the document. A box asks **Why you need to see the Front of the document**: type a reason, click **Open with this reason**, then **Open the file**. Each picture needs its own reason, and every view is logged.
+4. Under **Decide the submission** choose **Approve: the member is verified**, write a reason (10 characters or more), click **Decide**, confirm.
+5. Window B: sign in as **that member** (the table above: Jahid Hasan, Mim Akter or Nasir Uddin), open **{{site}}/account/kyc**. **Point at:** **Your identity is verified.**
+6. Open any listing: the seller shows a verified tick. The home page says it: "Every seller's identity is checked."
 
 **Say:** "Buyers see who they are dealing with, and a stranger's ID can only be opened for a recorded reason."
+
 ---
 ## Feature 2: Your money is held until the item is in your hands (escrow)
 
