@@ -1,6 +1,6 @@
 // The journeys of the demonstration (U9-12), on the orders the seed leaves in each state. They pay, hand over, release, rate, dispute and decide, so they change the
 // data: run them only on a copy of the system (LIVE_MUTATE=1), never on the demonstration site itself. Each step is a scenario of the guide, done by the person it is written for.
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Browser, type Page } from '@playwright/test';
 import { photo, totp } from '../fixtures';
 import { member, scenario, staffOf } from './guide';
 import { asMember, asStaff, sound } from './helpers';
@@ -8,6 +8,18 @@ import { asMember, asStaff, sound } from './helpers';
 test.skip(process.env.LIVE_MUTATE !== '1', 'the journeys change data: set LIVE_MUTATE=1 on a copy of the system');
 test.describe.configure({ mode: 'serial' });
 test.use({ launchOptions: { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] } });
+
+const SELLERS = ['Karim Hossain', 'Fatema Begum', 'Tanvir Alam', 'Shirin Sultana', 'Mahbub Khan', 'Rina Das', 'Habib Rahman', 'Nusrat Jahan'];
+/** The seller of an order, whoever the seed gave the listing to: the first seller of the guide who can open it. */
+async function sellerOf(browser: Browser, path: string, region: string) {
+  for (const name of SELLERS) {
+    const s = await asMember(browser, name);
+    await s.page.goto(path, { waitUntil: 'networkidle' });
+    if ((await s.page.getByRole('region', { name: region }).count()) > 0) return s;
+    await s.context.close();
+  }
+  throw new Error(`the seller of ${path} is not among the sellers of the guide`);
+}
 
 /** The payment sheet: bKash, the test wallet number and PIN, pay, the wait, then on to the order. */
 async function payInSheet(page: Page): Promise<void> {
@@ -38,19 +50,8 @@ test('FR-HND-01 FR-HND-03 the buyer agrees a place, shows the one-time code at t
   await buyer.page.goto(path, { waitUntil: 'networkidle' });
   const handover = buyer.page.getByRole('region', { name: 'Meetup handover' });
   await expect(handover).toBeVisible({ timeout: 20_000 });
-  // the seller of this order, whoever the seed gave the listing to
-  let seller: Awaited<ReturnType<typeof asMember>> | null = null;
-  for (const name of ['Karim Hossain', 'Fatema Begum', 'Tanvir Alam', 'Shirin Sultana', 'Mahbub Khan', 'Rina Das', 'Habib Rahman', 'Nusrat Jahan']) {
-    const s = await asMember(browser, name);
-    await s.page.goto(path, { waitUntil: 'networkidle' });
-    if ((await s.page.getByRole('region', { name: 'Meetup handover' }).count()) > 0) {
-      seller = s;
-      break;
-    }
-    await s.context.close();
-  }
-  expect(seller, 'the seller of the order was found among the sellers of the guide').not.toBeNull();
-  const sp = seller!.page;
+  const seller = await sellerOf(browser, path, 'Meetup handover');
+  const sp = seller.page;
   // a place and a time, if none is agreed yet
   const propose = buyer.page.getByRole('button', { name: 'Propose a place and time' });
   if (await propose.count()) {
@@ -94,8 +95,8 @@ test('FR-HND-01 FR-HND-03 the buyer agrees a place, shows the one-time code at t
   await expect(buyer.page.getByText(/^Your payment of ৳[\d,]+ was released to the seller on /)).toBeVisible();
   await sound(buyer.page, 'order after release');
   expect(buyer.issues, buyer.issues.join('\n')).toEqual([]);
-  expect(seller!.issues, seller!.issues.join('\n')).toEqual([]);
-  await Promise.all([buyer.context.close(), seller!.context.close()]);
+  expect(seller.issues, seller.issues.join('\n')).toEqual([]);
+  await Promise.all([buyer.context.close(), seller.context.close()]);
 });
 
 test('FR-TRU-01 after release the buyer rates the seller once', async ({ browser }) => {
@@ -135,6 +136,17 @@ test('FR-DSP-01 FR-DSP-02 the buyer opens a dispute on a handed-over order with 
   }, path);
   const ref = disputeId.slice(0, 8);
 
+  // the seller answers in the dispute chat, which the order's Dispute panel opens
+  const seller = await sellerOf(browser, path, 'Dispute');
+  await seller.page
+    .getByRole('region', { name: 'Dispute' })
+    .getByRole('link', { name: /^Open dispute chat/ })
+    .click();
+  await seller.page.getByLabel('Write a message').fill('The item was checked before the sale; the photos show it was in the condition described.');
+  await seller.page.getByRole('button', { name: 'Send', exact: true }).click();
+  await expect(seller.page.getByText('The item was checked before the sale; the photos show it was in the condition described.')).toBeVisible();
+  await seller.context.close();
+
   // the first operator claims the case and decides
   const op = await asStaff(browser, 'operator@trustbazaar.test');
   await op.page.goto('/staff/queues/disputes', { waitUntil: 'networkidle' });
@@ -142,7 +154,11 @@ test('FR-DSP-01 FR-DSP-02 the buyer opens a dispute on a handed-over order with 
   await op.page.getByRole('link', { name: `Open ${ref}` }).click();
   await expect(op.page.getByRole('heading', { name: `Dispute ${ref}` })).toBeVisible();
   const decide = op.page.getByRole('form', { name: 'Decide the dispute' });
-  const needsSecond = await decide.getByText("This decision needs a second operator's approval.").count();
+  const needsSecond = await decide
+    .getByText("This decision needs a second operator's approval.")
+    .waitFor({ timeout: 8000 })
+    .then(() => 1)
+    .catch(() => 0);
   await decide.getByLabel('Refund after the item is returned').check();
   await decide.getByRole('group', { name: 'Who pays to send the item back' }).getByLabel('Buyer').check();
   await decide.getByLabel('Reason (recorded with the action)').fill('The buyer photo shows the scratch; the listing declared no defects.');

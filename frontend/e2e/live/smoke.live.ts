@@ -105,3 +105,33 @@ test('SEC-AUTH-07 the staff console: an operator signs in with the authenticator
   await context.close();
   expect(staffOf('admin@trustbazaar.test').totpSecret.length).toBe(32);
 });
+
+test.describe('on a phone, in Bangla', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test('NFR-USE-04 NFR-USE-05 a visitor on a phone clicks around in Bangla without an error, and no page is wider than the screen', async ({ page }) => {
+    const issues = watch(page);
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: /বাংলা/ }).first().click();
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('কাছেই খুঁজুন');
+    for (const path of ['/', '/search?sort=newest', '/signin', '/help/terms']) {
+      await page.goto(path, { waitUntil: 'networkidle' });
+      await sound(page, `phone ${path}`);
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+      expect(wide, `${path} scrolls sideways on a phone`).toBe(false);
+    }
+    expect(await walk(page, '/', 15, 21)).toBeGreaterThan(6);
+    expect(issues, issues.join('\n')).toEqual([]);
+  });
+
+  test('NFR-USE-05 a buyer on a phone reaches an order and the tab bar works', async ({ browser }) => {
+    const { page, context, issues } = await asMember(browser, 'Rahim Ahmed');
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Orders' }).click();
+    await expect(page).toHaveURL(/\/orders/);
+    await sound(page, 'orders on a phone');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)).toBe(false);
+    expect(issues, issues.join('\n')).toEqual([]);
+    await context.close();
+  });
+});
