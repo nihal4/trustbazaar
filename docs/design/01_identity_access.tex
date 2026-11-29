@@ -114,6 +114,8 @@ DC-12 & Testing & Each unit has unit tests for its services, integration tests a
 \bottomrule
 \end{dtable}
 
+Later units add three more, each defined where it is first needed: DC-13 (a change that must happen together with another unit's runs through that unit's port, in the same transaction; Unit~2), DC-14 (the lock order of fulfilment actions; Unit~4) and DC-15 (an index on a foreign key when its parent can be deleted or a query looks rows up by it; Unit~9). Every unit follows DC-1 to DC-15.
+
 % ------------------------------------------------------------------
 \section{Unit Overview}
 
