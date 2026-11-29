@@ -80,7 +80,7 @@ export class PasswordService {
         minutes: String(minutes),
       });
     } else {
-      if (!(await this.otp.trySend(user.phone_e164!)).allowed) return;
+      if (!(await this.otp.trySend('password_reset', user.phone_e164!)).allowed) return;
       const code = generateOtp();
       const cp05 = await this.otp.cp05();
       await this.db.transaction((m) => this.otp.issue(m, { purpose: 'password_reset', phone: user.phone_e164!, userId: user.id }, code));

@@ -254,7 +254,7 @@ describe('registration', () => {
     expect(early.status).toBe(429);
     expect(Number(early.headers.get('retry-after'))).toBeGreaterThan(0);
 
-    const gap = `otp:gap:email:${d.email}`;
+    const gap = `otp:gap:registration:email:${d.email}`;
     await redis.del(gap);
     expect((await browser().post('/auth/register/resend', { registrationId: body.registrationId })).status).toBe(202);
     const second = codeFor(d.email);
@@ -262,12 +262,14 @@ describe('registration', () => {
     if (first !== second) {
       expect((await problem(await b.post('/auth/register/verify', { registrationId: body.registrationId, code: first }))).type).toBe('/problems/otp-failed');
     }
+    for (let n = 3; n <= 5; n++) {
+      await redis.del(gap);
+      expect((await browser().post('/auth/register/resend', { registrationId: body.registrationId })).status).toBe(202);
+    }
     await redis.del(gap);
-    expect((await browser().post('/auth/register/resend', { registrationId: body.registrationId })).status).toBe(202);
-    await redis.del(gap);
-    const fourth = await browser().post('/auth/register/resend', { registrationId: body.registrationId });
-    expect(fourth.status).toBe(429); // CP-05: 3 sends per address per hour
-    expect(mails(d.email, 'otp_register_email')).toHaveLength(3);
+    const sixth = await browser().post('/auth/register/resend', { registrationId: body.registrationId });
+    expect(sixth.status).toBe(429); // CP-05: 5 sends per address per hour
+    expect(mails(d.email, 'otp_register_email')).toHaveLength(5);
     expect((await b.post('/auth/register/verify', { registrationId: body.registrationId, code: codeFor(d.email) })).status).toBe(204);
   });
 });

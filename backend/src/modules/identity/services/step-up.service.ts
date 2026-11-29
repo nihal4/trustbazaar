@@ -36,7 +36,7 @@ export class StepUpService {
   async start(userId: string, sessionId: string, action: StepUpAction): Promise<StepUpStart> {
     if (await this.secondFactor.hasTotp(userId)) return { method: 'totp' };
     const phone = await this.phoneOf(userId);
-    await this.otp.countSend(phone);
+    await this.otp.countSend('step_up', phone);
     const code = generateOtp();
     const cp05 = await this.otp.cp05();
     await this.db.transaction((m) => this.otp.issue(m, { purpose: 'step_up', phone, userId, boundTo: `${sessionId}:${action}` }, code));
