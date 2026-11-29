@@ -6,10 +6,10 @@ Part of the user app (`../../entries/app.tsx` registers this area's routes from 
 
 ## Pages
 
-| Address | Page |
-|---|---|
-| `/seller` | the dashboard of sales and money |
-| `/account/payout` | the payout account |
+| Address           | Page                             |
+| ----------------- | -------------------------------- |
+| `/seller`         | the dashboard of sales and money |
+| `/account/payout` | the payout account               |
 
 ## Where to start
 

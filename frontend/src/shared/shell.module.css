@@ -73,6 +73,17 @@
   margin: 0;
   flex: 1 1 12rem;
 }
+.notice button {
+  min-height: 44px;
+  padding: 0 var(--tb-space-4);
+  border: 1px solid var(--tb-border);
+  border-radius: 0;
+  background: none;
+  color: var(--tb-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
 
 .main {
   flex: 1 0 auto;
@@ -108,7 +119,11 @@
   color: var(--tb-accent-text);
   font-size: var(--tb-text-sm);
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   text-align: center;
+}
+:lang(bn) .badge {
+  line-height: 1.3; /* Bangla digits are taller than the Latin ones (U10-33) */
 }
 
 /* Read by screen readers, not shown (WCAG 1.3.1); used to add words after a visible label */
@@ -391,10 +406,6 @@
   .headSearch:focus-within {
     outline: 2px solid Highlight;
   }
-}
-.headSearch input::-webkit-search-cancel-button {
-  filter: invert(1);
-  opacity: 0.6;
 }
 
 /* ---- The phone tab bar, ruled like the page (docs/design/10_visual_v3.md): a line on top, equal cells divided by hairlines, no
@@ -773,14 +784,16 @@
   outline: none;
 }
 
-/* on the fresh page the language switch is a line, not a filled box (the ruled grid rule) */
-.bareTop .langSwitch {
+/* the language switch is a line, not a filled box (the ruled grid rule), in every header (U10-33) */
+.bareTop .langSwitch,
+.headTools .langSwitch {
   background: none;
   border: 1px solid var(--tb-border);
   border-radius: 0;
 }
 
-.bareTop .langSwitch:hover {
+.bareTop .langSwitch:hover,
+.headTools .langSwitch:hover {
   border-color: var(--tb-hot);
   background: none;
 }

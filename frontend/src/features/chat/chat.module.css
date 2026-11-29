@@ -147,7 +147,12 @@
 
   .when {
     flex-direction: row;
+    flex-wrap: wrap;
     gap: 0 var(--tb-space-2);
+  }
+  .whenDate,
+  .whenTime {
+    white-space: normal;
   }
 }
 
@@ -176,8 +181,9 @@
   display: inline-grid;
   flex: none;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
+  margin-inline: -2px; /* 44 px targets without taking room from the subject beside them */
   border: 0;
   border-radius: 0;
   background: none;
@@ -224,6 +230,12 @@
   min-width: 0;
 }
 
+:lang(bn) .page .chatHead h1 {
+  line-height: 1.5; /* matras and descenders are not cut (the Bangla face rule) */
+}
+:lang(bn) .headName {
+  padding-block: 0.1em;
+}
 .page .chatHead h1 {
   display: flex;
   align-items: center;
@@ -297,6 +309,7 @@
 }
 
 .retry {
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: none;
@@ -433,9 +446,9 @@
 }
 
 .foot .linkButton {
-  min-height: 28px;
-  font-size: var(--tb-text-2xs);
-  opacity: 0.8;
+  min-height: 44px;
+  margin-block: -8px; /* the target is 44 px, the bubble keeps its height */
+  font-size: var(--tb-text-xs);
 }
 
 /* the time (and, on mine, whether it was delivered or read) at the foot of the bubble */
@@ -468,7 +481,7 @@
 
 .actions .secondary,
 .actions .linkButton {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: none;

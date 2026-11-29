@@ -17,9 +17,7 @@
   overflow: auto;
 }
 .popup::backdrop {
-  background: rgb(5 9 8 / 0.55);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: var(--tb-scrim);
 }
 @media (min-width: 40rem) {
   .popup {
@@ -140,6 +138,11 @@
   transition:
     background var(--tb-dur-base),
     color var(--tb-dur-base);
+}
+.actions > button.danger,
+.actions > button.danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--tb-error) 12%, transparent);
+  color: var(--tb-error-text);
 }
 .actions > button + button {
   border-left: 1px solid var(--tb-line);

@@ -26,6 +26,9 @@ export function Tabs({
     };
     show();
     void document.fonts?.ready.then(show);
+    // a face that loads late (Bangla) changes the widths of the tabs: show the current one again each time (U10-33)
+    document.fonts?.addEventListener?.('loadingdone', show);
+    return () => document.fonts?.removeEventListener?.('loadingdone', show);
   }, [watch]);
   return (
     <nav ref={row} aria-label={label} className={cx(styles.tabs, className)}>

@@ -3,6 +3,14 @@
 .page {
   display: grid;
   gap: var(--tb-space-3);
+  max-width: 64rem; /* the width of the other Account tabs (U10-33) */
+}
+.page h1 {
+  margin: 0;
+  padding: var(--tb-space-6) 0 var(--tb-space-3);
+  border-top: 2px solid var(--tb-hot);
+  font-size: var(--tb-text-title);
+  line-height: 1.1;
 }
 .count {
   margin: 0;

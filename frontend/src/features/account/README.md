@@ -6,13 +6,13 @@ Part of the user app (`../../entries/app.tsx` registers this area's routes from 
 
 ## Pages
 
-| Address | Page |
-|---|---|
-| `/register, /signin, /reset` | registration, sign-in and password reset on the ruled card |
-| `/reset-password, /verify-email` | the pages of an e-mailed link |
-| `/account` | the profile and what is verified |
-| `/account/security` | sessions, password, phone, e-mail, authenticator |
-| `/help/terms, /help/privacy` | the terms and the privacy notice |
+| Address                          | Page                                                       |
+| -------------------------------- | ---------------------------------------------------------- |
+| `/register, /signin, /reset`     | registration, sign-in and password reset on the ruled card |
+| `/reset-password, /verify-email` | the pages of an e-mailed link                              |
+| `/account`                       | the profile and what is verified                           |
+| `/account/security`              | sessions, password, phone, e-mail, authenticator           |
+| `/help/terms, /help/privacy`     | the terms and the privacy notice                           |
 
 ## Where to start
 

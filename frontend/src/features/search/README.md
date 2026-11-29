@@ -6,10 +6,10 @@ Part of the user app (`../../entries/app.tsx` registers this area's routes from 
 
 ## Pages
 
-| Address | Page |
-|---|---|
-| `/ (home)` | the home page |
-| `/search` | results with filters, a page at a time |
+| Address    | Page                                   |
+| ---------- | -------------------------------------- |
+| `/ (home)` | the home page                          |
+| `/search`  | results with filters, a page at a time |
 
 ## Where to start
 

@@ -697,8 +697,8 @@
 }
 
 .marks li[data-on] .dot {
-  border-color: var(--tb-hot);
-  background: var(--tb-hot);
+  border-color: var(--tb-protect); /* verified is Protect Green, as the seal beside the name (U10-33) */
+  background: var(--tb-protect);
 }
 
 .stats {
@@ -968,13 +968,13 @@
 }
 
 .secCol .sessions strong {
-  color: var(--tb-hot);
+  color: var(--tb-text);
   font-weight: 600;
 }
 
 .secCol .sessions button {
   margin-top: var(--tb-space-2);
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 var(--tb-space-4);
   font-size: var(--tb-text-md);
 }
@@ -1262,13 +1262,13 @@
 }
 
 .sessionsPopup strong {
-  color: var(--tb-hot);
+  color: var(--tb-text);
   font-weight: 600;
 }
 
 .sessionsPopup button {
   margin-top: var(--tb-space-2);
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 var(--tb-space-4);
   font-size: var(--tb-text-md);
 }

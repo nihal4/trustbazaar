@@ -39,16 +39,9 @@
 }
 .panel h3 {
   margin: var(--tb-space-3) 0 0;
-  font-size: var(--tb-text-xs);
+  font-size: var(--tb-text-md); /* a plain label: no uppercase tracking, which is an eyebrow (U10-33) */
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--tb-muted);
-}
-:lang(bn) .panel h3 {
-  text-transform: none;
-  letter-spacing: 0;
-  font-size: var(--tb-text-md);
 }
 .panel > p {
   margin: 0;
