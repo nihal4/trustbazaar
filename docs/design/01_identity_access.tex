@@ -507,7 +507,7 @@ Redis holds only short-lived and reconstructible data (NFR-REL-01). Losing it re
 \textnormal{\textbf{Key}} & \textbf{Value and use} & \textbf{Lifetime} \\ \midrule \endhead
 rl:\{rule\}:\{subject\} & Fixed-window counter, updated atomically by a Lua script (SEC-ABU-01, SEC-ABU-03). & Window of the rule. \\
 signin:fail:\{account\} & Failed sign-in count and delay-until time (SEC-AUTH-04). & CP-04 window. \\
-otp:send:\{phone\}:h, :d & OTP sends per number per hour and per day (CP-05). & 1 hour, 1 day. \\
+otp:send:\{purpose\}:\{phone\}:h, :d & OTP sends per number per hour and per day, counted for each purpose separately (CP-05; U1-14). & 1 hour, 1 day. \\
 mfa:ticket:\{hash\} & Principal and device waiting for the second factor. & DV-1 (5 min). \\
 stepup:\{sid\}:\{action\} & Hash of a single-use step-up grant, consumed with \texttt{GETDEL}. & DV-2 (5 min). \\
 liveness:\{challengeId\} & User and the random action for the selfie. & DV-3 (10 min). \\
@@ -519,7 +519,7 @@ liveness:\{challengeId\} & User and the random action for the selfie. & DV-3 (10
 \textnormal{\textbf{Rule}} & \textbf{Applies to} & \textbf{Limit} \\ \midrule \endhead
 signin & sign-in (user and staff) & CP-04: 5 failures per account per 15 min, then progressive delay; 50 per source address per 15 min. \\
 register & registration & 5 per source address per hour. \\
-otp-send & any OTP send & CP-05: 3 per number per hour, 10 per day; 10 per source address per hour. \\
+otp-send & any OTP send & CP-05: 5 per number per hour, 15 per day, for each purpose; 10 per source address per hour. \\
 otp-verify & any OTP or TOTP entry & CP-05: 5 attempts per challenge; 20 per account per hour. \\
 reset & forgotten password & 3 per account per hour; 10 per source address per hour. \\
 token & link-token use & 20 per source address per hour. \\

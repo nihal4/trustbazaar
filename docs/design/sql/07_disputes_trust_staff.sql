@@ -706,7 +706,7 @@ INSERT INTO staff.config_values (version, code, value) VALUES
  (1, 'CP-01', '{"access":"15 minutes"}'), (1, 'CP-02', '{"idle":"7 days","absolute":"30 days"}'),
  (1, 'CP-03', '{"idle":"15 minutes","absolute":"8 hours"}'),
  (1, 'CP-04', '{"per_account":5,"per_address":50,"window":"15 minutes"}'),
- (1, 'CP-05', '{"validity":"5 minutes","attempts":5,"sends_per_hour":3,"sends_per_day":10}'),
+ (1, 'CP-05', '{"validity":"5 minutes","attempts":5,"sends_per_hour":5,"sends_per_day":15}'),
  (1, 'CP-06', '{"reset":"30 minutes","verify":"24 hours"}'),
  (1, 'CP-07', '["1 hour","2 hours","6 hours","24 hours","72 hours"]'),
  (1, 'CP-08', '{"bps":200,"min_poisha":5000}'), (1, 'CP-09', '{"window":"2 minutes","extension":"2 minutes"}'),

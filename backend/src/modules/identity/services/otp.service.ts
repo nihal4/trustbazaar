@@ -60,19 +60,23 @@ export class OtpService {
     };
   }
 
-  /** CP-05 send limits per number (Redis otp:send:{phone}:h and :d) and the gap before the next send. */
-  async countSend(phone: string): Promise<void> {
-    const r = await this.trySend(phone);
+  /**
+   * CP-05 send limits per number and per purpose (Redis otp:send:{purpose}:{number}:h and :d, and the gap otp:gap:{purpose}:{number}).
+   * Each purpose (sign-up, password reset, step-up, phone change) has its own counters, so asking for a step-up code never uses up the
+   * sends of a password reset to the same number (U1-14). The limit against flooding one number still holds for each purpose.
+   */
+  async countSend(purpose: string, phone: string): Promise<void> {
+    const r = await this.trySend(purpose, phone);
     if (!r.allowed) throw new Problem('rate-limited', { retryAfter: r.retryAfter });
   }
 
   /** As countSend, but answers instead of throwing: for flows whose answer must not change (password reset). */
-  async trySend(phone: string): Promise<{ allowed: boolean; retryAfter?: number }> {
+  async trySend(purpose: string, phone: string): Promise<{ allowed: boolean; retryAfter?: number }> {
     const cp05 = await this.cp05();
     const checks: [string, number, number][] = [
-      [`otp:gap:${phone}`, 1, RESEND_GAP_SECONDS],
-      [`otp:send:${phone}:h`, cp05.sendsPerNumberHour, 3600],
-      [`otp:send:${phone}:d`, cp05.sendsPerNumberDay, 86400],
+      [`otp:gap:${purpose}:${phone}`, 1, RESEND_GAP_SECONDS],
+      [`otp:send:${purpose}:${phone}:h`, cp05.sendsPerNumberHour, 3600],
+      [`otp:send:${purpose}:${phone}:d`, cp05.sendsPerNumberDay, 86400],
     ];
     for (const [key, limit, window] of checks) {
       const r = await this.limiter.hit(key, limit, window);
