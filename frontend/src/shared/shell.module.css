@@ -839,3 +839,19 @@
     transform: none;
   }
 }
+
+/* a demonstration site says so on every page: a ruled strip, no fill (U9-10) */
+.demoBar {
+  margin: 0;
+  padding: var(--tb-space-2) var(--tb-gutter);
+  border-bottom: 1px solid var(--tb-hot);
+  color: var(--tb-text);
+  font-size: var(--tb-text-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
+:lang(bn) .demoBar {
+  line-height: 1.7;
+  letter-spacing: 0;
+}

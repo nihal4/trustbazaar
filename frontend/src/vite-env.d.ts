@@ -7,6 +7,8 @@ interface ImportMetaEnv {
   readonly VITE_PRIVACY_VERSION?: string;
   /** exact payment-provider page hosts, comma-separated (checkProviderRedirect; U8-05) */
   readonly VITE_PAYMENT_HOSTS?: string;
+  /** '1' on a demonstration site: a strip on every page says it is one (U9-10) */
+  readonly VITE_DEMO_BANNER?: string;
 }
 
 interface ImportMeta {

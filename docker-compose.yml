@@ -152,6 +152,7 @@ services:
         VITE_PAYMENT_HOSTS: ${VITE_PAYMENT_HOSTS:-}
         VITE_TERMS_VERSION: ${TERMS_VERSION:-2026-11-27}       # the same values as the backend's (FR-ACC-04)
         VITE_PRIVACY_VERSION: ${PRIVACY_VERSION:-2026-11-01}
+        VITE_DEMO_BANNER: ${DEMO_BANNER:-}                    # 1 = a strip on every page says this is a demonstration (U9-10)
     <<: *hardening
     tmpfs: ["/tmp", "/var/cache/nginx"]
     networks: [edge]

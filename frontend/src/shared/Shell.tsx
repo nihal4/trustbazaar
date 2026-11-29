@@ -88,6 +88,11 @@ export function Shell({ titleKey, home, accountLinks = false, exit }: ShellProps
       <a className={styles.skip} href="#main">
         {t('shell.skip_to_content')}
       </a>
+      {import.meta.env.VITE_DEMO_BANNER === '1' && (
+        <p className={styles.demoBar} role="note">
+          {t('shell.demo_bar')}
+        </p>
+      )}
       {accountLinks && (
         <p className={styles.promiseBar}>
           <ShieldIcon />

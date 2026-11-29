@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, screen, within } from '@testing-library/react';
 import { fakeBackend, json, renderApp, renderDocument, standInMe } from '../testing/app';
 
@@ -24,6 +24,7 @@ const signedIn = () => fakeBackend({ 'GET /me': json(200, standInMe), 'GET /noti
 const guest = () => fakeBackend({});
 
 afterEach(() => {
+  vi.unstubAllEnvs();
   cleanup();
   phoneWidth(false);
 });
@@ -94,5 +95,17 @@ describe('the shell', () => {
     expect(screen.queryByRole('contentinfo')).toBeNull();
     expect(screen.queryByRole('navigation', { name: 'Main' })).toBeNull();
     expect(screen.queryByRole('link', { name: 'Sell an item' })).toBeNull();
+  });
+
+  it('NFR-CMP-05 a demonstration build says so in a strip on every page, in both languages, and an ordinary build has none', async () => {
+    renderApp('/', guest());
+    expect(screen.queryByText(/Demonstration site/)).toBeNull();
+    cleanup();
+    vi.stubEnv('VITE_DEMO_BANNER', '1');
+    renderApp('/', guest());
+    expect(await screen.findByText(/Demonstration site: the people, items and payments are invented/)).toBeTruthy();
+    cleanup();
+    renderApp('/', guest(), 'bn');
+    expect(await screen.findByText(/ডেমো সাইট/)).toBeTruthy();
   });
 });
