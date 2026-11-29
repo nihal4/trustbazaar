@@ -4,7 +4,7 @@
 
 Other marketplaces in Bangladesh are notice boards: the buyer and the seller meet, the buyer pays cash, and the site takes no part in the deal. TrustBazaar is a marketplace that **holds the money**. Every feature below follows from that.
 
-Sign-in is not part of the demonstration: sign in before the demonstration, with a normal window for one person and a private window for the other. Each feature says who to use. Passwords are the same for the whole demonstration. **No real money moves; the payment page, the courier and the SMS are simulated, and the screens say so.**
+Sign-in is not part of the demonstration: sign in before you show each feature. **Each feature starts with the accounts it needs**: phone number, password and, for staff, the setup key. Use a normal window for one person and a private window for the other. **No real money moves; the payment page, the courier and the SMS are simulated, and the screens say so.**
 
 ## The features at a glance (what we show, and the gap in the market each one fills)
 
@@ -26,47 +26,40 @@ About 25 minutes for the seven features. Sources for every row: sections 2 to 4 
 ## Before you start (five minutes, do once)
 
 1. Windows: **A** = normal window, **B** = private window. Keep both open side by side.
-2. Staff console accounts need a six-digit code from an authenticator app. Add the setup keys below to an app on your phone, **or** print the current code on the laptop: `node scripts/demo/totp.js THE-KEY`.
+2. Staff sign-in needs a six-digit code. Add the setup key (shown in Features 1 and 5) to an authenticator app on your phone, **or** print the current code on the laptop: `node scripts/demo/totp.js THE-KEY`.
 3. Photo to upload where a step asks for one: `docs/demo/sample-photo.png`.
 4. Mention at the start: "The people, items and payments are invented; the escrow, handover, dispute and approval logic is the real code."
-
-| Who | Role in the story | Sign in with | Password |
-|---|---|---|---|
-| Rahim Ahmed | buyer | {{phone|Rahim Ahmed}} or {{email|Rahim Ahmed}} | `{{pw|Rahim Ahmed}}` |
-| Nadia Islam | second buyer | {{phone|Nadia Islam}} | `{{pw|Nadia Islam}}` |
-| Tasnim Akter | buyer | {{phone|Tasnim Akter}} | `{{pw|Tasnim Akter}}` |
-| Karim Hossain | seller | {{phone|Karim Hossain}} | `{{pw|Karim Hossain}}` |
-| Rina Das | seller | {{phone|Rina Das}} | `{{pw|Rina Das}}` |
-| Jahid Hasan | new member, identity check waiting | {{phone|Jahid Hasan}} | `{{pw|Jahid Hasan}}` |
-
-| Staff | E-mail | Password | Authenticator setup key |
-|---|---|---|---|
-| Operator | operator@trustbazaar.test | `{{staffpw|operator@trustbazaar.test}}` | `{{key|operator@trustbazaar.test}}` |
-| Second operator | operator2@trustbazaar.test | `{{staffpw|operator2@trustbazaar.test}}` | `{{key|operator2@trustbazaar.test}}` |
-| Administrator | admin@trustbazaar.test | `{{staffpw|admin@trustbazaar.test}}` | `{{key|admin@trustbazaar.test}}` |
-
-Staff sign in at **{{site}}/staff/signin** (e-mail, password, then the code).
 
 ---
 ## Feature 1: Every seller is who they say they are: identity checked with a national ID and a selfie
 
 **Others:** a phone number is enough to post (SIM cards for fake accounts cost Tk 350–500), and fake national IDs have been used to open accounts on Facebook pages. **Us:** a seller must pass an identity check; the document images are encrypted, and staff must give a reason to look at one, which is logged.
 
-**Accounts:** Operator (window A), Jahid Hasan (window B).
+**Sign in** at **{{site}}/staff/signin** (e-mail, password, then the six-digit code):
+- Window A: **Operator** · `operator@trustbazaar.test` · password `{{staffpw|operator@trustbazaar.test}}` · authenticator setup key `{{key|operator@trustbazaar.test}}` (the code for the sign-in: `node scripts/demo/totp.js {{key|operator@trustbazaar.test}}`)
 
-1. Window A, **Operator**: open **{{site}}/staff/queues/kyc**. Click **Claim** on Jahid Hasan's submission, then **Open**.
-2. Click **Show** next to the front of the document. A box asks **Why you need to see the Front of the document**: type a reason, click **Open with this reason**, then **Open the file**. **Point at:** "Opening this submission is recorded in the audit log."
-3. Choose **Approve: the member is verified**, write a reason, click **Decide**, confirm.
-4. Window B, **Jahid Hasan**: open **{{site}}/account/kyc**. **Point at:** **Your identity is verified.**
-5. Open any listing: the seller shows a green verified tick. The home page says it: "Every seller's identity is checked."
+Then the member whose check you approve (the case names which one) at **{{site}}/signin**:
+- Window B: **Jahid Hasan** · phone `{{phone|Jahid Hasan}}` (or e-mail `{{email|Jahid Hasan}}`) · password `{{pw|Jahid Hasan}}`
+- Window B: **Mim Akter** · phone `{{phone|Mim Akter}}` (or e-mail `{{email|Mim Akter}}`) · password `{{pw|Mim Akter}}`
+- Window B: **Nasir Uddin** · phone `{{phone|Nasir Uddin}}` (or e-mail `{{email|Nasir Uddin}}`) · password `{{pw|Nasir Uddin}}`
+
+1. Window A, **Operator**: open **{{site}}/staff/queues/kyc**. **Point at:** the list shows only a **reference** and the **document type** (*Ref. f49dc5cd, Document: nid*): no name, no number. Staff see nobody's personal data until they take the case.
+2. Click **Claim** on the first row (the list is oldest first), then **Open**. Now the case shows what the member typed: **Full name**, date of birth, document number, **18 or over**, and the safety checks. **Point at:** "Opening this submission is recorded in the audit log." **Note the name** (it is one of Jahid Hasan, Mim Akter, Nasir Uddin: you need it in step 5).
+3. Under **Images**, click **Show** next to the front of the document. A box asks **Why you need to see the Front of the document**: type a reason, click **Open with this reason**, then **Open the file**. Each picture needs its own reason, and every view is logged.
+4. Under **Decide the submission** choose **Approve: the member is verified**, write a reason (10 characters or more), click **Decide**, confirm.
+5. Window B: sign in as **that member** (the three accounts listed at the top of this feature), open **{{site}}/account/kyc**. **Point at:** **Your identity is verified.**
+6. Open any listing: the seller shows a verified tick. The home page says it: "Every seller's identity is checked."
 
 **Say:** "Buyers see who they are dealing with, and a stranger's ID can only be opened for a recorded reason."
+
 ---
 ## Feature 2: Your money is held until the item is in your hands (escrow)
 
 **Others:** on Bikroy and Facebook nobody holds the money: you pay first and hope (the Muktagacha gang and a 2021 Facebook-page gang both took advance payments and vanished). Daraz holds payment, but it is built for businesses selling new stock. **Us:** the buyer pays TrustBazaar; the seller cannot touch it yet.
 
-**Account:** Rahim Ahmed, window A.
+**Sign in** at **{{site}}/signin** (phone number or e-mail):
+- Window A: **Rahim Ahmed** · phone `{{phone|Rahim Ahmed}}` (or e-mail `{{email|Rahim Ahmed}}`) · password `{{pw|Rahim Ahmed}}`
+- Window B: **Rina Das** · phone `{{phone|Rina Das}}` (or e-mail `{{email|Rina Das}}`) · password `{{pw|Rina Das}}`
 
 1. Open **{{site}}/search?q=Pixel&saleFormat=fixed_price** and open the first result (Google Pixel 7).
 2. Click **Buy now**. Keep **Pick it up from the seller**. **Point at:** the box on the right, **Your money waits with us**: *You pay, Money on hold, You confirm, the seller is paid.* Click **Continue to payment**.
@@ -81,7 +74,9 @@ Staff sign in at **{{site}}/staff/signin** (e-mail, password, then the code).
 
 **Others:** the buyer and the seller meet and exchange cash; Bikroy's own safety advice is "meet in a public place and pay". That is where robbery and the counterfeit-note swap happen. **Us:** payment is already in escrow, so there is no cash to rob or swap, and the item is handed over only when the buyer reads out a code that only he can see.
 
-**Accounts:** Nadia Islam (window A) and Rina Das (window B), on the same order.
+**Sign in** at **{{site}}/signin** (phone number or e-mail):
+- Window A: **Nadia Islam** · phone `{{phone|Nadia Islam}}` (or e-mail `{{email|Nadia Islam}}`) · password `{{pw|Nadia Islam}}`
+- Window B: **Rina Das** · phone `{{phone|Rina Das}}` (or e-mail `{{email|Rina Das}}`) · password `{{pw|Rina Das}}`
 
 1. Window A, Nadia: open **{{order|Nadia Islam|paid, money in escrow}}**. In **Meetup handover** click **Propose a place and time**. Choose **Another public place**, name it *Dhanmondi Lake*, pick tomorrow 16:00, click **Send the proposal**.
 2. Window B, Rina: open **{{order|Rina Das|the same order as the seller}}**. In **Meetup handover** click **Accept**.
@@ -96,7 +91,9 @@ Staff sign in at **{{site}}/staff/signin** (e-mail, password, then the code).
 
 **Others:** none. Bikroy says it is not a party to the deal and caps its liability at BDT 6,700; on Facebook the group admin is the only referee. **Us:** the payment freezes, both sides are heard, staff decide from photos and statements.
 
-**Accounts:** Tasnim Akter (window A), Karim Hossain (window B).
+**Sign in** at **{{site}}/signin** (phone number or e-mail):
+- Window A: **Tasnim Akter** · phone `{{phone|Tasnim Akter}}` (or e-mail `{{email|Tasnim Akter}}`) · password `{{pw|Tasnim Akter}}`
+- Window B: **Karim Hossain** · phone `{{phone|Karim Hossain}}` (or e-mail `{{email|Karim Hossain}}`) · password `{{pw|Karim Hossain}}`
 
 1. Window A, Tasnim: open **{{order|Tasnim Akter|handed over by hand}}** (a camera bought and handed over in person). In the **Dispute** panel click **Open a dispute**.
 2. Choose **The item is not as described**. Write at least 20 characters, for example *The lens has a deep scratch and fungus that the listing did not show.* Click **Choose files** and add `docs/demo/sample-photo.png`. Click **Continue**.
@@ -110,7 +107,10 @@ Staff sign in at **{{site}}/staff/signin** (e-mail, password, then the code).
 
 **Others:** in a Facebook "admin deal" one unverified person holds both the money and the password, and in 2026 the admin of a Facebook group was arrested for demanding Tk 1 lakh to remove fake concert-ticket posts. **Us:** a decision of ৳20,000 or more is only *proposed* by one operator and takes effect when a *second* operator approves it. Every step is in an audit log that cannot be changed.
 
-**Accounts:** Operator (window A), Second operator (window B), Administrator (for the log).
+**Sign in** at **{{site}}/staff/signin** (e-mail, password, then the six-digit code):
+- Window A: **Operator** · `operator@trustbazaar.test` · password `{{staffpw|operator@trustbazaar.test}}` · authenticator setup key `{{key|operator@trustbazaar.test}}` (the code for the sign-in: `node scripts/demo/totp.js {{key|operator@trustbazaar.test}}`)
+- Window B: **Second operator** · `operator2@trustbazaar.test` · password `{{staffpw|operator2@trustbazaar.test}}` · authenticator setup key `{{key|operator2@trustbazaar.test}}` (the code for the sign-in: `node scripts/demo/totp.js {{key|operator2@trustbazaar.test}}`)
+- Window C, only at the end: **Administrator (for the log)** · `admin@trustbazaar.test` · password `{{staffpw|admin@trustbazaar.test}}` · authenticator setup key `{{key|admin@trustbazaar.test}}` (the code for the sign-in: `node scripts/demo/totp.js {{key|admin@trustbazaar.test}}`)
 
 1. Window A, **Operator**, **{{site}}/staff/signin**. Open **Disputes** (**{{site}}/staff/queues/disputes**), click **Claim** on the Canon camera case you just opened (৳28,000), then **Open**. Read the evidence pack.
 2. In **Decide the dispute** choose **Refund after the item is returned**, **Who pays to send the item back: Buyer**, write a reason (20 characters or more), click **Decide**, confirm. **Point at:** "This decision needs a second operator's approval." Open **Approvals**: the operator cannot approve his own proposal.
@@ -123,7 +123,9 @@ Staff sign in at **{{site}}/staff/signin** (e-mail, password, then the code).
 
 **Others:** Bikroy has no auctions, Daraz has none, and on Facebook bidding is informal comments. **Us:** you set a *maximum*; the system bids for you only as far as needed (proxy bidding); a bid in the last minutes extends the end; every watcher sees changes instantly.
 
-**Accounts:** Rahim Ahmed (window A) and Nadia Islam (window B), on the same auction.
+**Sign in** at **{{site}}/signin** (phone number or e-mail):
+- Window A: **Rahim Ahmed** · phone `{{phone|Rahim Ahmed}}` (or e-mail `{{email|Rahim Ahmed}}`) · password `{{pw|Rahim Ahmed}}`
+- Window B: **Nadia Islam** · phone `{{phone|Nadia Islam}}` (or e-mail `{{email|Nadia Islam}}`) · password `{{pw|Nadia Islam}}`
 
 1. Open **{{site}}/search?saleFormat=auction&sort=ending_soon** in both windows and open the first auction (one that ends within minutes: see the countdown).
 2. Window A, Rahim: enter a maximum in **Your maximum bid (taka)** (a little above the minimum), click **Place bid**, then **Bid ৳…** in the box. **Point at:** "You are leading at ৳…" (the price is lower than his maximum).
@@ -137,7 +139,10 @@ Staff sign in at **{{site}}/staff/signin** (e-mail, password, then the code).
 
 **Others:** Facebook groups use an "admin deal": the buyer pays the admin, the seller gives the admin the password, and the admin passes both on, so one unverified person holds everything. Bikroy lists game accounts (a Free Fire account at BDT 9,500) with the same advice as for a phone: "inspect the item before paying", which cannot be done for a password. **Us:** the money is held, and the login details travel *sealed*: they are locked in the seller's browser with a key that exists only in the buyer's browser, so even TrustBazaar cannot read them.
 
-**Accounts:** Rahim Ahmed (window A, normal) and Rina Das (window B, private). Keep window A open all the way: the buyer's key lives in that browser.
+**Sign in** at **{{site}}/signin** (phone number or e-mail):
+- Window A, normal window: **Rahim Ahmed** · phone `{{phone|Rahim Ahmed}}` (or e-mail `{{email|Rahim Ahmed}}`) · password `{{pw|Rahim Ahmed}}`
+- Window B, private window: **Rina Das** · phone `{{phone|Rina Das}}` (or e-mail `{{email|Rina Das}}`) · password `{{pw|Rina Das}}`
+- Second run (the Free Fire account): the seller is **Fatema Begum** · phone `{{phone|Fatema Begum}}` · password `{{pw|Fatema Begum}}`
 
 1. Window A, Rahim: open **{{game|eFootball account}}** (an eFootball account at ৳2,500, seller Rina Das). Click **Buy now**. **Point at:** "Use this same browser on this device to open the credentials."
 2. Click **Continue to payment**. The order says **Waiting for payment**. Tick **I have read this** (the notice says the game publisher may forbid account transfers) and click **Confirm**.
@@ -153,6 +158,7 @@ Staff sign in at **{{site}}/staff/signin** (e-mail, password, then the code).
 ---
 ## Also on the site (other marketplaces have these too, so only a minute)
 
+- **Sign in** at **{{site}}/signin**: Nadia Islam · phone `{{phone|Nadia Islam}}` · password `{{pw|Nadia Islam}}`; Karim Hossain · phone `{{phone|Karim Hossain}}` · password `{{pw|Karim Hossain}}`; Rahim Ahmed · phone `{{phone|Rahim Ahmed}}` · password `{{pw|Rahim Ahmed}}`.
 - **Ratings.** Everyone has ratings; ours can only come from a deal that was really paid, received and finished, once per side, and the seller may reply. Nadia Islam: **{{order|Nadia Islam|finished}}** (five stars with the seller's reply); Karim Hossain: **{{order|Karim Hossain|the same order as the seller: the rating}}**. After the release in Feature 3, the **Rate the seller** box appears on that order.
 - **Bangla and English.** Click **বাংলা** on any page: every screen, notification and message, with Bangla digits (২৮,০০০) and a phone layout.
 - **Your data.** Rahim Ahmed: **{{site}}/account/privacy**: the plain-language notice, **Ask for a copy** (your data as a file) and **Close my account** (it asks for a confirmation: do not click it).
