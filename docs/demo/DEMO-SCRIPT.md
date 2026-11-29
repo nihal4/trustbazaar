@@ -1,10 +1,63 @@
 # TrustBazaar: the demonstration script
 
+{{practice}}
+
 **{{site}}**  ·  about 25 minutes  ·  seven features that fill the gaps of Bikroy, Facebook and Daraz
 
 Other marketplaces in Bangladesh are notice boards: the buyer and the seller meet, the buyer pays cash, and the site takes no part in the deal. TrustBazaar is a marketplace that **holds the money**. Every feature below follows from that.
 
 Sign-in is not part of the demonstration: sign in before you show each feature. **Each feature starts with the accounts it needs**: phone number, password and, for staff, the setup key. Use a normal window for one person and a private window for the other. **No real money moves; the payment page, the courier and the SMS are simulated, and the screens say so.**
+
+## How to use this script (read this first)
+
+**What this is.** A step-by-step script to show seven things TrustBazaar does that other marketplaces in Bangladesh do not. You will play several people yourself (a buyer, a seller, a staff member), so you work with **two browser windows** at once.
+
+**What you need.**
+- A laptop with Chrome, Edge or Firefox.
+- For the staff features: an authenticator app on your phone (Google Authenticator, Microsoft Authenticator or Authy). In the app choose *add an account*, then *enter a setup key*, type the key printed in the feature, and choose *time based*. The app then shows a six-digit code that changes every 30 seconds.
+- A picture to upload where a step asks for one: `sample-photo.png` (any photo from your computer also works).
+
+**Two windows.** **Window A** is a normal browser window. **Window B** is a private window (Chrome: Ctrl+Shift+N, Mac: Cmd+Shift+N). Each window keeps one person signed in, so the two never get mixed up. To become somebody else in the same window, sign out first (the person icon at the top, then *Sign out*).
+
+**How to read the steps.**
+
+| You see | It means |
+|---|---|
+| **Bold text** | A word that appears on the screen (a button, a heading, a label). Look for exactly that. |
+| `grey text` | Something you type, or a number to copy. Copy passwords exactly; they are case-sensitive. |
+| **Point at:** | Show the audience this part of the screen and read it out. |
+| **Say:** | The sentence to tell the audience. |
+| *Italic text* | An explanation for you, not for the audience. |
+| **Done when:** | What you should see at the end of the feature. If you do not see it, something went wrong. |
+
+**Words you will meet.**
+
+| Word | Meaning |
+|---|---|
+| **Escrow** | TrustBazaar holds the buyer's money. The seller is paid only after the buyer confirms he has the item. |
+| **KYC / identity check** | Proving who you are with a national ID card and a selfie. |
+| **Handover code** | A six-digit code only the buyer can see. The seller needs it to complete a meetup handover. |
+| **Dispute** | A complaint about an order. The money is frozen while staff decide. |
+| **Operator** | A staff member who decides disputes and identity checks. |
+| **Four-eyes** | A big decision (৳20,000 or more) needs a second operator to approve it. |
+| **Maximum / proxy bid** | In an auction you set the most you would pay. The system bids for you only as far as needed. |
+| **Sealed** | Locked so that only one person can open it (used for game-account passwords). |
+
+**Order and repeats.** Do the features in order, from Feature 1. Some features use something up (an order, a case, an auction). **Each can be done once** on a given copy of the site. To practise again, ask Nihal to reset the practice site (about five minutes) and send you the new file: the links in an old file stop working after a reset.
+
+**If something does not work.**
+
+| What you see | What to do |
+|---|---|
+| "This order was not found", or a link does nothing | The site was reset or the step was already done. Ask for the newest file. |
+| A password is refused | Copy it from the sign-in block of that feature. Each person has their own. Sign in with the phone number (11 digits) or the e-mail. |
+| The staff code is refused | A code works for about 30 seconds and only once. Wait for the next code and try again. |
+| "The seller has not answered yet…", or no decision form | Do Feature 4 first, including the seller's answer, then Feature 5. |
+| "Only members with a verified identity…" | That account is not verified yet. Use the accounts named in the feature. |
+| A purchase is refused because of the amount | The demo accounts are new: **Buy now** is limited to ৳50,000. Choose a cheaper item. |
+| Anything else | Take a screenshot (the whole window, with the address bar) and send it to Nihal with the step number. |
+
+**Tips for the presentation.** Practise the whole script twice. Say one sentence about what is about to happen, then click; do not read the screen out. Keep to about 25 minutes. If a step fails in front of people, stay calm, say "this is a demonstration system", and move on to the next feature.
 
 ## The features at a glance (what we show, and the gap in the market each one fills)
 
@@ -26,7 +79,7 @@ About 25 minutes for the seven features. Sources for every row: sections 2 to 4 
 ## Before you start (five minutes, do once)
 
 1. Windows: **A** = normal window, **B** = private window. Keep both open side by side.
-2. Staff sign-in needs a six-digit code. Add the setup key (shown in Features 1 and 5) to an authenticator app on your phone, **or** print the current code on the laptop: `node scripts/demo/totp.js THE-KEY`.
+2. Staff sign-in needs a six-digit code. Add the setup key (shown in Features 1 and 5) to an authenticator app on your phone. *(On the project laptop you can also print the current code with* `node scripts/demo/totp.js THE-KEY`*.)*
 3. Photo to upload where a step asks for one: `docs/demo/sample-photo.png`.
 4. Mention at the start: "The people, items and payments are invented; the escrow, handover, dispute and approval logic is the real code."
 
@@ -36,7 +89,7 @@ About 25 minutes for the seven features. Sources for every row: sections 2 to 4 
 **Others:** a phone number is enough to post (SIM cards for fake accounts cost Tk 350–500), and fake national IDs have been used to open accounts on Facebook pages. **Us:** a seller must pass an identity check; the document images are encrypted, and staff must give a reason to look at one, which is logged.
 
 **Sign in** at **{{site}}/staff/signin** (e-mail, password, then the six-digit code):
-- Window A: **Operator** · `operator@trustbazaar.test` · password `{{staffpw|operator@trustbazaar.test}}` · authenticator setup key `{{key|operator@trustbazaar.test}}` (the code for the sign-in: `node scripts/demo/totp.js {{key|operator@trustbazaar.test}}`)
+- Window A: **Operator** · `operator@trustbazaar.test` · password `{{staffpw|operator@trustbazaar.test}}` · authenticator setup key `{{key|operator@trustbazaar.test}}` (put this key in your authenticator app: it then shows the six-digit code)
 
 Then the member whose check you approve (the case names which one) at **{{site}}/signin**:
 - Window B: **Jahid Hasan** · phone `{{phone|Jahid Hasan}}` (or e-mail `{{email|Jahid Hasan}}`) · password `{{pw|Jahid Hasan}}`
@@ -49,6 +102,8 @@ Then the member whose check you approve (the case names which one) at **{{site}}
 4. Under **Decide the submission** choose **Approve: the member is verified**, write a reason (10 characters or more), click **Decide**, confirm.
 5. Window B: sign in as **that member** (the three accounts listed at the top of this feature), open **{{site}}/account/kyc**. **Point at:** **Your identity is verified.**
 6. Open any listing: the seller shows a verified tick. The home page says it: "Every seller's identity is checked."
+
+**Done when:** the member's own page (`/account/kyc`) says **Your identity is verified.**
 
 **Say:** "Buyers see who they are dealing with, and a stranger's ID can only be opened for a recorded reason."
 
@@ -68,7 +123,10 @@ Then the member whose check you approve (the case names which one) at **{{site}}
 5. **Point at:** the order page says **Held by TrustBazaar**, and the line under it: **Payment complete, Money on hold, Seller paid** (the last step is still empty).
 6. Now the seller's side. Window B, **Rina Das**: open **{{order|Rina Das|the same order as the seller}}**. **Point at:** "Held by TrustBazaar. You are paid after the handover." (this is the seller's own paid order for a Samsung phone; the Pixel you just bought is the same story)
 
+**Done when:** the buyer's order says **Held by TrustBazaar**, and so does the seller's page.
+
 **Say:** "The seller knows the money exists, so he comes to the meetup. The buyer knows he is not paying for nothing."
+
 ---
 ## Feature 3: A handover nobody can fake: the one-time code, and no cash at the meeting
 
@@ -85,7 +143,10 @@ Then the member whose check you approve (the case names which one) at **{{site}}
 5. **Point at:** the seller's page: "Delivered. You are paid when the buyer confirms." Try a wrong code first if you want to show it is refused.
 6. Window A, Nadia: reload, click **Confirm you received the item**, then **Release ৳… to the seller**. **Point at:** **Completed**, "Your payment … was released to the seller".
 
+**Done when:** the buyer's order says **Completed** and "Your payment … was released to the seller".
+
 **Say:** "Without the buyer's code the seller cannot mark it handed over, and the photo is kept as evidence."
+
 ---
 ## Feature 4: When something goes wrong there is recourse: a dispute is decided from evidence while the money is frozen
 
@@ -101,16 +162,19 @@ Then the member whose check you approve (the case names which one) at **{{site}}
 4. Window B, Karim: open **{{order|Karim Hossain|the same order as the seller: answer in the dispute chat}}**. In **Dispute** click **Open dispute chat**. **Point at:** **The buyer's complaint** in the left column: Tasnim's description and her photo (**Photo 1**, which opens), read-only. The seller knows exactly what he is accused of before he answers. Write an answer, click **Send**.
 5. A richer case that is already there, with photos, a video and messages from both sides: Rahim **{{order|Rahim Ahmed|a dispute with messages}}**.
 
+**Done when:** the buyer's order says the payment is **frozen**, and Karim's dispute chat shows **The buyer's complaint** and his own answer.
+
 **Say:** "The decision is made by staff from the evidence, not by who shouts louder."
+
 ---
 ## Feature 5: Nobody holds unchecked power: four-eyes approval and an audit log
 
 **Others:** in a Facebook "admin deal" one unverified person holds both the money and the password, and in 2026 the admin of a Facebook group was arrested for demanding Tk 1 lakh to remove fake concert-ticket posts. **Us:** a decision of ৳20,000 or more is only *proposed* by one operator and takes effect when a *second* operator approves it. Every step is in an audit log that cannot be changed.
 
 **Sign in** at **{{site}}/staff/signin** (e-mail, password, then the six-digit code):
-- Window A: **Operator** · `operator@trustbazaar.test` · password `{{staffpw|operator@trustbazaar.test}}` · authenticator setup key `{{key|operator@trustbazaar.test}}` (the code for the sign-in: `node scripts/demo/totp.js {{key|operator@trustbazaar.test}}`)
-- Window B: **Second operator** · `operator2@trustbazaar.test` · password `{{staffpw|operator2@trustbazaar.test}}` · authenticator setup key `{{key|operator2@trustbazaar.test}}` (the code for the sign-in: `node scripts/demo/totp.js {{key|operator2@trustbazaar.test}}`)
-- Window C, only at the end: **Administrator (for the log)** · `admin@trustbazaar.test` · password `{{staffpw|admin@trustbazaar.test}}` · authenticator setup key `{{key|admin@trustbazaar.test}}` (the code for the sign-in: `node scripts/demo/totp.js {{key|admin@trustbazaar.test}}`)
+- Window A: **Operator** · `operator@trustbazaar.test` · password `{{staffpw|operator@trustbazaar.test}}` · authenticator setup key `{{key|operator@trustbazaar.test}}` (put this key in your authenticator app: it then shows the six-digit code)
+- Window B: **Second operator** · `operator2@trustbazaar.test` · password `{{staffpw|operator2@trustbazaar.test}}` · authenticator setup key `{{key|operator2@trustbazaar.test}}` (put this key in your authenticator app: it then shows the six-digit code)
+- Window C, only at the end: **Administrator (for the log)** · `admin@trustbazaar.test` · password `{{staffpw|admin@trustbazaar.test}}` · authenticator setup key `{{key|admin@trustbazaar.test}}` (put this key in your authenticator app: it then shows the six-digit code)
 
 **Do Feature 4 first, all of it, including Karim's answer (step 4).** The seller is given 48 hours to answer, and staff can decide only after he has answered or that time is over. If you open the case before that, the console says *The seller has not answered yet and may answer until …* and offers no decision.
 
@@ -119,7 +183,10 @@ Then the member whose check you approve (the case names which one) at **{{site}}
 3. Window B, **Second operator**: open **{{site}}/staff/approvals**. Open the proposal, click **Approve**, confirm. **Point at:** "The action runs now and is recorded in the audit log with your name." (A proposal that is already waiting from the seed: **{{order|Nadia Islam|a dispute whose decision waits}}**.)
 4. **Administrator**: open **{{site}}/admin/audit**. Show who did what, and when.
 
+**Done when:** the proposal has disappeared from the second operator's **Approvals** list, and the audit log shows who did what.
+
 **Say:** "A dishonest or hacked staff account alone cannot take the customers' money."
+
 ---
 ## Feature 6: Fair live auctions: automatic bidding, anti-sniping, live outbid notice
 
@@ -135,7 +202,10 @@ Then the member whose check you approve (the case names which one) at **{{site}}
 4. **Look at window A without touching it:** it says **You have been outbid.** by itself, with the new price.
 5. Anti-sniping: on an auction with seconds left, place a bid and watch the countdown jump back up.
 
+**Done when:** Rahim's window says **You have been outbid.** by itself, without a reload.
+
 **Say:** "Nobody wins by clicking in the last second, and nobody has to sit refreshing."
+
 ---
 ## Feature 7: Game accounts sold safely: a sealed handover nobody can read but the buyer
 
@@ -156,7 +226,10 @@ Then the member whose check you approve (the case names which one) at **{{site}}
 8. Window A, Rahim: reload the order, click **Open the login details**. The login, the password and the codes appear, with a **Done: Change the password** step.
 9. Proof it is sealed: in window B sign out Rina and sign in as Rahim, then open **{{site}}/secure/orders/THE-ORDER-ID/credentials** (the order ID is the last part of the order's address). It says **This browser does not have the key for these login details.** The same buyer in another browser cannot read them either.
 
+**Done when:** Rahim sees the login details on his order, and the same buyer in the other window sees **This browser does not have the key for these login details.**
+
 **Say:** "The seller cannot take the money without delivering, the buyer cannot take the account without paying, and the password is never visible to us or to anyone on the way." A second account is ready for a second run: **{{game|Free Fire account}}** (seller Fatema Begum).
+
 ---
 ## Also on the site (other marketplaces have these too, so only a minute)
 

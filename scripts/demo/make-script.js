@@ -20,6 +20,7 @@ const get = (list, f, what) => { const x = list.find(f); if (!x) fail.push(what)
 const text = fs.readFileSync(path.join(root, 'docs', 'demo', 'DEMO-SCRIPT.md'), 'utf8').replace(/\{\{(\w+)(?:\|([^}]*))?\}\}/g, (all, kind, arg = '') => {
   const [a, b] = arg.split('|');
   if (kind === 'site') return site;
+  if (kind === 'practice') return /-test\./.test(site) ? '> **PRACTICE COPY.** This file and the website address in it belong to a rehearsal copy of the demonstration site. Nothing you do here touches the real demonstration site. Everything is invented. The copy is reset from time to time, and then the links in an old file stop working: always use the newest file.' : '';
   if (kind === 'phone') return get(members, (m) => m.name === a, `member ${a}`)?.phone ?? all;
   if (kind === 'email') return get(members, (m) => m.name === a, `member ${a}`)?.email ?? all;
   if (kind === 'pw') return get(members, (m) => m.name === a, `member ${a}`)?.pw ?? all;
@@ -30,6 +31,8 @@ const text = fs.readFileSync(path.join(root, 'docs', 'demo', 'DEMO-SCRIPT.md'), 
   fail.push(`unknown token ${all}`);
   return all;
 });
+const practiceEdition = /-test\./.test(site);
+const final = practiceEdition ? text.replace(/## Right before you start[\s\S]*$/, '## Practising again\n\nEach feature can be done once on a given copy of the practice site, because it uses up an order, a case or an auction. When you have used something up, ask Nihal to reset the practice site (about five minutes) and send you the newest file and PDF: the links in the old ones stop working after a reset.\n') : text;
 if (fail.length) { console.error('could not fill:\n  ' + [...new Set(fail)].join('\n  ') + '\n(run the seed again with the current scripts/demo/seed.js)'); process.exit(1); }
-fs.writeFileSync(out, text, { mode: 0o600 });
-console.log(`written ${path.relative(root, out)} (${text.length} characters, ${[...text.matchAll(/https?:\/\/\S+/g)].length} links); it holds passwords: do not commit it`);
+fs.writeFileSync(out, final, { mode: 0o600 });
+console.log(`written ${path.relative(root, out)} (${final.length} characters, ${[...final.matchAll(/https?:\/\/\S+/g)].length} links); it holds passwords: do not commit it`);
