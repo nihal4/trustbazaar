@@ -4,7 +4,7 @@ import { act, cleanup, configure, fireEvent, renderHook, screen, waitFor, within
 import { ApiError } from '../../lib/api.js';
 import { placeholders } from '../../lib/i18n.js';
 import { serverClock } from '../../shared/clock';
-import { FakeSocket, fakeBackend, json, problem, renderApp, standInMe, type Call } from '../../testing/app';
+import { FakeSocket, fakeBackend, json, noContent, problem, renderApp, standInMe, type Call } from '../../testing/app';
 import { useAnnouncer } from './announcer';
 import { GUEST_POLL_MS } from './AuctionPanel';
 import { refusalText } from './auctionShared';
@@ -101,6 +101,8 @@ function backend(
     mine?: MyStatus | (() => MyStatus);
     bid?: (c: Call) => Response;
     decision?: (c: Call) => Response;
+    /** more answers, by "METHOD /path" (the saved list of FR-LST-14) */
+    extra?: Record<string, (c: Call) => Response | Promise<Response>>;
   } = {},
 ) {
   return fakeBackend({
@@ -121,6 +123,7 @@ function backend(
       o.bid ??
       json(201, { bidId: '9', outcome: 'leading', yourMaximum: '150000', state: auctionState({ price: '125000', seq: 2, bidCount: 2, leaderAlias: 3 }) }),
     [`POST /auctions/${ID}/second-chance/offer-1/decision`]: o.decision ?? json(200, { offerId: 'offer-1', status: 'accepted', orderId: 'o-10' }),
+    ...o.extra,
   });
 }
 
@@ -155,14 +158,58 @@ describe('the listing page', () => {
     expect(document.querySelector('[class*="glass"]')).toBeNull();
   });
 
-  it('NFR-USE-07 Save for later marks the item on the page, and the mark can be taken off (kept between visits by U10-29)', async () => {
-    renderApp(`/listings/${ID}`, backend({ l: listing() }));
+  it('FR-LST-14 Save for later saves the item on the server at once, and taking the mark off removes it', async () => {
+    let release = () => {};
+    const gate = new Promise<void>((r) => (release = r));
+    const be = backend({
+      l: listing(),
+      extra: {
+        [`PUT /me/saved/${ID}`]: async () => {
+          await gate; // the server has not answered yet
+          return new Response(null, { status: 204 });
+        },
+        [`DELETE /me/saved/${ID}`]: noContent(),
+        'GET /me/saved': json(200, { items: [], nextCursor: null, count: 0, limit: 200 }),
+      },
+    });
+    renderApp(`/listings/${ID}`, be);
     const save = await screen.findByRole('button', { name: 'Save for later' });
     expect(save.getAttribute('aria-pressed')).toBe('false');
     fireEvent.click(save);
-    expect(screen.getByRole('button', { name: 'Saved' }).getAttribute('aria-pressed')).toBe('true');
-    fireEvent.click(screen.getByRole('button', { name: 'Saved' }));
+    expect((await screen.findByRole('button', { name: 'Saved' })).getAttribute('aria-pressed')).toBe('true'); // before the server answered
+    expect(be.called(`PUT /me/saved/${ID}`)).toHaveLength(1);
+    release();
+    fireEvent.click(await screen.findByRole('button', { name: 'Saved' }));
+    expect((await screen.findByRole('button', { name: 'Save for later' })).getAttribute('aria-pressed')).toBe('false');
+    await waitFor(() => expect(be.called(`DELETE /me/saved/${ID}`)).toHaveLength(1));
+  });
+
+  it('FR-LST-14 a listing the member saved before is shown as saved when the page opens, on any device', async () => {
+    renderApp(`/listings/${ID}`, backend({ l: listing({ saved: true }) }));
+    const saved = await screen.findByRole('button', { name: 'Saved' });
+    expect(saved.getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('FR-LST-14 when the server refuses, the mark goes back and says why; a full list says so in words', async () => {
+    const be = backend({ l: listing(), extra: { [`PUT /me/saved/${ID}`]: problem(500, 'internal') } });
+    renderApp(`/listings/${ID}`, be);
+    fireEvent.click(await screen.findByRole('button', { name: 'Save for later' }));
+    expect(await screen.findByRole('alert')).toBeTruthy();
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Save for later' }).getAttribute('aria-pressed')).toBe('false'));
+    cleanup();
+    const full = backend({ l: listing(), extra: { [`PUT /me/saved/${ID}`]: problem(409, 'saved-limit') } });
+    renderApp(`/listings/${ID}`, full);
+    fireEvent.click(await screen.findByRole('button', { name: 'Save for later' }));
+    expect(await screen.findByText('Your saved list is full (200). Remove an item to save another.')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Save for later' }).getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('FR-LST-14 a guest who presses Save is sent to sign in, and nothing is saved', async () => {
+    const be = backend({ l: listing(), signedIn: false });
+    renderApp(`/listings/${ID}`, be);
+    fireEvent.click(await screen.findByRole('button', { name: 'Save for later' }));
+    expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeTruthy();
+    expect(be.called(`PUT /me/saved/${ID}`)).toHaveLength(0);
   });
 
   it("FR-FIX-01 a fixed-price item links to its checkout; not the seller's own, nor a reserved or sold one", async () => {

@@ -11,6 +11,7 @@ export const accountRoutes: RouteObject[] = [
   { path: '/verify-email', lazy: () => import('./VerifyEmailPage') },
   { path: '/account', lazy: () => import('./AccountPage') },
   { path: '/account/security', lazy: () => import('./SecurityPage') },
+  { path: '/account/saved', lazy: () => import('./SavedPage') },
   { path: '/help/privacy', lazy: async () => ({ Component: (await import('./HelpPages')).PrivacyPage }) },
   { path: '/help/terms', lazy: async () => ({ Component: (await import('./HelpPages')).TermsPage }) },
 ];

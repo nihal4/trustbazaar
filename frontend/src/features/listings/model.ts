@@ -17,6 +17,8 @@ export interface AuctionState {
 
 export interface ListingView {
   id: string;
+  /** whether the signed-in viewer saved this listing (FR-LST-14, U10-29); false for a guest */
+  saved?: boolean;
   itemKind: 'physical' | 'game_account';
   saleFormat: 'fixed_price' | 'auction';
   status: 'draft' | 'pending_review' | 'active' | 'sold' | 'ended_unsold' | 'cancelled' | 'removed';

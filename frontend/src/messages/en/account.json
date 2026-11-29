@@ -221,5 +221,14 @@
   "mfa.stepper.confirm": "Enter the code",
   "mfa.stepper.codes": "Save your recovery codes",
   "mfa.next": "Next",
-  "mfa.back": "Back"
+  "mfa.back": "Back",
+  "saved.title": "Saved",
+  "saved.count": "{count} of {limit} saved",
+  "saved.empty": "You have not saved anything yet. Press Save for later on a listing to keep it here.",
+  "saved.browse": "Browse listings",
+  "saved.unavailable": "No longer available",
+  "saved.gone": "This listing is no longer available",
+  "saved.remove": "Remove",
+  "saved.remove_named": "Remove {title} from saved",
+  "saved.more": "Show more"
 }

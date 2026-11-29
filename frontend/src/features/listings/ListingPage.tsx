@@ -26,6 +26,7 @@ import { Photos } from './ListingPhotos';
 import { T } from './listingShared';
 import { Details } from './ListingDetails';
 import { MessageSeller } from './ListingMessageSeller';
+import { SaveButton } from './SaveButton';
 
 const CATALOGUES = { en, bn };
 
@@ -242,7 +243,7 @@ function Buy({ l, own, t, lang }: { l: ListingView; own: boolean; t: T; lang: La
           <Link className={styles.buyButton} to={`/checkout/${encodeURIComponent(l.id)}`}>
             {t('listing.buy')}
           </Link>
-          <SaveButton id={l.id} t={t} />
+          <SaveButton id={l.id} saved={l.saved === true} t={t} lang={lang} />
         </div>
       )}
       <p className={styles.promise}>
@@ -250,20 +251,5 @@ function Buy({ l, own, t, lang }: { l: ListingView; own: boolean; t: T; lang: La
         {t('listing.promise.text')}
       </p>
     </section>
-  );
-}
-
-/** "Save for later": for now a mark on this page only. Browser storage is not allowed outside the language module (SEC-SES-03), so keeping
- *  the mark between visits waits for the server list (task U10-29; Decisions log). */
-function SaveButton({ t }: { id: string; t: T }) {
-  const [saved, setSaved] = useState(false);
-  const toggle = () => setSaved((v) => !v);
-  return (
-    <button type="button" className={saved ? `${styles.saveButton} ${styles.saved}` : styles.saveButton} aria-pressed={saved} onClick={toggle}>
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-        <path d="M6 4 H18 V21 L12 16.5 L6 21 Z" fill={saved ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      </svg>
-      {saved ? t('listing.saved') : t('listing.save')}
-    </button>
   );
 }
