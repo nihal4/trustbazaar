@@ -251,6 +251,45 @@ async function staffSignIn(st) {
   say(`listings: ${posted} posted now, ${LISTINGS.filter((l) => l.id).length} of ${LISTINGS.length} exist`);
   const T = (prefix) => { const l = LISTINGS.find((x) => x.title.startsWith(prefix)); if (!l || !l.id) throw new Error(`no listing "${prefix}"`); return l; };
 
+  // 5b. game accounts (Unit 5), for the sealed handover. Created as Unit 5 leaves an approved listing: the listing, its game details and the claim on the player ID
+  //     (the ownership proof by a code in the bio, and its review by staff, are not shown). Two, so that the handover can be shown twice.
+  const GAME_LISTINGS = [
+    { seller: 'seller6', slug: 'efootball', name: 'eFootball', platforms: '{android,ios}', place: 'the bio', platform: 'android', title: 'eFootball account, division 1, three epic players', price: 2500,
+      contents: 'Division 1, three epic players, 4,200 coins.', desc: 'A division-1 account, four years old, three epic players. Not linked to a phone number. The login details are sent sealed, after payment.', shape: 'phone', color: ['#1f6f43', '#9fd8b4'] },
+    { seller: 'seller2', slug: 'free-fire', name: 'Free Fire', platforms: '{android}', place: 'the nickname', platform: 'android', title: 'Free Fire account, Heroic rank, 40 skins', price: 4200,
+      contents: 'Heroic rank, 40 skins, two pets.', desc: 'Heroic rank this season, forty skins, two pets. Not linked to a phone number. The login details are sent sealed, after payment.', shape: 'phone', color: ['#a34a1c', '#f2c9a0'] },
+  ];
+  await step('game accounts (2)', async () => {
+    let [cat] = await q(`SELECT id FROM listings.categories WHERE item_kind = 'game_account' ORDER BY id LIMIT 1`);
+    if (!cat) [cat] = await q(`INSERT INTO listings.categories (slug, name_en, name_bn, item_kind) VALUES ('game-accounts', 'Game accounts', 'গেম অ্যাকাউন্ট', 'game_account') RETURNING id`);
+    for (const g of GAME_LISTINGS) {
+      const seller = by[g.seller];
+      let [game] = await q(`SELECT id FROM game_accounts.games WHERE slug = $1`, [g.slug]);
+      if (!game) [game] = await q(`INSERT INTO game_accounts.games (slug, name, platforms, code_placement, publisher_note) VALUES ($1, $2, $3, $4, 'The publisher may forbid transfers of accounts.') RETURNING id`, [g.slug, g.name, g.platforms, g.place]);
+      let [l] = await q(`SELECT id, status FROM listings.listings WHERE seller_id = $1 AND title = $2 ORDER BY created_at DESC LIMIT 1`, [seller.id, g.title]);
+      if (!l) {
+        [l] = await q(`INSERT INTO listings.listings (seller_id, item_kind, sale_format, category_id, title, description, price, quantity_total, quantity_available)
+                       VALUES ($1, 'game_account', 'fixed_price', $2, $3, $4, $5, 1, 1) RETURNING id, status`, [seller.id, cat.id, g.title, g.desc, String(g.price * 100)]);
+        const player = String(10_000_000 + Math.floor(Math.random() * 89_999_999));
+        await q(`INSERT INTO game_accounts.details (listing_id, seller_id, game_id, platform, player_id, contents) VALUES ($1, $2, $3, $4, $5, $6)`, [l.id, seller.id, game.id, g.platform, player, g.contents]);
+        await q(`INSERT INTO game_accounts.claims (game_id, player_id_norm, listing_id) VALUES ($1, $2, $3)`, [game.id, player, l.id]);
+      }
+      g.id = l.id;
+      if (l.status !== 'active') {
+        await redis.del(`rl:listing-photo:user:${seller.id}`);
+        const [{ n: photos }] = await q(`SELECT count(*)::int AS n FROM listings.listing_photos WHERE listing_id = $1`, [l.id]);
+        for (let i = photos; i < 2; i++) {
+          const form = new FormData();
+          form.append('photo', new Blob([await photo(g, i === 1)], { type: 'image/jpeg' }), `photo-${i + 1}.jpg`);
+          form.append('showsDefects', 'false');
+          await sessions[g.seller].call('POST', `/listings/${l.id}/photos`, form).catch((e) => say(`game photo not added (${g.title}): ${String(e.message).slice(0, 120)}`));
+        }
+        await q(`UPDATE listings.listings SET status = 'active', published_at = now() WHERE id = $1`, [l.id]);
+      }
+    }
+    return 'two game accounts for sale (eFootball, Free Fire)';
+  });
+
   // 6. bids on every live auction, buyers outbidding one another; then the clocks of three groups (live, ending in minutes, closed)
   const bid = async (who, l, taka) => {
     try { await sessions[who].call('POST', `/auctions/${l.id}/bids`, { maximum: String(taka * 100) }, { 'idempotency-key': randomUUID() }); return 1; }
@@ -404,7 +443,7 @@ async function staffSignIn(st) {
     return 'created';
   });
   await step('orders paid, to be handed over in person (3)', async () => {
-    for (const [b, t] of [['buyer2', 'Samsung Galaxy A54'], ['buyer4', 'Nike Air Max'], ['buyer6', 'Walton blender']]) { const o = await ensureOrder(b, T(t), { fulfilment: 'self_pickup' }, 'paid'); if (t.startsWith('Samsung')) scen('Nadia Islam', 'paid, money in escrow, waiting for the meetup (the seller enters her code)', o.id); }
+    for (const [b, t] of [['buyer2', 'Samsung Galaxy A54'], ['buyer4', 'Nike Air Max'], ['buyer6', 'Walton blender']]) { const o = await ensureOrder(b, T(t), { fulfilment: 'self_pickup' }, 'paid'); if (t.startsWith('Samsung')) { scen('Nadia Islam', 'paid, money in escrow, waiting for the meetup (the seller enters her code)', o.id); scen(by[T(t).seller].name, "the same order as the seller: take the buyer's code at the meetup and enter it with a photo", o.id); } }
     return 'paid, money in escrow';
   });
   await step('courier orders in each step (4)', async () => {
@@ -453,7 +492,7 @@ async function staffSignIn(st) {
     await sessions[buyer].call('POST', `/disputes/${disputeId}/evidence`, vf);
     return disputeId;
   };
-  await step('delivered by hand, no dispute yet (open one yourself)', async () => { const o = await handedOver('buyer3', T('Canon EOS 1500D')); scen('Tasnim Akter', 'handed over by hand, no dispute yet: choose Open a dispute', o); return 'delivered'; });
+  await step('delivered by hand, no dispute yet (open one yourself)', async () => { const o = await handedOver('buyer3', T('Canon EOS 1500D')); scen('Tasnim Akter', 'handed over by hand, no dispute yet: choose Open a dispute', o); scen(by[T('Canon EOS 1500D').seller].name, 'the same order as the seller: answer in the dispute chat once the buyer has opened a dispute', o); return 'delivered'; });
   await step('dispute waiting for the seller', async () => {
     const o = await handedOver('buyer1', T('HP Pavilion'));
     await openDispute('buyer1', o, T('HP Pavilion'), 'The listing says the battery is good and gives about five hours. A service centre report (photo attached) shows a non-genuine battery with a fault that only appears after a few minutes of use. Video attached.');
@@ -534,6 +573,8 @@ async function staffSignIn(st) {
   for (const [who, what, id] of links) out.push(`| ${who} | ${what} | ${id ? `${SITE}/orders/${id}` : '(not created, see the progress messages)'} |`);
   const live = LISTINGS.filter((l) => l.soon && l.id);
   if (live.length) { out.push('', '### Auctions ending in minutes (they end about nine minutes after the data was made)', ''); for (const l of live) out.push(`- ${l.title}: ${SITE}/listings/${l.id}`); }
+  const games = GAME_LISTINGS.filter((g) => g.id);
+  if (games.length) { out.push('', '### Game accounts for sale (the sealed handover)', ''); for (const g of games) out.push(`- ${g.title} (seller ${by[g.seller].name}): ${SITE}/listings/${g.id}`); }
   out.push('', '## What the data holds', '', `- ${counts.people} accounts, ${counts.listings} active listings (${counts.liveAuctions} open auctions), ${counts.bids} bids, ${counts.orders} orders, ${counts.disputes} disputes, ${counts.ratings} ratings, ${counts.threads} conversations, ${counts.kycQueue} identity checks waiting for staff.`);
   out.push('', 'Payments, SMS, the identity check and the courier are simulated in this setup; no real money moves and no message leaves the system.');
   console.log(out.join('\n'));

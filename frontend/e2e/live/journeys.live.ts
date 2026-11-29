@@ -2,7 +2,7 @@
 // data: run them only on a copy of the system (LIVE_MUTATE=1), never on the demonstration site itself. Each step is a scenario of the guide, done by the person it is written for.
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { photo, totp } from '../fixtures';
-import { member, scenario, staffOf } from './guide';
+import { listingPath, member, scenario, staffOf } from './guide';
 import { asMember, asStaff, sound } from './helpers';
 
 test.skip(process.env.LIVE_MUTATE !== '1', 'the journeys change data: set LIVE_MUTATE=1 on a copy of the system');
@@ -268,4 +268,64 @@ test('FR-KYC-05 an operator claims an identity check from the queue, reads the s
   expect(op.issues, op.issues.join('\n')).toEqual([]);
   await op.context.close();
   expect(member('Rahim Ahmed').phone).toMatch(/^01\d{9}$/);
+});
+
+test("FR-GAM-05 FR-GAM-07 FR-GAM-10 SEC-GAM-01 the sealed game-account handover: the buyer's key is made in the buyer's browser, the seller seals the login details for it, only that browser opens them", async ({
+  browser,
+}) => {
+  test.setTimeout(240_000);
+  const buyer = await asMember(browser, 'Rahim Ahmed');
+  const shopper = buyer.page;
+  await shopper.goto(listingPath('eFootball account'), { waitUntil: 'networkidle' });
+  await shopper.getByRole('link', { name: 'Buy now' }).click();
+  await expect(shopper.getByText(/^Use this same browser on this device to open the credentials\./)).toBeVisible();
+  await shopper.getByRole('button', { name: 'Continue to payment' }).click();
+  await expect(shopper.getByText('Waiting for payment')).toBeVisible();
+  const orderPath = new URL(shopper.url()).pathname;
+  const orderId = orderPath.split('/').pop()!;
+  // the publisher-risk notice, then the key is created in this browser, on the strict page
+  await shopper.getByLabel(/^I have read this/).check();
+  await shopper.getByRole('button', { name: 'Confirm' }).click();
+  await shopper.getByRole('link', { name: 'Create the key in this browser' }).click();
+  await shopper.waitForURL(`**/secure/orders/${orderId}/key`);
+  await shopper.getByRole('button', { name: 'Create the key in this browser' }).click();
+  await expect(shopper.getByText('Your key is created. You can go back to the order and pay.')).toBeVisible();
+  const fingerprint = await shopper.getByText(/^[0-9a-f]{4}(-[0-9a-f]{4}){4}$/).textContent();
+  await shopper.getByRole('link', { name: 'Back to the order' }).click();
+  await expect(shopper.getByText('Your key is ready in this browser. You can pay now.')).toBeVisible();
+  await shopper.getByRole('button', { name: /^Pay ৳/ }).click();
+  await payInSheet(shopper);
+  await shopper.waitForURL((u) => u.pathname === orderPath);
+
+  // the seller is asked for the login details and seals them in their own browser, for the buyer's key
+  const seller = await asMember(browser, 'Rina Das');
+  await seller.page.goto(orderPath, { waitUntil: 'networkidle' });
+  await seller.page.getByRole('link', { name: 'Send the login details' }).click({ timeout: 30_000 });
+  await seller.page.waitForURL(`**/secure/orders/${orderId}/deliver`);
+  await expect(seller.page.getByRole('region', { name: "The buyer's key" }).getByText(fingerprint!, { exact: true })).toBeVisible();
+  await seller.page.getByLabel('Login (e-mail, phone or user name)').fill('division1.player@example.com');
+  await seller.page.getByLabel('Password', { exact: true }).fill('Correct-Horse-Battery-9');
+  await seller.page.getByLabel('Recovery or backup codes').fill('8F2K-11QX\n9Z3M-22RW');
+  await seller.page.getByLabel('A note for the buyer').fill('Not linked to any phone number.');
+  const sent = seller.page.waitForResponse((r) => r.url().includes(`/orders/${orderId}/game/`) && r.request().method() === 'POST');
+  await seller.page.getByRole('button', { name: 'Lock and send' }).click();
+  const body = (await sent).request().postData() ?? '';
+  expect(body).not.toContain('Correct-Horse-Battery-9'); // only the sealed form leaves the seller's browser
+  expect(body).not.toContain('division1.player@example.com');
+  await expect(seller.page.getByText('The login details are sent. Nothing you typed is kept in this page.')).toBeVisible();
+
+  // the buyer opens them in the browser that holds the key
+  await shopper.goto(orderPath);
+  await shopper.getByRole('link', { name: 'Open the login details' }).click({ timeout: 30_000 });
+  const details = shopper.getByRole('region', { name: 'Login details' });
+  await expect(details.getByRole('definition').filter({ hasText: 'division1.player@example.com' })).toBeVisible();
+  await expect(details.getByRole('definition').filter({ hasText: 'Correct-Horse-Battery-9' })).toBeVisible();
+  await expect(shopper.getByRole('button', { name: 'Done: Change the password' })).toBeVisible();
+
+  // the same buyer in another browser, without the key, cannot read them
+  const elsewhere = await asMember(browser, 'Rahim Ahmed');
+  await elsewhere.page.goto(`/secure/orders/${orderId}/credentials`);
+  await expect(elsewhere.page.getByRole('alert')).toHaveText('This browser does not have the key for these login details.');
+  await expect(elsewhere.page.getByText('Correct-Horse-Battery-9')).toHaveCount(0);
+  await Promise.all([buyer.context.close(), seller.context.close(), elsewhere.context.close()]);
 });
