@@ -523,7 +523,7 @@ async function staffSignIn(st) {
     ['disputes', `SELECT count(*) FROM disputes.disputes`], ['ratings', `SELECT count(*) FROM trust.ratings`], ['threads', `SELECT count(*) FROM chat.threads`],
     ['kycQueue', `SELECT count(*) FROM identity.users WHERE kyc_status = 'pending_review'`]]) counts[k] = Number((await q(sql))[0].count);
   const out = [];
-  out.push('## Accounts of this demonstration', '', 'Sign in at the site with the **phone number** (the first column of numbers) and the password. No code is asked for these accounts. The `.test` e-mail addresses are shown only as names: a site that really sends mail refuses to sign in with an address that cannot receive it ("Nothing can be delivered to trustbazaar.test"), so do not type them. Every item, name and picture is invented.', '');
+  out.push('## Accounts of this demonstration', '', 'Sign in at the site with the phone number **or** the e-mail address and the password. No code is asked for these accounts. Every item, name and picture is invented.', '');
   out.push('| Who | Role in the story | Phone | E-mail | Password |', '|---|---|---|---|---|');
   for (const p of PEOPLE) out.push(`| ${p.name} | ${p.role} | ${p.phone.replace('+880', '0')} | ${p.email} | \`${p.password}\` |`);
   out.push('', '### Staff console', '', `Open **${SITE}/staff**. Staff sign in with e-mail, password and a six-digit code from an authenticator app (this is required for staff). Add the account to any authenticator app with "enter a setup key" (type: time-based), or ask the owner for the current code.`, '');

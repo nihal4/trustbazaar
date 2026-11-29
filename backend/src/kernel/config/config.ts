@@ -73,6 +73,8 @@ export interface TbConfig {
   /** COURIER_MODE=mock only: seconds between the mock courier's automatic steps; 0 (default) = the simulator only (U4-04). */
   readonly mockCourierAutoAdvanceSeconds: number;
   readonly emailMode: 'log' | 'smtp';
+  /** a demonstration host: the reserved .test e-mail addresses of its invented accounts may sign in although mail is really sent (U9-10) */
+  readonly demoHost: boolean;
   /** log, or twilio (U6-07; the design names "log" and a provider test mode). */
   readonly smsMode: 'log' | 'twilio';
   readonly secrets: Readonly<Record<SecretName, Secret>>;
@@ -238,6 +240,7 @@ export function loadConfig(env: Env): TbConfig {
   const mockCourierAutoAdvanceSeconds = Number(autoText);
   if (!/^\d+$/.test(autoText) || mockCourierAutoAdvanceSeconds > 86_400) problems.push('MOCK_COURIER_AUTO_ADVANCE_SECONDS: whole seconds from 0 to 86400');
   const emailMode = oneOf('EMAIL_MODE', ['log', 'smtp'] as const, 'log');
+  const demoHost = ['1', 'true'].includes((get('DEMO_HOST') ?? '').toLowerCase());
   const smsMode = oneOf('SMS_MODE', ['log', 'twilio'] as const, 'log');
 
   const secrets = Object.fromEntries(Object.entries(SECRETS).map(([key, name]) => [key, secret(name)])) as Record<SecretName, Secret>;
@@ -294,6 +297,7 @@ export function loadConfig(env: Env): TbConfig {
     courierMode,
     mockCourierAutoAdvanceSeconds,
     emailMode,
+    demoHost,
     smsMode,
     secrets: Object.freeze(secrets),
     keys: Object.freeze(keys),

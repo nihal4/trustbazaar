@@ -25,6 +25,7 @@ x-app-env: &app-env
   MOCK_COURIER_AUTO_ADVANCE_SECONDS: ${MOCK_COURIER_AUTO_ADVANCE_SECONDS:-0}  # mock courier: seconds per automatic step; 0 = simulator only (U4-04)
   SMS_MODE: ${SMS_MODE:-log}                        # log | twilio
   EMAIL_MODE: ${EMAIL_MODE:-log}                    # log | smtp
+  DEMO_HOST: ${DEMO_HOST:-}                         # 1 on a demonstration host: its .test accounts may sign in although mail is sent (U9-10)
   EMAIL_FROM: ${EMAIL_FROM:-}                       # sender of smtp mail, e.g. TrustBazaar <no-reply@your-domain>
   PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:8080}
   TERMS_VERSION: ${TERMS_VERSION:-2026-11-27}           # FR-ACC-04: the versions sign-up must accept

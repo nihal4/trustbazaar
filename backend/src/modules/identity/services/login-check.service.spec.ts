@@ -51,6 +51,18 @@ describe('the check before the password', () => {
     expect(await new LoginCheckService(r, memory(), { emailMode: 'smtp' }).check('seller@trustbazaar.test')).toEqual({ ok: false, reason: 'domain' });
   });
 
+  it('FR-ACC-13 on a demonstration host that sends mail (DEMO_HOST) the reserved .test accounts can still sign in; without the switch they are looked up', async () => {
+    const { r, asked } = resolver({ 'trustbazaar.test': 'no', 'examle.com': 'no' });
+    expect(await new LoginCheckService(r, memory(), { emailMode: 'smtp', demoHost: true }).check('buyer@trustbazaar.test')).toEqual({ ok: true });
+    expect(asked).toEqual([]);
+    expect(await new LoginCheckService(r, memory(), { emailMode: 'smtp', demoHost: false }).check('buyer@trustbazaar.test')).toEqual({
+      ok: false,
+      reason: 'domain',
+    });
+    // only the reserved domain is exempt: a typo of a real one is still caught
+    expect(await new LoginCheckService(r, memory(), { emailMode: 'smtp', demoHost: true }).check('nihal@examle.com')).toEqual({ ok: false, reason: 'domain' });
+  });
+
   it('FR-ACC-13 a lookup that cannot be answered lets the sign-in go on, and is not kept', async () => {
     const { r, asked } = resolver({});
     const c = new LoginCheckService(r, memory());
