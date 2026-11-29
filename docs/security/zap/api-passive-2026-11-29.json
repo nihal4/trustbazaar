@@ -1,0 +1,2491 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.0",
+	"@generated": "Sun, 29 Nov 2026 05:17:22",
+	"created": "2026-11-29T05:17:22.675768919Z",
+	"insights":[
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:18080",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "2"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:18080",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "97"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:18080",
+			"key": "insight.endpoint.ctype.application/json",
+			"description": "Percentage of endpoints with content type application/json",
+			"statistic": "2"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:18080",
+			"key": "insight.endpoint.ctype.application/problem+json",
+			"description": "Percentage of endpoints with content type application/problem+json",
+			"statistic": "97"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:18080",
+			"key": "insight.endpoint.method.DELETE",
+			"description": "Percentage of endpoints with method DELETE",
+			"statistic": "4"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:18080",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "34"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:18080",
+			"key": "insight.endpoint.method.PATCH",
+			"description": "Percentage of endpoints with method PATCH",
+			"statistic": "2"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:18080",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "57"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:18080",
+			"key": "insight.endpoint.method.PUT",
+			"description": "Percentage of endpoints with method PUT",
+			"statistic": "2"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:18080",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "231"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "http://host.docker.internal:18080",
+			"@host": "host.docker.internal",
+			"@port": "18080",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "100000",
+					"alertRef": "100000-1",
+					"alert": "A Client Error response code was returned by the server",
+					"name": "A Client Error response code was returned by the server",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>A response code of 401 was returned by the server.</p><p>This may indicate that the application is failing to handle unexpected input correctly.</p><p>Raised by the 'Alert on HTTP Response Code Error' script</p>",
+					"instances":[ 
+						{
+							"id": "36",
+							"uri": "http://host.docker.internal:18080/api/v1/auth/sessions/id",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/auth\/sessions\/id",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "45",
+							"uri": "http://host.docker.internal:18080/api/v1/blocks/userId",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/blocks\/userId",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "74",
+							"uri": "http://host.docker.internal:18080/api/v1/listings/id/photos/pid",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/listings\/id\/photos\/pid",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "80",
+							"uri": "http://host.docker.internal:18080/api/v1/me/addresses/id",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/addresses\/id",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "88",
+							"uri": "http://host.docker.internal:18080/api/v1/me/mfa/totp",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/mfa\/totp ()({code,newPassword})",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "94",
+							"uri": "http://host.docker.internal:18080/api/v1/me/payment-method",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/payment-method",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "106",
+							"uri": "http://host.docker.internal:18080/api/v1/me/subscription",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/subscription",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "173",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/chat/detection-terms?term=term",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/chat\/detection-terms (term)",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "211",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/screening-terms/id",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/screening-terms\/id",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "215",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/users/id/sanctions",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/users\/id\/sanctions ()({reason,sanctionId})",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "2",
+							"uri": "http://host.docker.internal:18080/api/v1/admin/audit?action=action&actorId=actorId&before=before&from=from&limit=limit&objectId=objectId&to=to",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/admin\/audit (action,actorId,before,from,limit,objectId,to)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "3",
+							"uri": "http://host.docker.internal:18080/api/v1/admin/audit/verify",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/admin\/audit\/verify",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "4",
+							"uri": "http://host.docker.internal:18080/api/v1/admin/config",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/admin\/config",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "8",
+							"uri": "http://host.docker.internal:18080/api/v1/admin/config/versions",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/admin\/config\/versions",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "10",
+							"uri": "http://host.docker.internal:18080/api/v1/admin/fare-tables/current",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/admin\/fare-tables\/current",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "13",
+							"uri": "http://host.docker.internal:18080/api/v1/admin/meetup-points",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/admin\/meetup-points",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "16",
+							"uri": "http://host.docker.internal:18080/api/v1/admin/staff",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/admin\/staff",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "20",
+							"uri": "http://host.docker.internal:18080/api/v1/auctions/id/bids",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/auctions\/id\/bids",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "22",
+							"uri": "http://host.docker.internal:18080/api/v1/auctions/id/my-status",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/auctions\/id\/my-status",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "24",
+							"uri": "http://host.docker.internal:18080/api/v1/auctions/id/state",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/auctions\/id\/state",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "35",
+							"uri": "http://host.docker.internal:18080/api/v1/auth/sessions",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/auth\/sessions",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "46",
+							"uri": "http://host.docker.internal:18080/api/v1/callbacks/provider/attemptId",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/callbacks\/provider\/attemptId",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "48",
+							"uri": "http://host.docker.internal:18080/api/v1/disputes/id",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/disputes\/id",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "49",
+							"uri": "http://host.docker.internal:18080/api/v1/disputes/id/chat",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/disputes\/id\/chat",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "56",
+							"uri": "http://host.docker.internal:18080/api/v1/files/v/token",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/files\/v\/token",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "410",
+							"otherinfo": ""
+						},
+						{
+							"id": "58",
+							"uri": "http://host.docker.internal:18080/api/v1/kyc/liveness-challenge",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/kyc\/liveness-challenge",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "59",
+							"uri": "http://host.docker.internal:18080/api/v1/kyc/status",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/kyc\/status",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "61",
+							"uri": "http://host.docker.internal:18080/api/v1/listing-photos/key?size=full",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/listing-photos\/key (size)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "63",
+							"uri": "http://host.docker.internal:18080/api/v1/listings/id",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/listings\/id",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "68",
+							"uri": "http://host.docker.internal:18080/api/v1/listings/id/fulfilment-options?areaId=10&quantity=3",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/listings\/id\/fulfilment-options (areaId,quantity)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "70",
+							"uri": "http://host.docker.internal:18080/api/v1/listings/id/ownership",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/listings\/id\/ownership",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "77",
+							"uri": "http://host.docker.internal:18080/api/v1/me",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "78",
+							"uri": "http://host.docker.internal:18080/api/v1/me/addresses",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/addresses",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "82",
+							"uri": "http://host.docker.internal:18080/api/v1/me/data-export",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/data-export",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "85",
+							"uri": "http://host.docker.internal:18080/api/v1/me/listings?cursor=cursor&status=draft",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/listings (cursor,status)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "90",
+							"uri": "http://host.docker.internal:18080/api/v1/me/notification-preferences",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/notification-preferences",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "92",
+							"uri": "http://host.docker.internal:18080/api/v1/me/payment-method",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/payment-method",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "95",
+							"uri": "http://host.docker.internal:18080/api/v1/me/payout-account",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/payout-account",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "97",
+							"uri": "http://host.docker.internal:18080/api/v1/me/payouts?cursor=cursor",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/payouts (cursor)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "102",
+							"uri": "http://host.docker.internal:18080/api/v1/me/selling-terms",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/selling-terms",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "103",
+							"uri": "http://host.docker.internal:18080/api/v1/me/statements?cursor=cursor",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/statements (cursor)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "104",
+							"uri": "http://host.docker.internal:18080/api/v1/me/subscription",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/subscription",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "107",
+							"uri": "http://host.docker.internal:18080/api/v1/mock-courier",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/mock-courier",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "109",
+							"uri": "http://host.docker.internal:18080/api/v1/mock-provider/attemptId",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/mock-provider\/attemptId",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "111",
+							"uri": "http://host.docker.internal:18080/api/v1/notifications?cursor=cursor",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/notifications (cursor)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "113",
+							"uri": "http://host.docker.internal:18080/api/v1/orders?cursor=cursor&role=buyer&stage=orders",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders (cursor,role,stage)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "115",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "121",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/dispute-types",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/dispute-types",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "122",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/disputes",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/disputes",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "125",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/game",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/game",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "127",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/game/buyer-key",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/game\/buyer-key",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "131",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/game/sealed",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/game\/sealed",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "134",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/handover",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/handover",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "143",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/ratings",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/ratings",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "144",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/receipt",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/receipt",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "148",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/shipments",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/shipments",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "150",
+							"uri": "http://host.docker.internal:18080/api/v1/payments/return/provider",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/payments\/return\/provider",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "154",
+							"uri": "http://host.docker.internal:18080/api/v1/search?category=10&condition=new&cursor=cursor&itemKind=physical&lat=1.2&lng=1.2&maxKm=10&maxPrice=maxPrice&minPrice=minPrice&q=q&saleFormat=fixed_price&sort=relevance",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/search (category,condition,cursor,itemKind,lat,lng,maxKm,maxPrice,minPrice,q,saleFormat,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "155",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/approvals",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/approvals",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "159",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/auctions/id/maximums",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/auctions\/id\/maximums",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "169",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/cases/type/caseId/threads/id",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/cases\/type\/caseId\/threads\/id",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "171",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/chat/detection-terms",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/chat\/detection-terms",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "175",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/delivery/issues?cursor=cursor",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/delivery\/issues (cursor)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "177",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/dev-mailbox?to=to",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/dev-mailbox (to)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "179",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/disclosures/id",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/disclosures\/id",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "181",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/disputes/id/case-file",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/disputes\/id\/case-file",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "183",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/disputes/id/evidence-pack",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/disputes\/id\/evidence-pack",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "184",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/disputes/id/outcome-preview?itemRefund=itemRefund",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/disputes\/id\/outcome-preview (itemRefund)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "187",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/game/ownership-proofs",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/game\/ownership-proofs",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "189",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/game/ownership-proofs/id/screenshot",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/game\/ownership-proofs\/id\/screenshot",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "190",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/kyc/queue",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/kyc\/queue",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "191",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/kyc/submissions/id",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/kyc\/submissions\/id",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "195",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/listings/id",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/listings\/id",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "198",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/listings/review",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/listings\/review",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "199",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/me",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/me",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "200",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/orders/id/fulfilment-record?reason=reason",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/orders\/id\/fulfilment-record (reason)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "202",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/payments/revenue-log?cursor=cursor&from=from&to=to",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/payments\/revenue-log (cursor,from,to)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "204",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/payout-accounts/pending",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/payout-accounts\/pending",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "206",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/queues/queue",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/queues\/queue",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "209",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/screening-terms",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/screening-terms",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "216",
+							"uri": "http://host.docker.internal:18080/api/v1/threads?cursor=cursor",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/threads (cursor)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "219",
+							"uri": "http://host.docker.internal:18080/api/v1/threads/id/messages?after=10",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/threads\/id\/messages (after)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "222",
+							"uri": "http://host.docker.internal:18080/api/v1/users/id/ratings?cursor=cursor",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/users\/id\/ratings (cursor)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "223",
+							"uri": "http://host.docker.internal:18080/api/v1/users/id/trust",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/users\/id\/trust",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1",
+							"uri": "http://host.docker.internal:18080/api/v1/admin/areas/id",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/admin\/areas\/id ()({active,lat,lng,nameBn,nameEn,zone})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "12",
+							"uri": "http://host.docker.internal:18080/api/v1/admin/games/id",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/admin\/games\/id ()({active,codePlacement,name,platforms,publisherNote})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "15",
+							"uri": "http://host.docker.internal:18080/api/v1/admin/meetup-points/id",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/admin\/meetup-points\/id ()({active,district,guidance,kind,lat,lng,nameBn,nameEn})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "64",
+							"uri": "http://host.docker.internal:18080/api/v1/listings/id",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/listings\/id ()({area,categoryId,condition,description,fulfilmentOptions,noVisibleDefects,price,quantity,serial,sizeClass,title,weightClass})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "151",
+							"uri": "http://host.docker.internal:18080/api/v1/ratings/id",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/ratings\/id ()({stars,text})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "0",
+							"uri": "http://host.docker.internal:18080/api/v1/admin/areas",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/admin\/areas ()({active,district,lat,lng,nameBn,nameEn,zone})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "5",
+							"uri": "http://host.docker.internal:18080/api/v1/admin/config",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/admin\/config ()({changes,reason})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "6",
+							"uri": "http://host.docker.internal:18080/api/v1/admin/config/proposals",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/admin\/config\/proposals ()({changes,reason})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "7",
+							"uri": "http://host.docker.internal:18080/api/v1/admin/config/validate",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/admin\/config\/validate ()({changes})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "9",
+							"uri": "http://host.docker.internal:18080/api/v1/admin/fare-tables",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/admin\/fare-tables ()({effectiveFrom,rows,source})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "11",
+							"uri": "http://host.docker.internal:18080/api/v1/admin/games",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/admin\/games ()({codePlacement,name,platforms,publisherNote,slug})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "14",
+							"uri": "http://host.docker.internal:18080/api/v1/admin/meetup-points",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/admin\/meetup-points ()({active,district,guidance,kind,lat,lng,nameBn,nameEn})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "17",
+							"uri": "http://host.docker.internal:18080/api/v1/admin/staff",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/admin\/staff ()({displayName,email,phone,role})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "18",
+							"uri": "http://host.docker.internal:18080/api/v1/admin/staff/id/disable",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/admin\/staff\/id\/disable ()({reason})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "19",
+							"uri": "http://host.docker.internal:18080/api/v1/admin/staff/id/mfa-reset",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/admin\/staff\/id\/mfa-reset ()({reason})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "21",
+							"uri": "http://host.docker.internal:18080/api/v1/auctions/id/bids",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/auctions\/id\/bids ()({maximum})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "23",
+							"uri": "http://host.docker.internal:18080/api/v1/auctions/id/second-chance/oid/decision",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/auctions\/id\/second-chance\/oid\/decision ()({decision})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "25",
+							"uri": "http://host.docker.internal:18080/api/v1/auth/email/verify",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/auth\/email\/verify ()({token})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "26",
+							"uri": "http://host.docker.internal:18080/api/v1/auth/login-check",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/auth\/login-check ()({login})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "27",
+							"uri": "http://host.docker.internal:18080/api/v1/auth/password/change",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/auth\/password\/change ()({currentPassword,newPassword})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "28",
+							"uri": "http://host.docker.internal:18080/api/v1/auth/password/forgot",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/auth\/password\/forgot ()({login})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "29",
+							"uri": "http://host.docker.internal:18080/api/v1/auth/password/reset",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/auth\/password\/reset ()({code,mfaCode,newPassword,phone,token})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "30",
+							"uri": "http://host.docker.internal:18080/api/v1/auth/refresh",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/auth\/refresh",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "31",
+							"uri": "http://host.docker.internal:18080/api/v1/auth/register",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/auth\/register ()({displayName,email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "32",
+							"uri": "http://host.docker.internal:18080/api/v1/auth/register/complete",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/auth\/register\/complete ()({adultConfirmed,password,phone,privacyVersion,registrationId,termsVersion})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "33",
+							"uri": "http://host.docker.internal:18080/api/v1/auth/register/resend",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/auth\/register\/resend ()({registrationId})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "34",
+							"uri": "http://host.docker.internal:18080/api/v1/auth/register/verify",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/auth\/register\/verify ()({code,registrationId})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "37",
+							"uri": "http://host.docker.internal:18080/api/v1/auth/sessions/end-others",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/auth\/sessions\/end-others",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "38",
+							"uri": "http://host.docker.internal:18080/api/v1/auth/signin",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/auth\/signin ()({login,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "39",
+							"uri": "http://host.docker.internal:18080/api/v1/auth/signin/mfa",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/auth\/signin\/mfa ()({code,remember})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "40",
+							"uri": "http://host.docker.internal:18080/api/v1/auth/signin/mfa/resend",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/auth\/signin\/mfa\/resend",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "41",
+							"uri": "http://host.docker.internal:18080/api/v1/auth/signout",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/auth\/signout",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "42",
+							"uri": "http://host.docker.internal:18080/api/v1/auth/step-up/start",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/auth\/step-up\/start ()({action})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "43",
+							"uri": "http://host.docker.internal:18080/api/v1/auth/step-up/verify",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/auth\/step-up\/verify ()({action,code})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "44",
+							"uri": "http://host.docker.internal:18080/api/v1/blocks/userId",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/blocks\/userId",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "47",
+							"uri": "http://host.docker.internal:18080/api/v1/delivery/quotes",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/delivery\/quotes ()({addressId,listingId,quantity})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "50",
+							"uri": "http://host.docker.internal:18080/api/v1/disputes/id/chat/seen",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/disputes\/id\/chat\/seen",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "51",
+							"uri": "http://host.docker.internal:18080/api/v1/disputes/id/evidence",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/disputes\/id\/evidence",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "52",
+							"uri": "http://host.docker.internal:18080/api/v1/disputes/id/return-check",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/disputes\/id\/return-check ()({value})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "53",
+							"uri": "http://host.docker.internal:18080/api/v1/disputes/id/return-received",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/disputes\/id\/return-received",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "54",
+							"uri": "http://host.docker.internal:18080/api/v1/disputes/id/statements",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/disputes\/id\/statements ()({text})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "55",
+							"uri": "http://host.docker.internal:18080/api/v1/disputes/id/withdraw",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/disputes\/id\/withdraw",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "57",
+							"uri": "http://host.docker.internal:18080/api/v1/kyc/files/kind/view",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/kyc\/files\/kind\/view",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "60",
+							"uri": "http://host.docker.internal:18080/api/v1/kyc/submissions",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/kyc\/submissions ()({challengeId,dateOfBirth,docNumber,docType,fullName})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "62",
+							"uri": "http://host.docker.internal:18080/api/v1/listings",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/listings ()({area,categoryId,condition,description,fulfilmentOptions,itemKind,noVisibleDefects,price,quantity,saleFormat,serial,sizeClass,title,weightClass})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "65",
+							"uri": "http://host.docker.internal:18080/api/v1/listings/id/cancel",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/listings\/id\/cancel",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "66",
+							"uri": "http://host.docker.internal:18080/api/v1/listings/id/clarifications",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/listings\/id\/clarifications ()({body})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "67",
+							"uri": "http://host.docker.internal:18080/api/v1/listings/id/feature",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/listings\/id\/feature ()({hours,provider})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "71",
+							"uri": "http://host.docker.internal:18080/api/v1/listings/id/ownership-code",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/listings\/id\/ownership-code",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "72",
+							"uri": "http://host.docker.internal:18080/api/v1/listings/id/ownership-proof",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/listings\/id\/ownership-proof",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "73",
+							"uri": "http://host.docker.internal:18080/api/v1/listings/id/photos",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/listings\/id\/photos ()({showsDefects})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "75",
+							"uri": "http://host.docker.internal:18080/api/v1/listings/id/publish",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/listings\/id\/publish ()({duration,reservePrice,startPrice})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "76",
+							"uri": "http://host.docker.internal:18080/api/v1/listings/id/threads",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/listings\/id\/threads",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "79",
+							"uri": "http://host.docker.internal:18080/api/v1/me/addresses",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/addresses ()({areaId,contactName,kind,label,landmark,line1,line2})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "81",
+							"uri": "http://host.docker.internal:18080/api/v1/me/close",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/close",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "83",
+							"uri": "http://host.docker.internal:18080/api/v1/me/data-export",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/data-export",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "84",
+							"uri": "http://host.docker.internal:18080/api/v1/me/email/change",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/email\/change ()({email})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "86",
+							"uri": "http://host.docker.internal:18080/api/v1/me/mfa/recovery-codes",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/mfa\/recovery-codes",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "87",
+							"uri": "http://host.docker.internal:18080/api/v1/me/mfa/totp",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/mfa\/totp",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "89",
+							"uri": "http://host.docker.internal:18080/api/v1/me/mfa/totp/confirm",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/mfa\/totp\/confirm ()({code})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "96",
+							"uri": "http://host.docker.internal:18080/api/v1/me/payout-account",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/payout-account ()({accountName,accountNumber,bankName,branchName,kind,routingNumber,walletNumber})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "98",
+							"uri": "http://host.docker.internal:18080/api/v1/me/phone/change",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/phone\/change ()({phone})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "99",
+							"uri": "http://host.docker.internal:18080/api/v1/me/phone/change/verify",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/phone\/change\/verify ()({code})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "100",
+							"uri": "http://host.docker.internal:18080/api/v1/me/security/email-code/disable",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/security\/email-code\/disable",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "101",
+							"uri": "http://host.docker.internal:18080/api/v1/me/security/email-code/enable",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/security\/email-code\/enable",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "105",
+							"uri": "http://host.docker.internal:18080/api/v1/me/subscription",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/subscription ()({provider})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "108",
+							"uri": "http://host.docker.internal:18080/api/v1/mock-courier/consignments/c/advance",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/mock-courier\/consignments\/c\/advance ()({returnCharge,status})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "110",
+							"uri": "http://host.docker.internal:18080/api/v1/mock-provider/attemptId",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/mock-provider\/attemptId ()({outcome})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "112",
+							"uri": "http://host.docker.internal:18080/api/v1/notifications/read",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/notifications\/read ()({all,ids})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "114",
+							"uri": "http://host.docker.internal:18080/api/v1/orders",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders ()({fulfilment,listingId,quantity,quoteId})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "116",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/cancel",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/cancel ()({reason})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "117",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/cancellation-requests",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/cancellation-requests ()({reason})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "118",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/cancellation-requests/rid/decision",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/cancellation-requests\/rid\/decision ()({decision})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "119",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/confirm-receipt",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/confirm-receipt",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "120",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/device-check",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/device-check ()({value})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "123",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/disputes",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/disputes ()({description,type})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "126",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/game/acknowledge",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/game\/acknowledge ()({version})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "128",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/game/key",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/game\/key ()({publicKey})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "129",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/game/rekey",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/game\/rekey ()({publicKey})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "130",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/game/report-invalid",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/game\/report-invalid ()({description})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "132",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/game/sealed",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/game\/sealed ()({ciphertext,enc,keyVersion})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "133",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/game/takeover-steps/step",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/game\/takeover-steps\/step",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "135",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/handover-code",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/handover-code ()({code})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "136",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/handover-photos",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/handover-photos",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "137",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/meetup-proposals",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/meetup-proposals ()({meetAt,note,placeLat,placeLng,placeName,pointId})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "138",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/meetup-proposals/pid/accept",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/meetup-proposals\/pid\/accept",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "139",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/meetup-proposals/pid/decline",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/meetup-proposals\/pid\/decline",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "140",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/meetup-proposals/pid/withdraw",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/meetup-proposals\/pid\/withdraw",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "141",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/payments",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/payments ()({provider})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "142",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/rating",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/rating ()({stars,text})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "145",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/release-early",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/release-early",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "146",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/return/received",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/return\/received",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "149",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/terms-acceptances",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/terms-acceptances ()({kind,version})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "152",
+							"uri": "http://host.docker.internal:18080/api/v1/ratings/id/reply",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/ratings\/id\/reply ()({text})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "153",
+							"uri": "http://host.docker.internal:18080/api/v1/reports",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/reports ()({category,targetId,targetType,text})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "156",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/approvals/id/decision",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/approvals\/id\/decision ()({decision,note})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "157",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/auctions/id/cancel",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/auctions\/id\/cancel ()({reason})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "158",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/auctions/id/flags/flagId/review",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/auctions\/id\/flags\/flagId\/review ()({note})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "160",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/auth/mfa",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/auth\/mfa ()({code,remember})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "161",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/auth/mfa/enrol",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/auth\/mfa\/enrol ()({newPassword})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "162",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/auth/mfa/enrol/confirm",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/auth\/mfa\/enrol\/confirm ()({code,remember})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "163",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/auth/refresh",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/auth\/refresh",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "164",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/auth/signin",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/auth\/signin ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "165",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/auth/signout",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/auth\/signout",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "166",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/bids/bid/void",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/bids\/bid\/void ()({reason})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "167",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/blacklist",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/blacklist ()({reason,relatedOrderId,source,userId})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "168",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/blacklist/id/remove",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/blacklist\/id\/remove ()({reason})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "170",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/cases/type/id/claim",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/cases\/type\/id\/claim",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "172",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/chat/detection-terms",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/chat\/detection-terms ()({flag,term})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "174",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/conflicts",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/conflicts ()({reason,userId})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "176",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/delivery/issues/id/resolve",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/delivery\/issues\/id\/resolve ()({reason})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "178",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/disclosures",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/disclosures ()({authority,legalReference,notifyUser,scope,userId,withheldReason})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "180",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/disputes/id/buyer-finding",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/disputes\/id\/buyer-finding ()({finding,reason})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "182",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/disputes/id/decision",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/disputes\/id\/decision ()({decision,note})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "185",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/disputes/id/request-info",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/disputes\/id\/request-info ()({note})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "186",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/disputes/id/resolve-return",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/disputes\/id\/resolve-return ()({outcome,reason})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "188",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/game/ownership-proofs/id/review",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/game\/ownership-proofs\/id\/review ()({decision,liveCheck,reason})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "192",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/kyc/submissions/id/claim",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/kyc\/submissions\/id\/claim",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "193",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/kyc/submissions/id/decision",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/kyc\/submissions\/id\/decision ()({decision,note,reason})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "194",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/kyc/submissions/id/files/kind/view",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/kyc\/submissions\/id\/files\/kind\/view ()({reason})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "196",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/listings/id/remove",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/listings\/id\/remove ()({reason})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "197",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/listings/id/review",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/listings\/id\/review ()({decision,reason})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "201",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/orders/id/handover/unlock",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/orders\/id\/handover\/unlock ()({reason})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "203",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/payout-accounts/id/decision",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/payout-accounts\/id\/decision ()({decision,reason})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "205",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/payouts/id/release-hold",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/payouts\/id\/release-hold ()({reason})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "207",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/ratings/id/removal",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/ratings\/id\/removal ()({reason})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "208",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/reports/id/resolution",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/reports\/id\/resolution ()({outcome,resolution})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "210",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/screening-terms",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/screening-terms ()({severity,term})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "212",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/signals/id/review",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/signals\/id\/review ()({note,outcome})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "213",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/users/id/kyc/revoke",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/users\/id\/kyc\/revoke ()({reason})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "214",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/users/id/sanctions",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/users\/id\/sanctions ()({endsAt,fraud,kind,reason,related})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "217",
+							"uri": "http://host.docker.internal:18080/api/v1/threads/id/images",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/threads\/id\/images ()({caption,clientId})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "218",
+							"uri": "http://host.docker.internal:18080/api/v1/threads/id/marks",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/threads\/id\/marks ()({delivered,read})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "220",
+							"uri": "http://host.docker.internal:18080/api/v1/threads/id/messages",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/threads\/id\/messages ()({clientId,text})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "221",
+							"uri": "http://host.docker.internal:18080/api/v1/threads/id/reports",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/threads\/id\/reports ()({category,targetId,targetType,text})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "224",
+							"uri": "http://host.docker.internal:18080/api/v1/webhooks/courier/provider",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/webhooks\/courier\/provider",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "225",
+							"uri": "http://host.docker.internal:18080/api/v1/webhooks/stripe",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/webhooks\/stripe",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "69",
+							"uri": "http://host.docker.internal:18080/api/v1/listings/id/game-details",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/listings\/id\/game-details ()({contents,gameId,platform,playerId})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "91",
+							"uri": "http://host.docker.internal:18080/api/v1/me/notification-preferences",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/notification-preferences ()({emailTransactional,language})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "93",
+							"uri": "http://host.docker.internal:18080/api/v1/me/payment-method",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/me\/payment-method ()({brand,kind,last4})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "124",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/fulfilment",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/fulfilment ()({fulfilment,quoteId})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "147",
+							"uri": "http://host.docker.internal:18080/api/v1/orders/id/shipment/pickup-address",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/orders\/id\/shipment\/pickup-address ()({addressId})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						}
+					],
+					"count": "226",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "388",
+					"wascid": "20",
+					"sourceid": "57"
+				},
+				{
+					"pluginid": "10111",
+					"alertRef": "10111",
+					"alert": "Authentication Request Identified",
+					"name": "Authentication Request Identified",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>The given request has been identified as an authentication request. The 'Other Info' field contains a set of key=value lines which identify any relevant fields. If the request is in a context which has an Authentication Method set to \"Auto-Detect\" then this rule will change the authentication to match the request identified.</p>",
+					"instances":[ 
+						{
+							"id": "239",
+							"uri": "http://host.docker.internal:18080/api/v1/auth/signin",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/auth\/signin ()({login,password})",
+							"method": "POST",
+							"param": "login",
+							"attack": "",
+							"evidence": "password",
+							"otherinfo": "userParam=login\nuserValue=John Doe\npasswordParam=password"
+						},
+						{
+							"id": "240",
+							"uri": "http://host.docker.internal:18080/api/v1/staff/auth/signin",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/staff\/auth\/signin ()({email,password})",
+							"method": "POST",
+							"param": "email",
+							"attack": "",
+							"evidence": "password",
+							"otherinfo": "userParam=email\nuserValue=zaproxy@example.com\npasswordParam=password"
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>userParam=login</p><p>userValue=John Doe</p><p>passwordParam=password</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "60"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-1",
+					"alert": "Non-Storable Content",
+					"name": "Non-Storable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.</p>",
+					"instances":[ 
+						{
+							"id": "233",
+							"uri": "http://host.docker.internal:18080/api/v1/admin/audit/verify",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/admin\/audit\/verify",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "226",
+							"uri": "http://host.docker.internal:18080/api/v1/admin/config",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/admin\/config",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "228",
+							"uri": "http://host.docker.internal:18080/api/v1/admin/areas/id",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/admin\/areas\/id ()({active,lat,lng,nameBn,nameEn,zone})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "PATCH ",
+							"otherinfo": ""
+						},
+						{
+							"id": "229",
+							"uri": "http://host.docker.internal:18080/api/v1/admin/areas",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/admin\/areas ()({active,district,lat,lng,nameBn,nameEn,zone})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "227",
+							"uri": "http://host.docker.internal:18080/api/v1/admin/config",
+							"nodeName": "http:\/\/host.docker.internal:18080\/api\/v1\/admin\/config ()({changes,reason})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>The content may be marked as storable by ensuring that the following conditions are satisfied:</p><p>The request method must be understood by the cache and defined as being cacheable (\"GET\", \"HEAD\", and \"POST\" are currently defined as cacheable)</p><p>The response status code must be understood by the cache (one of the 1XX, 2XX, 3XX, 4XX, or 5XX response classes are generally understood)</p><p>The \"no-store\" cache directive must not appear in the request or response header fields</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"private\" response directive must not appear in the response</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"Authorization\" header field must not appear in the request, unless the response explicitly allows it (using one of the \"must-revalidate\", \"public\", or \"s-maxage\" Cache-Control response directives)</p><p>In addition to the conditions above, at least one of the following conditions must also be satisfied by the response:</p><p>It must contain an \"Expires\" header field</p><p>It must contain a \"max-age\" response directive</p><p>For \"shared\" caches such as \"proxy\" caches, it must contain a \"s-maxage\" response directive</p><p>It must contain a \"Cache Control Extension\" that allows it to be cached</p><p>It must have a status code that is defined as cacheable by default (200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "9"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}
