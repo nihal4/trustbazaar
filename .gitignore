@@ -42,3 +42,7 @@ storybook-static/
 # the reference load test (U9-03): its seed data holds session tokens, and its raw k6 output is large
 loadtest/fixtures.json
 loadtest/results/
+
+# local encrypted backups and their key (U9-05)
+backups/
+*.backup.key

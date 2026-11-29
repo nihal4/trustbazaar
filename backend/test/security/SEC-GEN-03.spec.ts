@@ -6,7 +6,7 @@ import { join } from 'path';
 // reference tests. A to-do is not a test: the few still waiting for their task are listed here with it, and must leave
 // this list when their test is written.
 const ROOT = join(__dirname, '..', '..', '..');
-const PENDING: Record<string, string> = { 'SEC-DAT-06': 'U9-05, backup and restore rehearsal' };
+const PENDING: Record<string, string> = {};
 
 const walk = (d: string): string[] =>
   readdirSync(d).flatMap((n) => {
