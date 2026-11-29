@@ -67,6 +67,10 @@ Daily encrypted backups of the database and the file volumes, and a restore that
 - **Rehearse it before each release:** `sh scripts/backup/restore_rehearsal.sh` (about 5 minutes) builds a separate copy of the system, fills it with the demonstration data, backs it up, destroys it, restores it and compares every table and file.
 - **Not in the demonstration setup:** continuous WAL archiving (the production target of a 15-minute recovery point). With nightly backups the recovery point is up to 24 hours, which the record states.
 
+## Monitoring and alerts
+
+The optional `monitor` container (`docker-compose.monitor.yml`) watches the website, the application and the alert events of SEC-LOG-05, mails the team (`ALERT_EMAIL`) and publishes a status page. What it checks, its settings, its limits and its drill are in [`docs/security/monitoring.md`](docs/security/monitoring.md). An alert mail is the start of the incident procedure above.
+
 ## Incident drill
 
 Before the demonstration the team goes once through the incident procedure with an invented case (for example "a staff password was posted in a chat"), with each person in their role, and writes the date and what was unclear below.

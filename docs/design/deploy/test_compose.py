@@ -93,6 +93,22 @@ required = sorted(set(re.findall(r'\$\{([A-Z0-9_]+):\?', (dep / 'docker-compose.
 check('prod.env.example lists every value production requires', not [k for k in required if k not in keys],
       str([k for k in required if k not in keys]))
 
+# ---------------------------------------------------------------- monitoring overlay (U9-11)
+mon_cmd = ['docker', 'compose', '-f', str(root / 'docker-compose.yml'), '-f', str(root / 'docker-compose.monitor.yml'), '--project-directory', str(root)]
+rc, mon, err = render(mon_cmd)
+check('the monitoring overlay renders on the root Compose file (U9-11)', rc == 0, err[:200])
+if mon:
+    m = mon['services'].get('monitor', {})
+    check('the overlay adds one container and the base keeps its four (NFR-MNT-01)',
+          sorted(n for n in mon['services'] if n != 'monitor' and mon['services'][n].get('restart') != 'no') == ['backend', 'postgres', 'redis', 'web'])
+    check('the monitor is read-only, drops every capability and cannot gain privileges (SEC-INF-01)',
+          m.get('read_only') is True and m.get('cap_drop') == ['ALL'] and 'no-new-privileges:true' in m.get('security_opt', []))
+    check('the monitor is on the edge network only: it cannot reach PostgreSQL or Redis (SEC-INF-02)', list(m.get('networks', {})) == ['edge'], str(m.get('networks')))
+    p = m.get('ports', [])
+    check('its status page is published on the loopback interface only, for the TLS front', len(p) == 1 and p[0].get('host_ip') == '127.0.0.1' and p[0].get('target') == 8081, str(p))
+    check('it runs the backend image with the monitor entry, as the non-root user of the image', m.get('image', '').startswith('trustbazaar/backend:') and m.get('command') == ['node', 'dist/monitor/monitor.js'] and not m.get('user'))
+    check('it holds no secret by default (the SMTP account is optional)', 'dev-only-' not in json.dumps(m.get('environment', {})))
+
 # ---------------------------------------------------------------- Dockerfiles
 for name in ('backend.Dockerfile', 'web.Dockerfile'):
     t = (dep / name).read_text()

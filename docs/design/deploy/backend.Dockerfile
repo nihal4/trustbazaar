@@ -23,7 +23,8 @@ RUN apk upgrade --no-cache \
  && rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /opt/yarn* /usr/local/bin/yarn /usr/local/bin/yarnpkg
 RUN addgroup -S -g 10001 tb && adduser -S -D -H -u 10001 -G tb tb \
  && mkdir -p /srv/files/kyc /srv/files/listings /srv/files/proofs /srv/files/chat /srv/files/evidence /srv/files/exports \
- && chown -R tb:tb /srv/files && chmod -R 0700 /srv/files
+ && chown -R tb:tb /srv/files && chmod -R 0700 /srv/files\
+ && mkdir -p /var/lib/monitor && chown tb:tb /var/lib/monitor && chmod 0700 /var/lib/monitor   # the monitor's state (U9-11, docker-compose.monitor.yml)
 COPY --from=build /app/package.json ./package.json
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist

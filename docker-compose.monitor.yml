@@ -1,0 +1,45 @@
+# Monitoring (U9-11; NFR-OBS-01, NFR-OBS-03, SEC-LOG-05). An optional overlay, so that the base system keeps its four containers (NFR-MNT-01):
+#   docker compose -f docker-compose.yml -f docker-compose.monitor.yml up -d
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml -f docker-compose.monitor.yml --env-file prod.env up -d
+# One more container from the backend's own image (`node dist/monitor/monitor.js`). Every 30 seconds it checks the website, the application
+# and its metrics, applies the alert rules, mails the team (ALERT_EMAIL, through the same SMTP account as the application's mail) and serves a
+# public status page on 127.0.0.1:${TB_STATUS_PORT:-8081} (route a hostname of the TLS front to it, e.g. status.example.com). It talks to no outside service.
+#   MONITOR_EMAIL_MODE=smtp  SMTP_URL  EMAIL_FROM  ALERT_EMAIL=a@example.com,b@example.com   for alerts by e-mail; otherwise alerts go to its log
+#   MONITOR_SITE=https://status.example.com   the address of the status page, written in the alert mails
+#   MONITOR_INTERVAL_MS=30000   the time between two looks
+services:
+  monitor:
+    image: trustbazaar/backend:${TB_VERSION:-dev}
+    build: { context: ./backend, dockerfile: ../docs/design/deploy/backend.Dockerfile }
+    command: ["node", "dist/monitor/monitor.js"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    logging:
+      driver: local
+      options: { max-size: "50m", max-file: "5" }
+    environment:
+      EMAIL_MODE: ${MONITOR_EMAIL_MODE:-log}
+      SMTP_URL: ${SMTP_URL:-}
+      EMAIL_FROM: ${EMAIL_FROM:-alerts@localhost}
+      ALERT_EMAIL: ${ALERT_EMAIL:-}
+      MONITOR_SITE: ${MONITOR_SITE:-}
+      MONITOR_INTERVAL_MS: ${MONITOR_INTERVAL_MS:-30000}
+    volumes:
+      - monitor_data:/var/lib/monitor
+    tmpfs: ["/tmp"]
+    networks: [edge]                                  # it reaches the web container and the backend (and its metrics port), never PostgreSQL or Redis
+    ports: ["127.0.0.1:${TB_STATUS_PORT:-8081}:8081"]
+    stop_grace_period: 10s
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8081/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    depends_on:
+      backend: { condition: service_started }
+      web: { condition: service_started }
+
+volumes:
+  monitor_data: {}
