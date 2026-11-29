@@ -91,7 +91,7 @@ export class RegistrationService {
     const refusal = checkPassword(input.password, { mfa: false, context: { displayName, email } });
     if (refusal) throw new Problem('password-rejected', { errors: [{ field: 'password', reason: refusal }] });
 
-    await this.otp.countSend(`email:${email}`);
+    await this.otp.countSend('registration', `email:${email}`);
     const cp05 = await this.otp.cp05();
     const passwordHash = await this.passwords.hash(input.password);
     const now = this.clock.now();
@@ -121,7 +121,7 @@ export class RegistrationService {
   async resend(registrationId: string): Promise<RegistrationStarted> {
     const p = await this.load(registrationId);
     if (!p || p.verified) throw new Problem('not-found');
-    await this.otp.countSend(`email:${p.email}`);
+    await this.otp.countSend('registration', `email:${p.email}`);
     const cp05 = await this.otp.cp05();
     const now = this.clock.now();
     const code = generateOtp();

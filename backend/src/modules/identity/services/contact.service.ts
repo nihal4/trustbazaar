@@ -101,7 +101,7 @@ export class ContactService {
     if (!phone) throw new Problem('validation-failed', { errors: [{ field: 'phone', reason: 'not-bangladeshi-mobile' }] });
     const [me] = await this.db.query(`SELECT phone_e164 FROM identity.users WHERE id = $1`, [userId]);
     if (me?.phone_e164 === phone) throw new Problem('validation-failed', { errors: [{ field: 'phone', reason: 'unchanged' }] });
-    await this.otp.countSend(phone);
+    await this.otp.countSend('contact_change_phone', phone);
     const [taken] = await this.db.query(`SELECT 1 FROM identity.users WHERE phone_e164 = $1 AND account_status <> 'closed'`, [phone]);
     const code = generateOtp();
     const cp05 = await this.otp.cp05();
