@@ -1,0 +1,20 @@
+# The Compose system of the reference load test (U9-03, NFR-PERF-01), beside the development system: its own project name and web port (scripts/loadtest.sh).
+# It publishes three more ports, on the loopback interface only, because the load generator and the seed run on the host:
+#   - PostgreSQL and Redis, for the seed (accounts, sessions, the catalogue) and for the check of the correctness guarantees afterwards;
+#   - the backend itself, because the clients of a real deployment have addresses of their own and the per-address limits (CP-35) count them apart: the web
+#     container's nginx would show every client as the one load generator. Through the backend directly a client sends its own X-Forwarded-For (`trust proxy` 1).
+# Never used in production: docker-compose.prod.yml does not include this file.
+#   - Docker publishes no port of a container that is only on an `internal` network (the `data` network of the real system, SEC-INF-02), so PostgreSQL and Redis
+#     also join an ordinary network here.
+services:
+  postgres:
+    networks: [data, load]
+    ports: ["127.0.0.1:${TB_LOAD_PG_PORT:-55440}:5432"]
+  redis:
+    networks: [data, load]
+    ports: ["127.0.0.1:${TB_LOAD_REDIS_PORT:-56440}:6379"]
+  backend:
+    ports: ["127.0.0.1:${TB_LOAD_API_PORT:-13000}:3000"]
+
+networks:
+  load: {}
