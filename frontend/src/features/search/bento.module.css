@@ -134,7 +134,7 @@
   border-top: 1px solid var(--tb-line);
 }
 .bids li:first-child b {
-  color: var(--tb-protect);
+  color: var(--tb-accent); /* the leading bid is the hot figure, not green: green is held or verified money (U10-33) */
 }
 .bids b {
   font-family: var(--tb-font);

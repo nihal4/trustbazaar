@@ -184,6 +184,7 @@ function CloseAccount({ t, lang }: { t: T; lang: Lang }) {
           id="close-account"
           title={t('close.title')}
           busy={close.isPending}
+          danger
           confirmLabel={t('close.confirm_button')}
           cancelLabel={t('close.keep')}
           onConfirm={() => close.mutate()}

@@ -5,10 +5,11 @@
      at least 4.5:1 on paper, sheet and surface; control borders and the focus ring at least 3:1. */
   --tb-bg: #fff;
   --tb-sheet: #fff;
+  --tb-scrim: rgb(5 9 8 / 0.55); /* behind a popup or the payment sheet: dimmed, never blurred (U10-33) */
   --tb-surface: #f3f5f8;
   --tb-text: #0f1720;
   --tb-muted: #5a6472;
-  --tb-border: #8590a0;
+  --tb-border: #7d8898; /* 3.6:1 on white and 3.3:1 on the surface: a control's edge needs 3:1 (U10-33) */
   --tb-line: #e2e6ec;
   --tb-accent: #0f1720;
   --tb-accent-text: #fff;
@@ -131,6 +132,7 @@
   color-scheme: dark;
   --tb-bg: #0a1110;
   --tb-sheet: #101a19;
+  --tb-scrim: rgb(5 9 8 / 0.78);
   --tb-surface: #16221f;
   --tb-text: #f1f5f3;
   --tb-muted: #a2b5b0;
@@ -290,6 +292,32 @@ html {
 }
 html:has([class*='bidBar']) {
   scroll-padding-bottom: calc(var(--bar-h, 0px) + 1rem);
+}
+
+/* the clear (x) of a search field: an owned control, the theme's own text colour, 44 px, vermilion on hover; the native glyph is 16 px and inverts to nothing on one theme (U10-33) */
+input[type='search']::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  margin: 0 -8px 0 0;
+  background: var(--tb-text);
+  opacity: 1; /* the browser hides it until the field is hovered: it is always there while there is text */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 3l10 10M13 3L3 13' stroke='black' stroke-width='1.6' fill='none'/%3E%3C/svg%3E")
+    center / 14px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 3l10 10M13 3L3 13' stroke='black' stroke-width='1.6' fill='none'/%3E%3C/svg%3E")
+    center / 14px no-repeat;
+  cursor: pointer;
+}
+input[type='search']::-webkit-search-cancel-button:hover,
+input[type='search']::-webkit-search-cancel-button:focus-visible {
+  background: var(--tb-hot);
+}
+
+/* the Bangla face rule (DESIGN.md): headings drop to weight 500 with no tracking, on every page (U10-33) */
+:root:lang(bn) :is(h1, h2) {
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
 /* lines break in a considered way: headings balance their lines; paragraphs avoid a lone last word */

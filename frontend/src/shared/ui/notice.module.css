@@ -1,10 +1,10 @@
-/* A notice (Notice.tsx). */
+/* A notice (Notice.tsx): a ruled band, not a box: a line above and below, no fill and no side stripe (the ruled grid rule; U10-33). The words carry the state. */
 .notice {
   display: grid;
   gap: var(--tb-space-1);
-  padding: var(--tb-space-3-5) var(--tb-space-4);
-  border: 1px solid var(--tb-line);
-  border-left: 3px solid var(--tb-border);
+  padding: var(--tb-space-3-5) 0;
+  border: 0;
+  border-block: 1px solid var(--tb-line);
   font-size: var(--tb-text-md);
 }
 .title {
@@ -12,16 +12,14 @@
   font-size: inherit;
   font-weight: 600;
 }
+/* a saved setting is not held or verified money, so success is not Protect Green */
 .success {
-  border-left-color: var(--tb-success);
-  background: var(--tb-protect-soft);
+  border-block-color: var(--tb-border);
 }
 .warning {
-  border-left-color: var(--tb-warning-border);
-  background: var(--tb-warning-bg);
+  border-block-color: var(--tb-warning-border);
 }
 .error {
-  border-left-color: var(--tb-error);
-  background: var(--tb-error-bg);
+  border-block-color: var(--tb-error);
   color: var(--tb-error-text);
 }

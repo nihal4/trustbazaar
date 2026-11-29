@@ -20,7 +20,7 @@ the two design skills' real tools:
 
 Changed on 2026-11-25 at the user's request ("change the logo and the colour combination, keep the structure"): the ink-and-mint
 pairing was replaced by ink-navy and vermilion. White `#FFFFFF`, surface `#F3F5F8`, ink `#0F1720` (text and every action),
-muted `#5A6472`, control border `#8590A0`, line `#E2E6EC`, peach `#FFE1D2` (soft tint: the promise bar, the payment card, the
+muted `#5A6472`, control border `#7D8898` (was `#8590A0`; 3:1 or more on white and on the surface, from U10-33), line `#E2E6EC`, peach `#FFE1D2` (soft tint: the promise bar, the payment card, the
 hero ground), vermilion `#FF6B35` (the vivid highlight on ink and as a fill with ink text; never as text on white),
 protected-money green `#0B6B3F` (text only), error `#B42318`. Radius 10 px controls, 16 px panels, 8 px chips. The logo is a
 shopping bag whose handle is a padlock's shackle on an ink tile, with the wordmark in two weights. Contrast pairs are checked
