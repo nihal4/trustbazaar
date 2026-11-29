@@ -26,6 +26,7 @@ const KNOWN_FIELDS = new Set([
   'use-the-ownership-review',
   'underage',
   'out-of-range',
+  'not-in-this-state',
 ]);
 export function staffError(e: unknown, t: T, lang: Lang): string {
   const name = problemName(e);

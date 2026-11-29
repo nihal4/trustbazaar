@@ -210,6 +210,30 @@ describe('a dispute', () => {
   });
 });
 
+describe('a dispute the seller has not answered yet', () => {
+  it('FR-DSP-04 FR-DSP-06 while the seller may still answer, the console says when he may, and offers no decision that the server would refuse', async () => {
+    const waiting = caseFile();
+    waiting.dispute.status = 'open';
+    waiting.dispute.sellerDueAt = iso(30 * HOUR);
+    const be = backend({ [`GET /staff/disputes/${ID}/case-file`]: json(200, waiting) });
+    open(`/staff/disputes/${ID}`, be);
+    expect(await screen.findByText(/^The seller has not answered yet and may answer until /)).toBeTruthy();
+    expect(screen.queryByLabelText('Refund the buyer in full')).toBeNull(); // no decision form to be refused
+    cleanup();
+    open(
+      `/staff/disputes/${ID}`,
+      backend({
+        [`GET /staff/disputes/${ID}/case-file`]: json(200, caseFile()),
+        [`POST /staff/disputes/${ID}/decision`]: problem(400, 'validation-failed', { errors: [{ field: 'dispute', reason: 'not-in-this-state' }] }),
+      }),
+    );
+    const decide = (await screen.findByRole('heading', { name: 'Decide the dispute' })).closest('form') as HTMLElement;
+    fireEvent.click(within(decide).getByLabelText('Refund the buyer in full'));
+    await act(decide, 'The item never arrived and the courier confirms it was lost.', 'Decide');
+    expect(await screen.findByText(/^This cannot be done while the case is in its present state/)).toBeTruthy(); // in words, not "something went wrong"
+  });
+});
+
 describe('KYC', () => {
   it("SEC-ACC-06 FR-KYC-06 an image opens only with a reason, by an expiring link; a rejection names its reason and carries the operator's", async () => {
     const be = backend({

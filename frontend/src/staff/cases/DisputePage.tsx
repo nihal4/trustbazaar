@@ -53,6 +53,8 @@ function CaseBody({ f, t, lang }: { f: CaseFile; t: T; lang: Lang }) {
   };
   const d = f.dispute;
   const open = d.status !== 'decided' && d.status !== 'withdrawn' && d.status !== 'closed';
+  // the server decides a dispute only in review, after the seller has answered or his time is over (FR-DSP-04): before that the form would only be refused
+  const waiting = d.status === 'open' || d.status === 'awaiting_seller';
   return (
     <>
       <section className={styles.panel} aria-labelledby="dispute-facts">
@@ -132,7 +134,17 @@ function CaseBody({ f, t, lang }: { f: CaseFile; t: T; lang: Lang }) {
 
       {f.returnCheck && <ReturnPanel f={f} rc={f.returnCheck} t={t} lang={lang} />}
       {open && d.status !== 'awaiting_return' && <RequestInfo id={d.id} t={t} lang={lang} />}
-      {open && d.status !== 'awaiting_return' && <Decide f={f} t={t} lang={lang} />}
+      {open && d.status !== 'awaiting_return' && !waiting && <Decide f={f} t={t} lang={lang} />}
+      {open && waiting && (
+        <section className={styles.panel} aria-labelledby="dispute-wait">
+          <h2 id="dispute-wait">{t('staff.dispute.decide_title')}</h2>
+          <p role="status">
+            {t(d.status === 'open' || !d.infoDueAt ? 'staff.dispute.wait_seller' : 'staff.dispute.wait_info', {
+              when: formatDeadline(Date.parse(d.status === 'open' || !d.infoDueAt ? d.sellerDueAt : d.infoDueAt), now, lang),
+            })}
+          </p>
+        </section>
+      )}
       <EvidencePack id={d.id} t={t} lang={lang} />
     </>
   );
