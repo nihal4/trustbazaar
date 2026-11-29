@@ -53,13 +53,13 @@ export function Component() {
     staleTime: FRESHNESS.reference,
   });
   const newest = useQuery({
-    queryKey: ['search', 'sort=newest'],
+    queryKey: ['home', 'newest'], // not under 'search': the search page keeps an infinite query there, and one cache entry cannot have two shapes (U9-10)
     queryFn: ({ signal }) => api.get('/search?sort=newest', { signal }) as Promise<SearchPage>,
     staleTime: FRESHNESS.search,
     retry: false,
   });
   const auctions = useQuery({
-    queryKey: ['search', 'saleFormat=auction&sort=ending_soon'],
+    queryKey: ['home', 'ending-soon'],
     queryFn: ({ signal }) => api.get('/search?saleFormat=auction&sort=ending_soon', { signal }) as Promise<SearchPage>,
     staleTime: FRESHNESS.search,
     retry: false,
