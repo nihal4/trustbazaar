@@ -1,7 +1,7 @@
 #!/bin/sh
 # U9-05 (NFR-REL-05, SEC-DAT-06): the restore rehearsal. On a separate copy of the system (its own Compose project, volumes
 # and port, so a running development system is not touched):
-#   1. start it and fill it with the demonstration data through the real API (demo-seed.js);
+#   1. start it and fill it with the demonstration data through the real API (scripts/demo/seed.sh);
 #   2. take an encrypted backup with backup.sh and note every table's row count and every file's checksum;
 #   3. destroy the copy with its volumes (docker compose down -v) and start a new empty one;
 #   4. restore the backup with restore.sh and check: the same rows in every table, the same files, the integration
@@ -25,13 +25,13 @@ filesums() { docker compose run --rm --no-deps -T --entrypoint sh backend -c 'cd
 echo "== 1. start a copy and fill it with the demonstration data"
 docker compose down -v >/dev/null 2>&1 || true
 docker compose up --build -d --wait --wait-timeout "${WAIT_TIMEOUT:-420}" >/dev/null
-docker compose exec -T backend node - < demo-seed.js >/dev/null || fail "demo-seed.js stopped"
+sh scripts/demo/seed.sh >/dev/null 2>&1 || fail "the demonstration seed (scripts/demo/seed.sh) stopped"
 # the application's background jobs keep writing notifications; stop it so that the counts and the backup are of the same state
 docker compose stop backend web >/dev/null
 before=$(counts); sums_before=$(filesums)
 rows=$(echo "$before" | tr ' ' '\n' | awk -F= '{s+=$2} END {print s}')
 nfiles=$(echo "$sums_before" | grep -c . || true)
-[ "$rows" -gt 100 ] || fail "only $rows rows after the seed"
+[ "$rows" -gt 1000 ] || fail "only $rows rows after the seed"
 ok "the copy holds $rows rows and $nfiles files"
 
 echo "== 2. encrypted backup"

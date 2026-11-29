@@ -46,3 +46,7 @@ loadtest/results/
 # local encrypted backups and their key (U9-05)
 backups/
 *.backup.key
+
+# demonstration guide with passwords and its secret (U9-09)
+demo-guide.local.md
+.demo-secret
