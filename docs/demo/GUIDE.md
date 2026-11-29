@@ -34,5 +34,6 @@ The accounts, their passwords and the links to each scenario are in the tables a
 ## Before you start the tour
 
 - Auctions that "end in minutes" end about nine minutes after the data was made. To renew them, the owner runs `sh scripts/demo/seed.sh` again shortly before the demonstration (it keeps everything that exists and renews only those clocks).
+- The three orders "reserved, waiting for payment" are held for 15 minutes only (the checkout hold, CP-13) and are then cancelled with "The payment was not made in time". Run the seed shortly before you show that step, which makes new ones; or buy an item with **Buy now** on the spot, which always works.
 - A one-time code is asked of a new device only for accounts that did not come with this data; the demonstration accounts sign in with the password alone. If you register a new account, the system sends a real e-mail, so use an address you can read.
 - Use two windows (one private) to be the buyer and the seller at once.

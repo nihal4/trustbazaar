@@ -337,7 +337,8 @@ async function staffSignIn(st) {
   const find = async (buyer, l) => (await q(`SELECT id, status FROM orders.orders WHERE buyer_id = $1 AND listing_id = $2 ORDER BY created_at DESC LIMIT 1`, [by[buyer].id, l.id]))[0];
   const ensureOrder = async (buyer, l, body, mode) => {
     const found = await find(buyer, l);
-    if (found) return { id: found.id, fresh: false };
+    // an order waiting for payment is kept for the 15 minutes of the checkout hold (CP-13) and then cancelled: a new run makes a new one, so the step "pay it" can be shown again
+    if (found && !(mode === 'pending' && found.status === 'cancelled')) return { id: found.id, fresh: false };
     const order = await sessions[buyer].call('POST', '/orders', { listingId: l.id, quantity: 1, ...body }, { 'idempotency-key': randomUUID() });
     if (mode === 'paid') await pay(sessions[buyer], order.id);
     return { id: order.id, fresh: true };
@@ -425,7 +426,7 @@ async function staffSignIn(st) {
     const ids = [];
     for (const [b, t, stars, text, reply] of rows) ids.push(await released(b, T(t), stars, text, reply));
     scen('Nadia Islam', 'finished: money released to the seller, rated 5 stars with a reply', ids[0]);
-    scen('Mahbub Khan', 'the same order as the seller: the rating and his reply', ids[0]);
+    scen('Karim Hossain', 'the same order as the seller: the rating and his reply', ids[0]);
     return 'money released, ratings written';
   });
   await step('an order cancelled by the seller after payment (full refund)', async () => {

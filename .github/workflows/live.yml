@@ -1,0 +1,30 @@
+# The live tests (U9-12): the read-only suite of frontend/e2e/live against the demonstration site, every night and on demand.
+# It buys nothing and writes nothing (the journeys that do are run by hand on a copy: see docs/demo/DEPLOYMENT.md).
+# Needs the repository secret DEMO_GUIDE_MD (the text of the seed's guide, which holds the demonstration accounts) and, to test another address,
+# the repository variable LIVE_URL. A failure keeps the report for a week and GitHub e-mails the person who last changed this schedule.
+name: live
+on:
+  schedule: [{ cron: "30 21 * * *" }]        # 21:30 UTC = 03:30 in Dhaka
+  workflow_dispatch:
+permissions: { contents: read }
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    container: mcr.microsoft.com/playwright:v1.63.0-noble   # the version of @playwright/test
+    defaults: { run: { working-directory: frontend } }
+    env:
+      LIVE_URL: ${{ vars.LIVE_URL || 'https://trustbaazer.n4server.bid' }}
+      DEMO_GUIDE_MD: ${{ secrets.DEMO_GUIDE_MD }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+      - name: The guide of the demonstration accounts, from the secret
+        run: |
+          test -n "$DEMO_GUIDE_MD" || { echo "the secret DEMO_GUIDE_MD is not set"; exit 1; }
+          printf '%s\n' "$DEMO_GUIDE_MD" > ../demo-guide.local.md
+      - run: npm ci
+      - run: npx playwright test -c e2e/live/live.config.ts smoke
+      - name: The report of a failed run
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2
+        with: { name: live-report, path: "frontend/e2e/live/live-report\nfrontend/e2e/live/live-results", if-no-files-found: ignore, retention-days: 7 }

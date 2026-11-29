@@ -43,3 +43,12 @@ ssh nihal@192.168.10.20 'cd ~/trustbazaar && export COMPOSE_FILE=docker-compose.
 - Database and Redis passwords must be URL-safe (hex): they sit inside connection URLs, and a password with `/`, `+` or `=` makes the migration fail with "Invalid URL". Use `openssl rand -hex 32` for them.
 - If the PC loses power, Docker and the tunnel start again on boot (`restart` policy and systemd); the site is down meanwhile.
 - Setup used a temporary passwordless-sudo file `/etc/sudoers.d/90-tb-setup`; remove it when setup is finished (`sudo rm /etc/sudoers.d/90-tb-setup`).
+
+## Tests of the running system (U9-12)
+
+`frontend/e2e/live/` drives the real screens over the web with Playwright. It reads the accounts from the seed's guide (`demo-guide*.local.md`, never in git), so nothing secret is in the code.
+
+- **Read-only suite** (`smoke`): home page, search and listing in English and Bangla, sign-in by phone and by e-mail, buyer, seller and unverified member clicking around, every order and listing of the guide as the person it is written for, the staff console, a phone in Bangla. It changes nothing, so it is safe on the demonstration site. GitHub runs it every night at 03:30 Dhaka time (`.github/workflows/live.yml`, needs the repository secret `DEMO_GUIDE_MD`: the text of `demo-guide.local.md`). By hand, from the Mac, with no Docker:
+  `cd frontend && LIVE_URL=https://trustbaazer.n4server.bid npx playwright test -c e2e/live/live.config.ts smoke`
+- **Journeys** (`journeys`, `LIVE_MUTATE=1`): pay, hand over, release, rate, dispute, two-operator decision, approval, outbid, identity check. They change the data, so they run on a **copy** of the system: a second Compose project on the host (`COMPOSE_PROJECT_NAME=tbtest`, its own port, a second tunnel route), seeded with its own guide. Reset it with `docker compose down -v`, start it and seed it again before each run.
+  `DEMO_GUIDE=../demo-guide.test.local.md LIVE_URL=https://<the copy> LIVE_MUTATE=1 npx playwright test -c e2e/live/live.config.ts journeys`

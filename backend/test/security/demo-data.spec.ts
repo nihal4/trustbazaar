@@ -71,7 +71,7 @@ describe('the demonstration data', () => {
       expect(text).not.toMatch(/\b[a-hj-km-np-z2-9]{4}-[a-hj-km-np-z2-9]{4}-[a-hj-km-np-z2-9]{4}-[a-hj-km-np-z2-9]{4}\b/); // a password in the seed's own format
     }
     const ignore = read('.gitignore');
-    expect(ignore).toMatch(/^demo-guide\.local\.md$/m);
+    expect(ignore).toMatch(/^demo-guide\*?\.local\.md$/m); // the pattern demo-guide*.local.md also covers the guides of a test copy
     expect(ignore).toMatch(/^\.demo-secret$/m);
     expect(existsSync(join(ROOT, 'trustbazaar-demo-credentials.txt'))).toBe(false);
     expect(existsSync(join(ROOT, 'demo-seed.js'))).toBe(false);

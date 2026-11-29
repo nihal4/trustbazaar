@@ -6,3 +6,5 @@ package-lock.json
 *.md
 public
 src/messages
+e2e/live/live-report/
+e2e/live/live-results/

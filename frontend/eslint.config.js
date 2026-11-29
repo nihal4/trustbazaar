@@ -59,7 +59,7 @@ const restrict = (...patterns) => ['error', { patterns }];
 
 export default tseslint.config(
   // src/lib holds the Unit 8 reference modules, copied unchanged and tested by the reference-browser job.
-  { ignores: ['dist/', 'coverage/', 'node_modules/', 'storybook-static/', 'reports/', 'src/lib/'] },
+  { ignores: ['dist/', 'coverage/', 'node_modules/', 'storybook-static/', 'reports/', 'src/lib/', 'e2e/live/live-report/', 'e2e/live/live-results/'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   // The end-to-end runner and its helpers run in Node (U8-11).
