@@ -13,8 +13,9 @@ import { httpMetrics } from './kernel/metrics/metrics';
 export function configureApp(app: INestApplication): INestApplication {
   const express = app as NestExpressApplication;
 
-  // One proxy hop: the web container's nginx appends the client's address to X-Forwarded-For, so
-  // request.ip is the address nginx saw, which a client cannot forge (per-address rate limits).
+  // One proxy hop: the web container's nginx sets X-Forwarded-For to one address, the visitor's (behind a TLS front it
+  // takes it from the front's header, tb/real-ip-front.conf; U9-08), and drops whatever the client sent, so request.ip
+  // cannot be forged (per-address rate limits).
   express.set('trust proxy', 1);
 
   // All paths are under /api/v1 (DC-3).
