@@ -17,7 +17,25 @@ const rows = file
   .map((c) => ({ id: c[1], level: c[2], text: c[3], status: c[4], reason: c[5] }));
 
 // ASVS 5.0.0 has this many Level 1 and Level 2 requirements in each chapter (counted from its published JSON)
-const PER_CHAPTER: Record<string, number> = { V1: 27, V2: 11, V3: 19, V4: 10, V5: 9, V6: 35, V7: 18, V8: 7, V9: 7, V10: 29, V11: 14, V12: 9, V13: 13, V14: 9, V15: 13, V16: 16, V17: 7 };
+const PER_CHAPTER: Record<string, number> = {
+  V1: 27,
+  V2: 11,
+  V3: 19,
+  V4: 10,
+  V5: 9,
+  V6: 35,
+  V7: 18,
+  V8: 7,
+  V9: 7,
+  V10: 29,
+  V11: 14,
+  V12: 9,
+  V13: 13,
+  V14: 9,
+  V15: 13,
+  V16: 16,
+  V17: 7,
+};
 
 describe('SEC-GEN-01 the ASVS 5.0 Level 2 checklist', () => {
   it('SEC-GEN-01 has one row for each of the 253 Level 1 and Level 2 requirements, no more and no fewer', () => {
