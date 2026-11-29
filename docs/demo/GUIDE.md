@@ -17,6 +17,8 @@ The accounts, their passwords and the links to each scenario are in the tables a
 7. **The staff console** (`/staff`): sign in as the operator with the password and the six-digit code from the authenticator app (the setup key is in the table). There you see the **dispute queue** (claim a case, read the case file and the evidence, decide), the **identity-check queue** (three people waiting; compare the details with the sample pictures, approve or reject with a reason), listing review, and **Approvals**.
 8. **Four eyes.** A decision on a dispute of BDT 20,000 or more is only *proposed* by one operator and takes effect when a *second* operator approves it. The scenario list shows one such decision waiting: sign in as the second operator, open **Approvals** and approve it. The audit log records who did what, and it cannot be changed afterwards.
 
+**For the demonstration itself use [`DEMO-SCRIPT.md`](DEMO-SCRIPT.md)**: eight features that set TrustBazaar apart, each with the accounts, the links and the clicks. `node scripts/demo/make-script.js` fills in the accounts and links from the guide of the running system (the result, `demo-script.local.md`, holds passwords and is not in git).
+
 ## Things worth showing
 
 | Feature | Where to see it | Why it matters |

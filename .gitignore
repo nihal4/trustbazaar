@@ -49,6 +49,7 @@ backups/
 
 # demonstration guide with passwords and its secret (U9-09)
 demo-guide*.local.md
+demo-script*.local.md
 .demo-secret
 frontend/e2e/live/live-results/
 frontend/e2e/live/live-report/

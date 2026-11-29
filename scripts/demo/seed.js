@@ -404,7 +404,7 @@ async function staffSignIn(st) {
     return 'created';
   });
   await step('orders paid, to be handed over in person (3)', async () => {
-    for (const [b, t] of [['buyer2', 'Samsung Galaxy A54'], ['buyer4', 'Nike Air Max'], ['buyer6', 'Walton blender']]) { const o = await ensureOrder(b, T(t), { fulfilment: 'self_pickup' }, 'paid'); if (t.startsWith('Samsung')) scen('Nadia Islam', 'paid, money in escrow, waiting for the meetup (the seller enters her code)', o.id); }
+    for (const [b, t] of [['buyer2', 'Samsung Galaxy A54'], ['buyer4', 'Nike Air Max'], ['buyer6', 'Walton blender']]) { const o = await ensureOrder(b, T(t), { fulfilment: 'self_pickup' }, 'paid'); if (t.startsWith('Samsung')) { scen('Nadia Islam', 'paid, money in escrow, waiting for the meetup (the seller enters her code)', o.id); scen(by[T(t).seller].name, "the same order as the seller: take the buyer's code at the meetup and enter it with a photo", o.id); } }
     return 'paid, money in escrow';
   });
   await step('courier orders in each step (4)', async () => {
@@ -453,7 +453,7 @@ async function staffSignIn(st) {
     await sessions[buyer].call('POST', `/disputes/${disputeId}/evidence`, vf);
     return disputeId;
   };
-  await step('delivered by hand, no dispute yet (open one yourself)', async () => { const o = await handedOver('buyer3', T('Canon EOS 1500D')); scen('Tasnim Akter', 'handed over by hand, no dispute yet: choose Open a dispute', o); return 'delivered'; });
+  await step('delivered by hand, no dispute yet (open one yourself)', async () => { const o = await handedOver('buyer3', T('Canon EOS 1500D')); scen('Tasnim Akter', 'handed over by hand, no dispute yet: choose Open a dispute', o); scen(by[T('Canon EOS 1500D').seller].name, 'the same order as the seller: answer in the dispute chat once the buyer has opened a dispute', o); return 'delivered'; });
   await step('dispute waiting for the seller', async () => {
     const o = await handedOver('buyer1', T('HP Pavilion'));
     await openDispute('buyer1', o, T('HP Pavilion'), 'The listing says the battery is good and gives about five hours. A service centre report (photo attached) shows a non-genuine battery with a fault that only appears after a few minutes of use. Video attached.');
