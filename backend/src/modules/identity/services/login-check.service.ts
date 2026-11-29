@@ -48,7 +48,7 @@ export class LoginCheckService {
   constructor(
     @Inject(DOMAIN_RESOLVER) private readonly resolver: DomainResolver,
     @Inject(REDIS) private readonly redis: Redis,
-    @Inject(TB_CONFIG) private readonly config?: Pick<TbConfig, 'emailMode'>,
+    @Inject(TB_CONFIG) private readonly config?: Pick<TbConfig, 'emailMode'> & Partial<Pick<TbConfig, 'demoHost'>>,
   ) {}
 
   /** Checks what the member typed as a login: a Bangladeshi mobile number, or an e-mail address whose domain can receive mail. */
@@ -66,9 +66,9 @@ export class LoginCheckService {
       labels.some((l) => l.length === 0 || l.length > 63 || l.startsWith('-') || l.endsWith('-'))
     )
       return { ok: false, reason: 'format' };
-    // while no mail is really sent (EMAIL_MODE=log: the development and demonstration set-ups), whether the domain can receive mail does not matter, and
-    // the reserved .test domain the demonstration accounts use never could
-    if (this.config?.emailMode === 'log' && domain.endsWith('.test')) return { ok: true };
+    // while no mail is really sent (EMAIL_MODE=log: the development set-up), whether the domain can receive mail does not matter, and the reserved .test domain
+    // the demonstration accounts use never could; on a demonstration host that does send mail (DEMO_HOST=1) the same accounts must still be able to sign in
+    if ((this.config?.emailMode === 'log' || this.config?.demoHost) && domain.endsWith('.test')) return { ok: true };
     const key = `dns:mail-domain:mx:${domain}`;
     let state = (await this.redis.get(key)) as DomainState | null;
     if (!state) {
