@@ -164,9 +164,9 @@ jobs:
         with: { image-ref: "trustbazaar/backend:dev", severity: "CRITICAL,HIGH", exit-code: "1", ignore-unfixed: true }
       - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with: { image-ref: "trustbazaar/web:dev", severity: "CRITICAL,HIGH", exit-code: "1", ignore-unfixed: true }
-      - uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+      - uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with: { image: "trustbazaar/backend:dev", format: spdx-json, artifact-name: sbom-backend.spdx.json }
-      - uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+      - uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with: { image: "trustbazaar/web:dev", format: spdx-json, artifact-name: sbom-web.spdx.json }
       # the PostgreSQL and Redis images are upstream images that Compose runs as they are: scanned and reported, not a gate (Dependabot proposes their update, .github/dependabot.yml)
       - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
