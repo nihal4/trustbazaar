@@ -19,7 +19,7 @@ const check = (c, l) => { if (c) { pass++; console.log('PASS  ' + l); } else { f
 const backend = http.createServer((req, res) => {
   if (req.url === '/api/v1/ping') {
     res.setHeader('Content-Type', 'application/json');
-    return res.end(JSON.stringify({ ok: true, viaProxy: Boolean(req.headers['x-forwarded-for']), host: req.headers.host }));
+    return res.end(JSON.stringify({ ok: true, viaProxy: Boolean(req.headers['x-forwarded-for']), xff: req.headers['x-forwarded-for'], host: req.headers.host }));
   }
   res.statusCode = 404; res.end();
 });
@@ -105,6 +105,28 @@ const gz = await fetch(origin + '/assets/app-3f9a1c.js', { headers: { 'Accept-En
 check(gz.headers.get('content-encoding') === 'gzip' && /Accept-Encoding/i.test(gz.headers.get('vary') ?? ''), 'NFR-PERF-07 scripts are sent compressed (DV-53 counts compressed bytes)');
 const api = await head('/api/v1/ping');
 check(api.headers.get('content-security-policy') === null, 'API responses carry the backend\'s headers, not a page policy');
+// ---------------------------------------------------------------- the visitor's address (U9-08; SEC-ABU-01, ASVS V15.3.4)
+// Default: nobody is trusted, so the backend gets the address nginx saw, whatever the client wrote in X-Forwarded-For.
+const seen = async (o, hdr) => (await (await fetch(o + '/api/v1/ping', { headers: hdr })).json()).xff;
+check((await seen(origin, { 'X-Forwarded-For': '203.0.113.9' })) === '127.0.0.1', 'U9-08 without a TLS front a forwarded-for header sent by a client is ignored: the backend gets one address, the one nginx saw');
+// Behind a TLS front: tb/real-ip-front.conf replaces tb/real-ip.conf (docker-compose.prod.yml); a second nginx with it
+const tmp2 = join(tmp, 'front'); mkdirSync(join(tmp2, 'temp'), { recursive: true });
+cpSync(join(cont, 'tb'), join(tmp2, 'tb'), { recursive: true });
+cpSync(join(cont, 'tb/real-ip-front.conf'), join(tmp2, 'tb/real-ip.conf'));
+for (const d of ['body', 'proxy', 'fastcgi', 'uwsgi', 'scgi']) mkdirSync(join(tmp2, 'temp', d), { recursive: true });
+const port2 = port + 1;
+writeFileSync(join(tmp2, 'server.conf'), server.replace(`listen       127.0.0.1:${port};`, `listen       127.0.0.1:${port2};`).replaceAll(join(tmp, 'tb') + '/', join(tmp2, 'tb') + '/'));
+writeFileSync(join(tmp2, 'nginx.conf'), readFileSync(join(tmp, 'nginx.conf'), 'utf8').replaceAll(tmp + '/temp', tmp2 + '/temp').replace(`${tmp}/error.log`, `${tmp2}/error.log`).replace(`${tmp}/nginx.pid`, `${tmp2}/nginx.pid`).replace(`${tmp}/server.conf`, `${tmp2}/server.conf`));
+const t2 = spawnSync('nginx', ['-t', '-p', tmp2, '-c', join(tmp2, 'nginx.conf')], { encoding: 'utf8' });
+check(t2.status === 0, 'U9-08 nginx -t accepts the configuration with the TLS-front file');
+const ng2 = spawn('nginx', ['-p', tmp2, '-c', join(tmp2, 'nginx.conf')], { stdio: 'ignore' });
+await new Promise((r) => setTimeout(r, 600));
+const front = `http://localhost:${port2}`;
+check((await seen(front, { 'X-Forwarded-For': '198.51.100.7' })) === '198.51.100.7', 'U9-08 behind a TLS front the visitor is the address the front put in X-Forwarded-For');
+check((await seen(front, { 'X-Forwarded-For': '203.0.113.9, 198.51.100.7' })) === '198.51.100.7', 'U9-08 an address the visitor made up on the left of the header is ignored (the right-most untrusted one counts)');
+check((await seen(front, { 'X-Forwarded-For': '198.51.100.7, 10.1.2.3' })) === '198.51.100.7', 'U9-08 the front may add its own private address after the visitor');
+check((await seen(front, {})) === '127.0.0.1', 'U9-08 a request with no header is the address nginx saw');
+ng2.kill();
 check((await head('/assets/missing.js')).status === 404, 'a missing asset is 404, not the app page');
 const hz = await fetch(origin + '/healthz');
 check(hz.status === 200 && (await hz.text()) === 'ok\n', 'the health check answers without the backend');

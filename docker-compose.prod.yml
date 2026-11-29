@@ -45,3 +45,5 @@ services:
       TWILIO_FROM: ${TWILIO_FROM:-}
   web:
     ports: !override ["127.0.0.1:${TB_HTTP_PORT:-8080}:8080"]
+    volumes:                                         # U9-08: the TLS front on this host says who the visitor is (X-Forwarded-For)
+      - ./docs/design/web/container/tb/real-ip-front.conf:/etc/nginx/tb/real-ip.conf:ro
