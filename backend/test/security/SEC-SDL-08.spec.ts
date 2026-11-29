@@ -19,5 +19,25 @@ describe('SEC-SDL-08 dynamic scan', () => {
     expect(security).toMatch(/zap:\s*\{\s*description:/);
   });
 
-  it.todo("SEC-SDL-08 the findings of the release candidate's scan are triaged in the repository (U9-04)");
+  // U9-04: the scan of the release candidate and its triage are kept in docs/security/. The test cannot judge a verdict,
+  // but it keeps the record whole: every rule the scan raised has a row with a verdict, and nothing failed.
+  const triage = readFileSync(join(ROOT, 'docs/security/zap-baseline.md'), 'utf8');
+  const report = JSON.parse(readFileSync(join(ROOT, 'docs/security/zap/baseline-2026-11-29.json'), 'utf8')) as {
+    site: { alerts: { pluginid: string; name: string }[] }[];
+  };
+  const alerts = report.site.flatMap((s) => s.alerts);
+
+  it("SEC-SDL-08 the findings of the release candidate's scan are triaged in the repository (U9-04)", () => {
+    expect(alerts.length).toBeGreaterThan(0);
+    for (const a of alerts) {
+      const row = triage.split('\n').find((l) => l.startsWith('| ') && l.includes(a.pluginid));
+      expect({ rule: a.pluginid, name: a.name, triaged: !!row }).toEqual({ rule: a.pluginid, name: a.name, triaged: true });
+      expect(row).toMatch(/\*\*(Accepted|False positive|Informational|Fixed)\*\*/);
+    }
+  });
+
+  it('SEC-SDL-08 the scan failed no rule and reached the API', () => {
+    expect(triage).toMatch(/\| Baseline \(72 URLs\) \| 0 \|/);
+    expect(triage).toMatch(/\| API, passive \(305 URLs\) \| 0 \|/);
+  });
 });
