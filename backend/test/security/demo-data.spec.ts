@@ -72,6 +72,7 @@ describe('the demonstration data', () => {
     }
     const ignore = read('.gitignore');
     expect(ignore).toMatch(/^demo-guide\*?\.local\.md$/m); // the pattern demo-guide*.local.md also covers the guides of a test copy
+    expect(ignore).toMatch(/^demo-script\*?\.local\.md$/m); // the filled demonstration script holds the passwords too
     expect(ignore).toMatch(/^\.demo-secret$/m);
     expect(existsSync(join(ROOT, 'trustbazaar-demo-credentials.txt'))).toBe(false);
     expect(existsSync(join(ROOT, 'demo-seed.js'))).toBe(false);
